@@ -46,7 +46,11 @@ function fail(code: ParseErrorCode, path: DocumentPath = []): { ok: false; error
 
 function isTooLarge(text: string): boolean {
   // A character takes at least one byte, so a text with too many does not have to be encoded.
-  return text.length > limits.fileBytes || new TextEncoder().encode(text).length > limits.fileBytes;
+  return text.length > limits.fileBytes || countBytes(text) > limits.fileBytes;
+}
+
+function countBytes(text: string): number {
+  return new TextEncoder().encode(text).length;
 }
 
 function parseJson(text: string): { value: unknown } | undefined {
@@ -160,7 +164,7 @@ export function parseSkillsMap(text: string): ParseResult {
   if (error) return { ok: false, error };
 
   const map: SkillsMap = { ...result.data, formatVersion: { ...currentVersion } };
-  if (isTooLarge(serialiseSkillsMap(map))) return fail('too-large');
+  if (measureSkillsMap(map) > limits.fileBytes) return fail('too-large');
 
   const warnings: ParseWarning[] = [];
   if (result.data.formatVersion.minor > currentVersion.minor) warnings.push('newer-minor-version');
@@ -173,8 +177,14 @@ export function parseSkillsMap(text: string): ParseResult {
  *
  * Does not check anything. A document that breaks a limit also gives a text, but `parseSkillsMap`
  * refuses it. Mind the size of the whole: a document can be larger than `limits.fileBytes` while
- * every list and text in it is within its own limit. The caller has to prevent that.
+ * every list and text in it is within its own limit. The caller has to prevent that, with
+ * `measureSkillsMap`.
  */
 export function serialiseSkillsMap(map: SkillsMap): string {
   return JSON.stringify(map, null, 2);
+}
+
+/** Gives the size in bytes of the file that `serialiseSkillsMap` makes, for `limits.fileBytes`. */
+export function measureSkillsMap(map: SkillsMap): number {
+  return countBytes(serialiseSkillsMap(map));
 }

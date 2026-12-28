@@ -78,10 +78,10 @@ Everything that is committed here becomes public and stays in the history, even 
 - the folder `context/`, local settings and `.env` files
 - Office, PDF and database files, archives and keys
 - symbolic links and submodules
-- email addresses that are not on a short list, private IP addresses, paths of home folders, private keys and npm credentials
+- email addresses that are not on a short list (in `public/licenses.txt`, the address in the license of idb is allowed too), private IP addresses, paths of home folders, private keys and npm credentials
 
 It cannot recognise every secret, and it does not look at older commits. Check `git status` yourself before you commit.
 
 ## License
 
-SkillsMapStudio is available under the [MIT License](LICENSE). It also uses Svelte, Zod, Bootstrap Icons and the Barlow font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).
+SkillsMapStudio is available under the [MIT License](LICENSE). It also uses Svelte, Zod, idb, Bootstrap Icons and the Barlow font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).

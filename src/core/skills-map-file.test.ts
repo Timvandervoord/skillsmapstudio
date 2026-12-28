@@ -3,7 +3,7 @@ import fixture from './fixtures/skills-map-1.0.json?raw';
 import { limits } from './limits';
 import type { LearningOutcome, OutcomeRow, Role, Skill, SkillsMap } from './schema';
 import { createId, createSkillsMap } from './skills-map';
-import { parseSkillsMap, serialiseSkillsMap } from './skills-map-file';
+import { measureSkillsMap, parseSkillsMap, serialiseSkillsMap } from './skills-map-file';
 
 type Path = (string | number)[];
 
@@ -633,4 +633,13 @@ it('never generates code, which the Content Security Policy forbids', async () =
     vi.unstubAllGlobals();
   }
   expect(generate).not.toHaveBeenCalled();
+});
+
+describe('measureSkillsMap', () => {
+  it('gives the size in UTF-8 of the text that is saved', () => {
+    const small = createSkillsMap({ id: mapId, now: '2026-03-01T09:00:00.000Z', levels: [] });
+    const size = new TextEncoder().encode(serialiseSkillsMap(small)).length;
+    expect(measureSkillsMap(small)).toBe(size);
+    expect(measureSkillsMap({ ...small, title: 'é語👍' })).toBe(size + 2 + 3 + 4);
+  });
 });

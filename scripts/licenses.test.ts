@@ -6,6 +6,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 
 const licenseFiles: Record<keyof typeof packageJson.dependencies, string> = {
   '@fontsource/barlow': 'LICENSE',
+  idb: 'LICENSE',
   svelte: 'LICENSE.md',
   zod: 'LICENSE',
 };

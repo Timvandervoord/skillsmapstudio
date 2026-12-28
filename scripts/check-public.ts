@@ -3,12 +3,22 @@
  * working tree, because the index is what the next commit publishes.
  */
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { realpathSync } from 'node:fs';
 
 const allowedAddresses = new Set([
   '5305979+timvandervoord@users.noreply.github.com',
   'noreply@anthropic.com',
 ]);
+
+/**
+ * The license of idb has to be published to the letter, with the address of its author. Allowed only
+ * there. As a hash, so that this file does not publish the address as well.
+ */
+const licenseAddress = {
+  path: 'public/licenses.txt',
+  sha256: '5dc0bd6515c294a630316206614f9643bf3f43fbf0cc706bed373fa34c1421e4',
+};
 
 const forbiddenExtensions = new Set(
   [
@@ -161,8 +171,14 @@ function isPrivate(value: string): boolean {
   return !allowedAddresses.has(value.toLowerCase());
 }
 
-function matchesRule(text: string, { pattern }: ContentRule): boolean {
-  return (text.match(pattern) ?? []).some(isPrivate);
+function isLicenseAddress(path: string, value: string): boolean {
+  if (path !== licenseAddress.path) return false;
+  return createHash('sha256').update(value).digest('hex') === licenseAddress.sha256;
+}
+
+function matchesRule(path: string, text: string, { pattern }: ContentRule): boolean {
+  const values = text.match(pattern) ?? [];
+  return values.some((value) => isPrivate(value) && !isLicenseAddress(path, value));
 }
 
 function readContent(content: Buffer): { text: string; addressRule: ContentRule } {
@@ -183,7 +199,7 @@ function checkContent(path: string, content: Buffer): Violation[] {
     .split('\n')
     .flatMap((line, index) =>
       rules
-        .filter((rule) => matchesRule(line, rule))
+        .filter((rule) => matchesRule(path, line, rule))
         .map(({ reason }) => ({ path, line: index + 1, reason })),
     );
 }

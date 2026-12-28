@@ -1,5 +1,13 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -201,6 +209,39 @@ describe('email addresses', () => {
       '5305979+Timvandervoord@users.noreply.github.com, NOREPLY@anthropic.com.\n',
     );
     expect(checkPublic(repository).violations).toEqual([]);
+  });
+
+  describe('in the license of idb', () => {
+    // Read from the package, so that this file does not publish the address again.
+    const license = readFileSync(new URL('../node_modules/idb/LICENSE', import.meta.url), 'utf8');
+    const address = /<([^<>]+)>/.exec(license)?.[1] ?? '';
+
+    it('accepts the license to the letter in public/licenses.txt', () => {
+      expect(address).toContain('@');
+      track('public/licenses.txt', license);
+      expect(checkPublic(repository).violations).toEqual([]);
+    });
+
+    it.each(['LICENSE', 'src/licenses.txt', 'docs/public/licenses.txt', 'public/licenses.txt.bak'])(
+      'rejects its address in %s',
+      (path) => {
+        track(path, license);
+        expect(checkPublic(repository).violations.map((violation) => violation.path)).toEqual([
+          path,
+        ]);
+      },
+    );
+
+    it('rejects every other address in public/licenses.txt', () => {
+      const lines = [address, privateAddress, `x${address}`, `${address}.example`];
+      track('public/licenses.txt', lines.join('\n'));
+      expect(checkPublic(repository).violations.map(({ line }) => line)).toEqual([2, 3, 4]);
+    });
+
+    it('rejects another address on the same line', () => {
+      track('public/licenses.txt', `${address} ${privateAddress}`);
+      expect(checkPublic(repository).violations).toHaveLength(1);
+    });
   });
 
   it.each([
