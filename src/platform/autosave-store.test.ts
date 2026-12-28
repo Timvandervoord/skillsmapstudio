@@ -221,6 +221,30 @@ describe('when the browser does not answer', () => {
     other.close();
   });
 
+  it('stops waiting for the document when the database is open but busy', async () => {
+    const store = createAutosaveStore();
+    await store.save(first);
+    const other = await openDB(databaseName);
+    const busy = other.transaction('documents', 'readwrite');
+    let isBusy = true;
+    const keepBusy = (async () => {
+      while (isBusy) await busy.store.get('current');
+    })();
+
+    let result: unknown;
+    const slow = store.load().then((value) => (result = value));
+    await vi.advanceTimersByTimeAsync(4_900);
+    expect(result).toBeUndefined();
+    await vi.advanceTimersByTimeAsync(100);
+    await slow;
+    expect(result).toEqual(unavailable);
+
+    isBusy = false;
+    await keepBusy;
+    expect(await store.load()).toEqual({ ok: true, document: first });
+    other.close();
+  });
+
   it('leaves no timer behind', async () => {
     const store = createAutosaveStore();
     await store.save(first);
@@ -243,6 +267,38 @@ describe('when storage fails halfway', () => {
     expect(await store.save(second)).toEqual({ ok: false, error: 'full' });
     expect(await store.load()).toEqual({ ok: true, document: first });
   });
+
+  // A browser can find out that there is no room only when it finishes the transaction.
+  it.each([
+    ['UnknownError', 'unavailable'],
+    ['QuotaExceededError', 'full'],
+  ])(
+    'reports %s after the change itself succeeded, and keeps what was there',
+    async (name, error) => {
+      const store = createAutosaveStore();
+      await store.save(first);
+      const put = IDBObjectStore.prototype.put;
+      const written = vi.fn();
+      vi.spyOn(IDBTransaction.prototype, 'commit').mockImplementationOnce(() => undefined);
+      vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementationOnce(function (
+        this: IDBObjectStore,
+        ...input
+      ) {
+        const { transaction } = this;
+        const request = put.apply(this, input);
+        request.addEventListener('success', () => {
+          written();
+          Object.defineProperty(transaction, 'error', { value: new DOMException('failed', name) });
+          transaction.abort();
+        });
+        return request;
+      });
+      expect(await store.save(second)).toEqual({ ok: false, error });
+      expect(written).toHaveBeenCalledOnce();
+      expect(await store.load()).toEqual({ ok: true, document: first });
+      expect(await store.save(second)).toEqual({ ok: true });
+    },
+  );
 
   it('works again when the next action succeeds', async () => {
     const store = createAutosaveStore();

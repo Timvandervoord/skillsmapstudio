@@ -1,0 +1,100 @@
+import type { DocumentPath, ParseErrorCode, ParseWarning } from '../core/skills-map-file';
+import type { OpenErrorCode, SaveErrorCode } from '../platform/file-store';
+
+/** `answer` continues the action that asked. The answer has to follow a click or key press. */
+export type Question =
+  /** The next step replaces the document, and it has work that is not in a file. */
+  | { code: 'unsaved-work'; answer: (choice: 'save' | 'discard' | 'cancel') => void }
+  /** The document can be opened, but not everything in it. `browser`: it was saved automatically. */
+  | {
+      code: 'open-warnings';
+      warnings: readonly ParseWarning[];
+      source: 'file' | 'browser';
+      answer: (choice: 'continue' | 'cancel') => void;
+    }
+  /** The browser wants another click before it lets the user choose a file. */
+  | { code: 'choose-file'; answer: (choice: 'continue' | 'cancel') => void }
+  /**
+   * - `same-file`: the file still has its old content.
+   * - `new-place`: if the user chose an existing file, that can be empty now.
+   */
+  | {
+      code: 'save-failed';
+      error: SaveErrorCode;
+      place: 'same-file' | 'new-place';
+      answer: (choice: 'save-elsewhere' | 'cancel') => void;
+    }
+  /**
+   * At the start. `error` is why saving the text failed the last time. An answer that is not possible
+   * only repeats the question:
+   * - `start-over`: not as long as the text is `unsaved`.
+   * - `continue-without-autosave`: only with an `error`. The browser keeps the text.
+   */
+  | {
+      code: 'unreadable-document';
+      rawText: 'absent' | 'unsaved' | 'saved';
+      error: SaveErrorCode | undefined;
+      answer: (choice: 'save-text' | 'start-over' | 'continue-without-autosave') => void;
+    };
+
+/** The result of an action that did not do what the user wanted. Nothing changed. */
+export type Notice =
+  | {
+      code: 'open-failed';
+      /** The path is empty when it is not about one place in the document. */
+      error: { code: OpenErrorCode | ParseErrorCode; path: DocumentPath };
+    }
+  | { code: 'copy-too-large' };
+
+/** What the app asks and tells the user, for one action at a time. */
+export class Conversation {
+  #isBusy = $state(false);
+  #question = $state.raw<Question>();
+  #notice = $state.raw<Notice>();
+
+  /** Whether an action runs. Until it ends, others do nothing. */
+  get isBusy(): boolean {
+    return this.#isBusy;
+  }
+
+  get question(): Question | undefined {
+    return this.#question;
+  }
+
+  get notice(): Notice | undefined {
+    return this.#notice;
+  }
+
+  /** Runs an action, or does nothing when another one still runs. */
+  async run(action: () => Promise<void>): Promise<void> {
+    if (this.#isBusy) return;
+    this.#isBusy = true;
+    this.#notice = undefined;
+    try {
+      await action();
+    } finally {
+      this.#isBusy = false;
+      this.#question = undefined;
+    }
+  }
+
+  /** Shows a question and waits for the answer. */
+  ask<Choice>(createQuestion: (answer: (choice: Choice) => void) => Question): Promise<Choice> {
+    return new Promise((resolve) => {
+      const question = createQuestion((choice) => {
+        // A second click on an old question must not close the next one.
+        if (this.#question === question) this.#question = undefined;
+        resolve(choice);
+      });
+      this.#question = question;
+    });
+  }
+
+  tell(notice: Notice): void {
+    this.#notice = notice;
+  }
+
+  dismissNotice(): void {
+    this.#notice = undefined;
+  }
+}
