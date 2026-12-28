@@ -16,6 +16,7 @@ export default defineConfig({
     include: ['*.test.ts', 'scripts/**/*.test.ts', 'src/**/*.test.ts'],
     coverage: {
       include: ['src/core/**/*.ts'],
+      exclude: ['src/core/fixtures/**'],
       reporter: ['text'],
       thresholds: { lines: 95, branches: 95 },
     },

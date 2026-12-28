@@ -60,8 +60,14 @@ const name = textUpTo(limits.nameLength).refine((text) => text.trim() !== '', co
 const title = textUpTo(limits.nameLength);
 const text = textUpTo(limits.textLength);
 const id = z.uuidv4(code('invalid-id'));
+
 /** The form of `Date.toISOString`, so that every time has the same length. */
 const time = z.iso.datetime({ precision: 3 });
+
+/** Tells whether a value can be an id: a UUID v4. */
+export function isId(value: unknown): value is Id {
+  return id.safeParse(value).success;
+}
 
 /** For each skill the level. A skill without a rating is absent, which is not the same as rank 0. */
 const ratings = z
@@ -71,18 +77,18 @@ const ratings = z
     if (typeof value !== 'object' || value === null) return;
     const keys = Object.keys(value);
     if (keys.length > limits.skills) context.addIssue(code('too-many'));
-    else if (!keys.every((key) => id.safeParse(key).success)) context.addIssue(code('invalid-id'));
+    else if (!keys.every(isId)) context.addIssue(code('invalid-id'));
   })
   .pipe(z.record(id, id));
 
-const levelSchema = z.object({
+export const levelSchema = z.object({
   id,
   name,
   taskDescription: text,
   personDescription: text,
 });
 
-const outcomeRowSchema = z.object({
+export const outcomeRowSchema = z.object({
   id,
   type: z.enum(['responsibility', 'skill', 'knowledge']),
   verb: text,
@@ -94,21 +100,21 @@ const outcomeRowSchema = z.object({
   requirement: text,
 });
 
-const learningOutcomeSchema = z.object({
+export const learningOutcomeSchema = z.object({
   id,
   title,
   levelId: id.nullable(),
   rows: listOf(outcomeRowSchema, limits.rowsPerOutcome),
 });
 
-const skillSchema = z.object({
+export const skillSchema = z.object({
   id,
   name,
   description: text,
   outcomes: listOf(learningOutcomeSchema, limits.outcomesPerSkill),
 });
 
-const roleSchema = z.object({
+export const roleSchema = z.object({
   id,
   name,
   description: text,

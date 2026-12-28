@@ -70,7 +70,8 @@ function hasUnknownFields(input: unknown, kept: unknown): boolean {
   );
 }
 
-function* listIds(map: SkillsMap): Generator<{ id: Id; path: DocumentPath }> {
+/** Gives every id in the document with its place. */
+export function* listIds(map: SkillsMap): Generator<{ id: Id; path: DocumentPath }> {
   yield { id: map.id, path: ['id'] };
   for (const [index, { id }] of map.levels.entries()) yield { id, path: ['levels', index, 'id'] };
   for (const [skillIndex, skill] of map.skills.entries()) {
