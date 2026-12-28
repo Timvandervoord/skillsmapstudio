@@ -27,13 +27,15 @@ function banLayers(layer, forbiddenLayers) {
 
 /**
  * Imports of src/ itself or its entry point, which could pass on something from a higher layer.
- * Because a pattern does not know how deep a file is, subfolders cannot import `..` either.
+ * A pattern does not know how deep a file is. In a subfolder of a layer, `..`, `../index` and
+ * `../main` therefore are forbidden too, although they stay inside the layer.
  *
  * @type {ImportBan}
  */
 const sourceRoot = {
   pattern: '(^/|\\.\\./|(^|/)src/)(main|index)(\\.[cm]?[jt]s)?$|(^|/)(\\.\\.|src)/?$',
-  message: 'Import from a layer, not from src/ itself.',
+  message:
+    'Import the file itself, not the index of a folder above or a file called main: from here, that can be src/ or its entry point.',
 };
 
 /** @type {ImportBan} */

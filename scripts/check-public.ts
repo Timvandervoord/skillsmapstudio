@@ -53,6 +53,11 @@ const octet = String.raw`(?:25[0-5]|2[0-4]\d|1?\d?\d)`;
 const otherContentRules: ContentRule[] = [
   { reason: 'private key', pattern: /-----BEGIN [A-Z ]*PRIVATE KEY/g },
   {
+    // Not when the value comes from the environment, as in `_authToken=${NPM_TOKEN}`.
+    reason: 'npm credentials',
+    pattern: /(?<!\w)(?:npm_config_)?_(?:authToken|password|auth)\s*=\s*(?!["']?\$\{)[^\s=>]\S*/gi,
+  },
+  {
     reason: 'path of a home folder',
     pattern:
       /(?<![\w.-])\/(?:Users|home)\/[^/\s"'`<>{}$*]+\/|\b[A-Za-z]:\\+[Uu]sers\\+[^\\/:*?"<>|{}$%\r\n]+\\/g,
@@ -140,7 +145,9 @@ function findForbiddenPath(path: string): string | undefined {
     .map((part) => part.split(/[^a-z0-9_]/)[0] ?? '');
   if (codeExtensions.has(extensions.at(-1) ?? '')) return undefined;
   if (privateKeyNames.has(stem)) return 'private key';
-  const extension = extensions.find((part) => forbiddenExtensions.has(part));
+  // JSON is code too, as in "nl.pages.json", but can just as well hold the content of an .env file.
+  const forbidden = extensions.at(-1) === 'json' ? new Set(['env']) : forbiddenExtensions;
+  const extension = extensions.find((part) => forbidden.has(part));
   return extension === undefined ? undefined : `file type .${extension}`;
 }
 

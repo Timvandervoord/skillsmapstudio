@@ -12,6 +12,7 @@ const privateKeyHeader = ['-----BEGIN', 'PRIVATE KEY-----'].join(' ');
 const macHome = ['', 'Users', 'someone', 'file'].join('/');
 const linuxHome = ['', 'home', 'someone', 'file'].join('/');
 const windowsHome = ['C:', 'Users', 'Some One', 'file'].join('\\');
+const npmSetting = (name: string, value: string) => `//registry.example.org/:_${name}=${value}`;
 const ipAddress = (...parts: number[]) => parts.join('.');
 
 const script = fileURLToPath(new URL('./check-public.ts', import.meta.url));
@@ -94,6 +95,12 @@ describe('paths', () => {
     'a.xlsx 2',
     'a.pem.txt',
     'id_rsa.bak',
+    '.env.json',
+    'prod.env.json',
+    'id_rsa.json',
+    'id_dsa.json',
+    'id_ecdsa.json',
+    'id_ed25519.json',
   ])('rejects %s', (path) => {
     track(path);
     expect(checkPublic(repository).violations.map((violation) => violation.path)).toEqual([path]);
@@ -111,6 +118,8 @@ describe('paths', () => {
     'src/environment.d.ts',
     'src/zip.ts',
     'src/a.b.c.json',
+    'src/i18n/nl.pages.json',
+    'tests/files/v1.key.json',
     '.npmrc',
     '.claude/settings.json',
     'README.md',
@@ -265,6 +274,15 @@ describe('other private content', () => {
     ['a Linux home folder', `"${linuxHome}"`],
     ['a Windows home folder', windowsHome],
     ['an escaped Windows home folder', JSON.stringify(windowsHome)],
+    ['an npm token', npmSetting('authToken', 'a1b2')],
+    ['an npm password', npmSetting('password', 'a1b2')],
+    ['npm credentials', npmSetting('auth', 'a1b2').replace(/^.*:/, '')],
+    ['an npm token with spaces and quotes', npmSetting('authToken', ' "a1b2"').replace('=', ' =')],
+    ['an npm token in a variable', npmSetting('authToken', 'a1b2').replace(/^.*:/, 'npm_config_')],
+    [
+      'an npm token in a variable in capitals',
+      npmSetting('authToken', 'a1b2').replace(/^.*:/, 'npm_config_').toUpperCase(),
+    ],
     ['10/8', `http://${ipAddress(10, 1, 2, 3)}:80/`],
     ['172.16/12', ipAddress(172, 31, 0, 1)],
     ['192.168/16', `Server ${ipAddress(192, 168, 1, 20)}.`],
@@ -281,6 +299,12 @@ describe('other private content', () => {
     ['versions', '"10.0.1", "^10.17.0", "v10.0.0.1", "10.0.26100.1", "1.10.0.0.1", "10.0.0.0.1"'],
     ['placeholders', '/Users/<name>/file /home/$USER/file C:\\Users\\<name>\\file'],
     ['addresses of pages', 'https://example.org/home/page/ /users/list/a ../Users/List/a'],
+    ['an npm token from the environment', npmSetting('authToken', '${NPM_TOKEN}')],
+    [
+      'a variable that gets an npm token from the environment',
+      npmSetting('authToken', '${NPM_TOKEN}').replace(/^.*:/, 'npm_config_'),
+    ],
+    ['a comparison with such a name', 'if (this._password === other || _auth == 1) {}'],
     ['a public key', privateKeyHeader.replace('PRIVATE', 'PUBLIC')],
   ])('accepts %s', (_, content) => {
     track('file.txt', content);

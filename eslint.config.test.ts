@@ -83,6 +83,24 @@ describe('direction of dependencies', () => {
     },
   );
 
+  it.each(['..', '../', '../index', '../main'])(
+    'explains in a subfolder of a layer what to import instead of %s',
+    async (source) => {
+      const [result] = await eslint.lintText(`import { a } from '${source}';\na();\n`, {
+        filePath: 'src/core/deep/example.ts',
+      });
+      // Here the path stays inside the layer, so a message about src/ alone would be wrong.
+      expect(result?.messages.map(({ message }) => message)).toEqual([
+        expect.stringContaining('Import the file itself, not the index of a folder above'),
+      ]);
+    },
+  );
+
+  it('allows files from a folder above in the same layer', async () => {
+    const code = "import { a } from '../a';\na();\n";
+    expect(await lint('src/core/deep/example.ts', code)).toEqual([]);
+  });
+
   it('allows the index of a layer and of the own folder', async () => {
     const code = "import { a } from '../core/index';\nimport { b } from './index';\na(b);\n";
     expect(await lint('src/state/example.ts', code)).toEqual([]);
