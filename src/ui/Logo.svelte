@@ -1,11 +1,7 @@
-<!-- A small radar chart. public/favicon.svg is the same drawing without the spokes, which would blur when it is that small. -->
+<!-- A small radar chart, without spokes because these would blur at this size -->
 <svg viewBox="0 0 32 32" aria-hidden="true">
-  <path
-    class="spokes"
-    d="M16 16.5V2.5M16 16.5 29.3 12.2M16 16.5 24.2 27.8M16 16.5 7.8 27.8M16 16.5 2.7 12.2"
-  />
   <path class="edge" d="M16 2.5 29.3 12.2 24.2 27.8H7.8L2.7 12.2Z" />
-  <path class="area" d="M16 7.5 21 14.9 21.9 24.6 13 20.6 8 13.9Z" />
+  <path class="area" d="M16 8 21.2 14.8 21.6 24 13 20.6 8.6 14.1Z" />
 </svg>
 
 <style>
@@ -19,13 +15,8 @@
     stroke-linecap: round;
   }
 
-  .spokes {
-    stroke-width: 1.5;
-    stroke-opacity: 0.45;
-  }
-
   .edge {
-    stroke-width: 2;
+    stroke-width: 2.75;
   }
 
   .area {

@@ -28,7 +28,7 @@
   .island {
     display: flex;
     align-items: center;
-    padding: calc(var(--space-1) - 1px);
+    padding: calc(var(--island-padding) - 1px);
   }
 
   .divider {

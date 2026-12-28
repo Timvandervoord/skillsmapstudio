@@ -26,8 +26,7 @@
   main {
     display: flex;
     flex-direction: column;
-    width: calc(100% - 2 * var(--page-margin));
-    max-width: var(--sheet-width);
+    width: calc(100% - 2 * var(--page-margin-inline));
     margin-inline: auto;
     padding: var(--sheet-padding);
     background-color: var(--color-surface);
@@ -38,12 +37,13 @@
 
   h1 {
     font-size: var(--font-size-title);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
 
   .description {
+    max-width: var(--text-width);
     margin-top: var(--space-1);
     color: var(--color-text-secondary);
   }
@@ -76,7 +76,7 @@
   }
 
   .empty p {
-    max-width: var(--text-width);
+    max-width: var(--text-width-short);
     text-wrap: balance;
   }
 </style>

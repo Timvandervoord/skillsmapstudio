@@ -5,7 +5,7 @@
   --font-size-small: 0.875rem;
   --font-size-normal: 1rem;
   --font-size-section: 1.25rem;
-  --font-size-title: clamp(1.75rem, 1.25rem + 2vw, 2.5rem);
+  --font-size-title: 2.5rem;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -18,8 +18,7 @@
   --color-on-accent-tint: #0a58ca;
   --color-text: #212529;
   --color-text-secondary: #495057;
-  --color-page: #f8f9fa;
-  --color-grid: #e9ecef;
+  --color-page: #efefef;
   --color-surface: #fff;
   --color-island: rgb(255 255 255 / 90%);
   --color-divider: #e5e7eb;
@@ -28,7 +27,6 @@
   --color-error: #b42318;
   --opacity-disabled: 0.5;
 
-  --grid-size: 40px;
   --island-blur: 10px;
 
   --radius-button: 8px;
@@ -48,23 +46,28 @@
   --space-6: 24px;
   --space-8: 32px;
 
-  --page-margin: var(--space-4);
+  /* Around the islands, the sheet and the dock */
+  --page-margin-block: var(--space-4);
+  --page-margin-inline: var(--space-6);
   --sheet-padding: var(--space-8);
-  --sheet-width: 1200px;
   --menu-width: 264px;
-  --text-width: 26rem;
+  --text-width: 40rem;
+  --text-width-short: 26rem;
 
   /* In rem, to grow along with the text */
-  --icon-size: 1.125rem;
+  --icon-size: 1.25rem;
   --icon-size-small: 0.875rem;
   --icon-size-large: 2rem;
-  --logo-size: 2rem;
+  --logo-size: 1.375rem;
   --marker-width: 1rem;
-  /* Also the smallest size of anything to tap */
-  --control-size: 44px;
-  --island-height: calc(var(--control-size) + 2 * var(--space-1));
-  /* What the islands and the dock each cover of the page */
-  --bar-space: calc(var(--island-height) + 2 * var(--page-margin));
+
+  --control-size: 2.25rem;
+  --dock-control-size: 2.5rem;
+  /* Including the border */
+  --island-padding: 5px;
+  --dock-padding: 6px;
+  --island-height: calc(var(--control-size) + 2 * var(--island-padding));
+  --dock-height: calc(var(--dock-control-size) + 2 * var(--dock-padding));
 
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 2px;
@@ -73,8 +76,19 @@
 
 @media (width < 48rem) {
   :root {
-    --page-margin: var(--space-2);
+    --font-size-title: 1.75rem;
+    --page-margin-block: var(--space-2);
+    --page-margin-inline: var(--space-2);
     --sheet-padding: var(--space-4);
+  }
+}
+
+/* Large enough for a finger. Not in rem: controls grow with their content, and five times a larger
+   minimum would not fit on a phone with enlarged text. */
+@media (width < 48rem), (pointer: coarse) {
+  :root {
+    --control-size: 44px;
+    --dock-control-size: 44px;
   }
 }
 

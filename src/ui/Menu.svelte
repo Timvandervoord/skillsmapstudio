@@ -97,10 +97,10 @@
 
 <style>
   [popover] {
-    inset: calc(var(--page-margin) + var(--island-height) + var(--space-2)) auto auto
-      var(--page-margin);
+    inset: calc(var(--page-margin-block) + var(--island-height) + var(--space-2)) auto auto
+      var(--page-margin-inline);
     width: var(--menu-width);
-    max-height: calc(100dvh - var(--bar-space) - var(--space-2));
+    max-height: calc(100dvh - var(--island-height) - 2 * var(--page-margin-block) - var(--space-2));
     margin: 0;
     padding: 0;
     color: var(--color-text);
@@ -146,7 +146,7 @@
     align-items: center;
     justify-content: space-between;
     margin-inline: var(--space-2);
-    padding: var(--space-2) var(--space-3) var(--space-2) 0;
+    padding: var(--space-2) var(--space-2) var(--space-2) 0;
     border-top: 1px solid var(--color-divider);
   }
 

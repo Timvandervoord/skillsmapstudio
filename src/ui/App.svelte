@@ -51,7 +51,7 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     justify-content: space-between;
-    padding: var(--page-margin);
+    padding: var(--page-margin-block) var(--page-margin-inline);
     /* The page between the islands stays usable */
     pointer-events: none;
   }
@@ -64,13 +64,15 @@
     display: flex;
     gap: var(--space-2);
     align-items: center;
-    padding: calc(var(--space-1) - 1px);
+    padding: calc(var(--island-padding) - 1px);
     padding-inline-end: var(--space-4);
   }
 
   .name {
     font-size: var(--font-size-section);
     font-weight: var(--font-weight-semibold);
+    /* So that large text does not make the island higher than its buttons */
+    line-height: 1;
   }
 
   @media (width < 48rem) {
@@ -79,8 +81,11 @@
     }
   }
 
-  /* On a low screen, or strongly zoomed in, fixed bars would leave no room for the page */
-  @media (height < 25rem) {
+  /* On a low screen, or strongly zoomed in, fixed bars would leave no room for the page. The same
+     goes when the islands do not fit next to each other. That takes 6 buttons, the logo and the
+     space around them: the first width is for buttons of 44px, the second for buttons that are
+     wider because their icon grew along with the text. */
+  @media (height < 25rem), (width < calc(1.5rem + 320px)), (width < calc(9rem + 152px)) {
     header {
       position: static;
     }

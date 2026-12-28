@@ -286,11 +286,75 @@ for (const viewport of [
   });
 }
 
+for (const { width, height, fontSize, sticks } of [
+  { width: 360, height: 640, fontSize: 16, sticks: true },
+  { width: 360, height: 640, fontSize: 24, sticks: false },
+  { width: 412, height: 915, fontSize: 32, sticks: false },
+  { width: 320, height: 640, fontSize: 16, sticks: false },
+]) {
+  test.describe(`${width} px wide with text of ${fontSize} px`, () => {
+    test.use({ viewport: { width, height } });
+
+    test('never covers what has focus', async ({ page }) => {
+      // The setting of the browser itself, because media queries ignore a font size on the page.
+      const browser = await page.context().newCDPSession(page);
+      await browser.send('Page.setFontSizes', { fontSizes: { standard: fontSize } });
+      await page.goto('./');
+      await page.getByRole('main').evaluate((main) => {
+        for (let count = 0; count < 40; count += 1) {
+          const row = document.createElement('p');
+          const button = document.createElement('button');
+          button.textContent = 'Probe';
+          row.append(button);
+          main.append(row);
+        }
+      });
+
+      const probes = page.getByRole('button', { name: 'Probe' });
+      await probes.first().focus();
+      for (const [key, last] of [
+        ['Tab', probes.last()],
+        ['Shift+Tab', probes.first()],
+      ] as const) {
+        for (let step = 1; step < 40; step += 1) {
+          await page.keyboard.press(key);
+          const covered = await page.evaluate(() => {
+            const box = (element: Element | null) => element?.getBoundingClientRect();
+            const focused = box(document.activeElement);
+            // The islands are in the order of the page, so the last one is the lowest.
+            const island = box(document.querySelector('header > :last-child'));
+            const dock = box(document.querySelector('nav'));
+            if (!focused || !island || !dock) return true;
+            return focused.top < island.bottom || focused.bottom > dock.top;
+          });
+          expect(covered, `${key} ${step}`).toBe(false);
+        }
+        await expect(last).toBeFocused();
+      }
+
+      // Two rows of islands would take too much of a small screen, so these scroll along.
+      await probes.last().focus();
+      if (sticks) await expect(menuButton(page)).toBeInViewport({ ratio: 1 });
+      else await expect(menuButton(page)).not.toBeInViewport();
+    });
+  });
+}
+
 for (const { locale, language, sections } of languages) {
-  for (const viewport of [wide, narrow]) {
-    test.describe(`${language}, ${viewport.width} px wide`, () => {
+  for (const { viewport, touch, smallest } of [
+    { viewport: wide, touch: false, smallest: 36 },
+    { viewport: wide, touch: true, smallest: 44 },
+    { viewport: narrow, touch: false, smallest: 44 },
+  ]) {
+    test.describe(`${language}, ${viewport.width} px wide, ${touch ? 'touch' : 'mouse'}`, () => {
       // Without transitions, so that no colour is measured halfway a change.
-      test.use({ locale, viewport, contextOptions: { reducedMotion: 'reduce' } });
+      test.use({
+        locale,
+        viewport,
+        hasTouch: touch,
+        isMobile: touch,
+        contextOptions: { reducedMotion: 'reduce' },
+      });
 
       test('has no accessibility violations', async ({ page }) => {
         await page.goto('./');
@@ -308,6 +372,7 @@ for (const { locale, language, sections } of languages) {
 
       test('fits, with everything large enough to tap', async ({ page }) => {
         await page.goto('./');
+        expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(touch);
         for (const name of sections) {
           await dock(page).getByRole('link', { name, exact: true }).click();
           await expectSection(page, name);
@@ -322,11 +387,14 @@ for (const { locale, language, sections } of languages) {
         const targets = await page.getByRole('button').or(page.getByRole('link')).all();
         // The menu button, 5 actions, 5 sections, and 7 items and 2 languages in the menu
         expect(targets).toHaveLength(20);
+        for (const link of await dock(page).getByRole('link').all()) {
+          expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(Math.max(smallest, 40));
+        }
         for (const target of targets) {
           const box = await target.boundingBox();
           const label = await target.innerText();
-          expect(box?.width, `width of ${label}`).toBeGreaterThanOrEqual(44);
-          expect(box?.height, `height of ${label}`).toBeGreaterThanOrEqual(44);
+          expect(box?.width, `width of ${label}`).toBeGreaterThanOrEqual(smallest);
+          expect(box?.height, `height of ${label}`).toBeGreaterThanOrEqual(smallest);
           expect(box?.x, `left of ${label}`).toBeGreaterThanOrEqual(0);
           expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(viewport.width);
         }

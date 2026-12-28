@@ -31,9 +31,9 @@
   /* Part of the page instead of on top of it, so at the end of the page it covers nothing */
   nav {
     position: sticky;
-    bottom: var(--page-margin);
+    bottom: var(--page-margin-block);
     width: fit-content;
-    margin: var(--page-margin) auto;
+    margin: var(--page-margin-block) auto;
     background-color: var(--color-surface);
     border: 1px solid var(--color-divider);
     border-radius: var(--radius-round);
@@ -43,10 +43,17 @@
   ul {
     display: flex;
     gap: var(--space-1);
-    padding: calc(var(--space-1) - 1px);
+    padding: calc(var(--dock-padding) - 1px);
+  }
+
+  /* Without the line height of text around the link */
+  li {
+    display: flex;
   }
 
   .control {
+    min-width: var(--dock-control-size);
+    min-height: var(--dock-control-size);
     padding-inline: var(--space-4);
     border-radius: var(--radius-round);
   }
