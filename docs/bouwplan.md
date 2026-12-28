@@ -77,6 +77,7 @@ Ontwerp: 6 (Opbouw, Start), 8.
 Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 
 - Skillslijst en specificatie met lezen en bewerken in ULO-format.
+- In `core`: tellen wat er meegaat bij het verwijderen van een skill, en of een niveau het laagste is (voor keuzelijst en waarschuwing).
 
 **Klaar als:**
 - E2e: skill maken, leeruitkomst met een R-, V- en K-regel invullen, sluiten, heropenen, alles staat er.
@@ -87,6 +88,10 @@ Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 ## [ ] Mijlpaal 4: niveaus, rollen en mapping
 
 Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
+
+- In `core`: tellen hoeveel inschattingen er meegaan bij het verwijderen van een rol.
+- Voorleggen aan Tim: uitleg bij het toevoegen van een niveau onder bestaande niveaus, omdat alle rangen dan opschuiven, en
+  vooraf melden dat leeruitkomsten door verplaatsen of verwijderen op het laagste niveau komen.
 
 **Klaar als:**
 - E2e: niveau hernoemen, toevoegen, verplaatsen en een gebruikt niveau verwijderen met vervanging.
