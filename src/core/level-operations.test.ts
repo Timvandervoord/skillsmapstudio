@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bakery, deepFreeze, ids, testId } from './fixtures/bakery';
+import { bakery, deepFreeze, ids, open, testId } from './fixtures/bakery';
 import {
   addLevel,
   countLevelUse,
@@ -8,13 +8,6 @@ import {
   removeLevel,
   updateLevel,
 } from './level-operations';
-import type { OperationResult } from './operation';
-import type { SkillsMap } from './schema';
-
-function open(result: OperationResult): SkillsMap {
-  if (!result.ok) throw new Error(result.error.code);
-  return result.map;
-}
 
 const [none, some, all] = bakery.levels;
 const extra = { id: ids.unused, name: 'Extra', taskDescription: '', personDescription: '' };

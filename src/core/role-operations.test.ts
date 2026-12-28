@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { bakery, ids, testId } from './fixtures/bakery';
-import type { OperationResult } from './operation';
+import { bakery, ids, open, testId } from './fixtures/bakery';
 import { addRole, clearRating, removeRole, setRating, updateRole } from './role-operations';
-import type { SkillsMap } from './schema';
-
-function open(result: OperationResult): SkillsMap {
-  if (!result.ok) throw new Error(result.error.code);
-  return result.map;
-}
 
 const [baker, seller] = bakery.roles;
 

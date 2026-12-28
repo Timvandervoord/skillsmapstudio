@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bakery, deepFreeze, ids, testId } from './fixtures/bakery';
-import type { OperationResult } from './operation';
+import { bakery, deepFreeze, ids, open, testId } from './fixtures/bakery';
 import type { LearningOutcome, OutcomeRow, Skill, SkillsMap } from './schema';
 import {
   addOutcome,
@@ -14,11 +13,6 @@ import {
   updateRow,
   updateSkill,
 } from './skill-operations';
-
-function open(result: OperationResult): SkillsMap {
-  if (!result.ok) throw new Error(result.error.code);
-  return result.map;
-}
 
 function getSkill(map: SkillsMap, skillId: string): Skill {
   const skill = map.skills.find(({ id }) => id === skillId);
@@ -155,6 +149,13 @@ describe('learning outcomes', () => {
     const refused = { ok: false, error: { code: 'lowest-level', field: 'levelId' } };
     expect(addOutcome(bakery, ids.baking, { id: ids.unused, levelId: ids.none })).toEqual(refused);
     expect(updateOutcome(bakery, ids.bread, { levelId: ids.none })).toEqual(refused);
+  });
+
+  it('can get the level just above the lowest', () => {
+    const added = open(addOutcome(bakery, ids.selling, { id: ids.unused, levelId: ids.some }));
+    expect(getOutcome(added, ids.unused).levelId).toBe(ids.some);
+    const updated = open(updateOutcome(bakery, ids.cake, { levelId: ids.some }));
+    expect(getOutcome(updated, ids.cake).levelId).toBe(ids.some);
   });
 
   it('can still change when they already have the lowest level', () => {

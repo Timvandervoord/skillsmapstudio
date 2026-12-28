@@ -1,3 +1,4 @@
+import type { OperationResult } from '../operation';
 import type { Id, OutcomeRow, SkillsMap } from '../schema';
 
 /** Freezes everything, so that a function that changes its input throws. */
@@ -7,6 +8,12 @@ export function deepFreeze<T>(value: T): T {
     Object.values(value).forEach(deepFreeze);
   }
   return value;
+}
+
+/** Gives the document of an operation that has to succeed. */
+export function open(result: OperationResult): SkillsMap {
+  if (!result.ok) throw new Error(result.error.code);
+  return result.map;
 }
 
 /** Gives a valid id that is the same in every run. */
