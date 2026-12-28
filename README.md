@@ -6,7 +6,7 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 ## Status
 
-SkillsMapStudio is in development and **not usable yet**. Only the foundation is there: an empty app with its five sections and a choice between Dutch and English, plus the tests and checks around it.
+SkillsMapStudio is in development and **not usable yet**. Only the foundation is there: an empty app with its five sections and a choice between Dutch and English, plus the tests and checks around it. The data model, the calculations and the safe reading of files exist in `src/core/`, but the app does not use them yet.
 
 These parts do not work yet:
 
@@ -84,4 +84,4 @@ It cannot recognise every secret, and it does not look at older commits. Check `
 
 ## License
 
-SkillsMapStudio is available under the [MIT License](LICENSE). The app also contains Svelte, Bootstrap Icons and the Barlow font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).
+SkillsMapStudio is available under the [MIT License](LICENSE). It also uses Svelte, Zod, Bootstrap Icons and the Barlow font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).

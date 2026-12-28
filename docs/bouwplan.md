@@ -38,7 +38,7 @@ Ontwerp: 10. Vormgeving: Basis en Opbouw.
 - Naast een schermafbeelding van MetroMap Studio is de verwantschap duidelijk. Tim geeft akkoord op uiterlijk en logo.
 - De gebouwde app draait zonder CSP-fouten in de console, ook vanuit een submap.
 
-## [ ] Mijlpaal 1: kern
+## [x] Mijlpaal 1: kern
 
 Ontwerp: 3, 4, 5, 8 (Openen).
 
@@ -102,6 +102,8 @@ Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 ## [ ] Mijlpaal 5: spinnenweb en gapanalyse
 
 Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
+
+- In `core`: sorteren van de gaptabel. Niet-ingeschatte skills staan bij sorteren op gap onderaan, niet tussen de skills met gap 0.
 
 **Klaar als:**
 - De meetkunde is getest: hoeken, stralen, onderbroken lijnen, 3 en 24 assen, 2 en 11 niveaus.
