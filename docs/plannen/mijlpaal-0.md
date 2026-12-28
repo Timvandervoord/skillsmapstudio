@@ -32,7 +32,7 @@ Hoort bij [bouwplan.md](../bouwplan.md). De taken gaan op volgorde; na elke taak
 
 | Criterium | Bewijs |
 |---|---|
-| `verify` op schone checkout | `git clone` naar een tijdelijke map, `npm ci`, `npm run verify` |
+| `verify` op schone checkout | `git clone` naar een tijdelijke map, `npm ci`, `npx playwright install chromium`, `npm run verify` |
 | Svelte in `core` laat lint falen | Test op de ESLint-configuratie en een proef met de hand |
 | `check:public` faalt op `context/` | Test in een tijdelijke repository en een proef met `git add -f` |
 | Verwantschap met MetroMap Studio | Schermafbeeldingen naast elkaar; Tim beslist |
