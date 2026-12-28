@@ -21,7 +21,10 @@ een gebruiker verliest nooit werk zonder waarschuwing. De taken gaan op volgorde
 - Bewaard wordt de tekst van `serialiseSkillsMap`, met de vraag of die al in een bestand staat. Lezen gaat via `parseSkillsMap`.
 - 500 ms na de laatste wijziging, en meteen als het tabblad naar de achtergrond gaat of de pagina sluit. Alleen `pagehide`
   is niet genoeg: WebKit verliest een wijziging op dat moment, maar bewaart die bij `beforeunload` wel.
-- Na een mislukte of onleesbare `load` bewaart de app niets automatisch tot de gebruiker kiest, want er kan nog een document staan.
+- Is de opslag bij het starten geblokkeerd, dan werkt de app door met een blijvende melding en blijft automatisch bewaren uit
+  tot de pagina opnieuw wordt geladen. Er kan namelijk nog een document staan, en dat mag niet worden overschreven.
+- Is het bewaarde document onleesbaar, dan bewaart de gebruiker eerst de ruwe inhoud. Mislukt dat, dan kan hij doorgaan zonder
+  automatisch bewaren; de ruwe inhoud blijft staan.
 - De melding dat automatisch bewaren niet lukt, verdwijnt zodra bewaren weer lukt.
 - Alleen het tabblad met het slot leest en schrijft de automatisch bewaarde mapping. Een tweede tabblad begint met het
   startvenster, meldt blijvend dat het niet automatisch bewaart, en neemt het slot later niet over.
@@ -32,6 +35,16 @@ een gebruiker verliest nooit werk zonder waarschuwing. De taken gaan op volgorde
   opslaan, dan blijft alles zoals het was.
 - Geeft het openen een waarschuwing (nieuwere versie, onbekende velden), dan kiest de gebruiker eerst of hij doorgaat.
 - De grootte van een bestand wordt gecontroleerd voordat het wordt gelezen. Geen geldige UTF-8 is een onleesbaar bestand.
+
+- Is er tijdens het openen nog iets opgeslagen, dan opent het gekozen bestand als niet opgeslagen en zonder koppeling. Het kan
+  namelijk een oude versie zijn van wat net is geschreven.
+- De browser waarschuwt bij sluiten ook zolang er een bestand wordt geschreven of het opslaanvenster openstaat.
+- Na een mislukte poging om op een nieuwe plek op te slaan telt het document als niet opgeslagen.
+
+**Vensters en meldingen**
+- Een vraag geeft altijd een antwoord. Escape betekent annuleren. De vraag over een onleesbaar document kent geen annuleren
+  en is niet weg te klikken.
+- Het menu blijft bruikbaar als een onderdeel van het werkblad niet kan worden getoond.
 
 **Bewerken**
 - Titel en omschrijving zijn op het werkblad te wijzigen. Typen in één veld is één stap, tot de focus het veld verlaat.
