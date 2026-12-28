@@ -14,7 +14,7 @@ Hoort bij [ontwerp.md](ontwerp.md) en [vormgeving.md](vormgeving.md). Werk de mi
 
 Een mijlpaal is pas klaar als alle criteria aantoonbaar kloppen. Lukt er een niet, meld dat dan.
 
-## [ ] Mijlpaal 0: fundament
+## [x] Mijlpaal 0: fundament
 
 Ontwerp: 10. Vormgeving: Basis en Opbouw.
 
