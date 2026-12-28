@@ -1,3 +1,38 @@
+import type { LevelTexts } from '../core/skills-map';
+
+/** The levels that a new mapping starts with, from low to high. */
+const standardLevels: LevelTexts[] = [
+  { name: 'None' },
+  {
+    name: 'Basic knowledge',
+    taskDescription: 'Simplicity, routine, repetition',
+    personDescription: 'Conversation partner, interested person, learner',
+  },
+  {
+    name: 'Basic skills',
+    taskDescription: 'Routine, applying the right standards and working methods',
+    personDescription: 'Starting professional, skilled worker, works under supervision',
+  },
+  {
+    name: 'Competent',
+    taskDescription: 'Less routine, requires experience, problem analysis and solving',
+    personDescription:
+      'Experienced professional, skilled worker, works independently, fully qualified',
+  },
+  {
+    name: 'Experienced',
+    taskDescription:
+      'Complex, non-standard, requires insight, experience and the ability to weigh options',
+    personDescription: 'Front runner, assessor, mastery, service specialist',
+  },
+  {
+    name: 'Expert',
+    taskDescription:
+      'Integration of knowledge and skills from multiple domains, innovative, new solutions',
+    personDescription: 'Expert, innovator, instructor',
+  },
+];
+
 export const en = {
   menu: {
     label: 'Menu',
@@ -24,6 +59,7 @@ export const en = {
     untitled: 'Untitled mapping',
     description: 'Map which skills are needed and which are already there.',
   },
+  standardLevels,
   sections: {
     label: 'Sections',
     skills: {

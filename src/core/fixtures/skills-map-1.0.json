@@ -1,0 +1,124 @@
+{
+  "format": "skills-map",
+  "formatVersion": {
+    "major": 1,
+    "minor": 0
+  },
+  "id": "b2221a58-008a-45a6-8464-7159c324c985",
+  "title": "Bakery de Korenbloem 🥐",
+  "description": "First line\nSecond line with \"quotes\", a \\ and <b>no markup</b>.",
+  "createdAt": "2026-01-05T08:30:00.000Z",
+  "updatedAt": "2026-02-17T16:45:12.345Z",
+  "levels": [
+    {
+      "id": "cd613e30-d8f1-4adf-91b7-584a2265b1f5",
+      "name": "Unfamiliar",
+      "taskDescription": "",
+      "personDescription": ""
+    },
+    {
+      "id": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+      "name": "Helps out",
+      "taskDescription": "Simple steps of a known recipe",
+      "personDescription": "Apprentice"
+    },
+    {
+      "id": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+      "name": "Leads",
+      "taskDescription": "Plans and improves the work",
+      "personDescription": "Head baker"
+    }
+  ],
+  "skills": [
+    {
+      "id": "35bf992d-c9e9-4616-a12e-7696a6cecc1b",
+      "name": "Baking bread",
+      "description": "From dough to loaf.",
+      "outcomes": [
+        {
+          "id": "cd447e35-b8b6-48fe-842e-3d437204e52d",
+          "title": "Bakes sourdough bread",
+          "levelId": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "rows": [
+            {
+              "id": "1a2b8f1f-f1fd-42a2-9755-d4c13a902931",
+              "type": "responsibility",
+              "verb": "Haalt",
+              "object": "bestellingen",
+              "preposition": "bij",
+              "context": "leveranciers",
+              "verbParticle": "op",
+              "requirement": "volgens het weekrooster"
+            },
+            {
+              "id": "05b6e6e3-07d4-4edc-9143-1193e6c3f339",
+              "type": "skill",
+              "verb": "Kneads",
+              "object": "dough",
+              "preposition": "for",
+              "context": "twenty loaves",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "025b413f-8a9a-421e-a648-a7dd06839eb9",
+              "type": "knowledge",
+              "verb": "",
+              "object": "types of flour",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "afbd67f9-6196-49cf-a198-8ad9f06c144a",
+          "title": "",
+          "levelId": null,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "id": "e4b06ce6-0741-47a8-bce4-2c8218072e8c",
+      "name": "Serving customers",
+      "description": "",
+      "outcomes": []
+    },
+    {
+      "id": "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2",
+      "name": "Crème brûlée",
+      "description": "",
+      "outcomes": []
+    }
+  ],
+  "roles": [
+    {
+      "id": "b9d179e0-6c0f-44f5-b813-0c4237730edf",
+      "name": "Morning baker",
+      "description": "Starts at four.",
+      "ratings": {
+        "current": {
+          "35bf992d-c9e9-4616-a12e-7696a6cecc1b": "1e2feb89-414c-443c-9027-c4d1c386bbc4",
+          "e4b06ce6-0741-47a8-bce4-2c8218072e8c": "cd613e30-d8f1-4adf-91b7-584a2265b1f5"
+        },
+        "desired": {
+          "35bf992d-c9e9-4616-a12e-7696a6cecc1b": "78e51061-7311-48a3-82ce-6f447ed4d57b",
+          "e4b06ce6-0741-47a8-bce4-2c8218072e8c": "1e2feb89-414c-443c-9027-c4d1c386bbc4"
+        }
+      }
+    },
+    {
+      "id": "c381e88f-38c0-48fd-8712-b8bc076f3787",
+      "name": "Weekend help",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "9b810e76-6ec9-4286-a3ca-828dd5f4b3b2": "cd613e30-d8f1-4adf-91b7-584a2265b1f5"
+        }
+      }
+    }
+  ]
+}

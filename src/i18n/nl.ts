@@ -26,6 +26,36 @@ export const nl: Texts = {
     untitled: 'Naamloze mapping',
     description: 'Breng in kaart welke skills nodig zijn en welke er al zijn.',
   },
+  standardLevels: [
+    { name: 'Geen' },
+    {
+      name: 'Basiskennis',
+      taskDescription: 'Eenvoud, routine, herhaling',
+      personDescription: 'Gesprekspartner, geïnteresseerde, leerling',
+    },
+    {
+      name: 'Basisvaardig',
+      taskDescription: 'Routine, juiste standaarden en werkwijzen toepassen',
+      personDescription: 'Beginnend professional, vakman, werkt onder begeleiding',
+    },
+    {
+      name: 'Competent',
+      taskDescription: 'Minder routine, ervaring vereist, probleemanalyse en oplossing',
+      personDescription: 'Ervaren professional, vakman, werkt zelfstandig, vakbekwaam',
+    },
+    {
+      name: 'Ervaren',
+      taskDescription:
+        'Complex, niet standaard, vereist inzicht, ervaring en afwegingsvaardigheden',
+      personDescription: 'Koploper, beoordelaar, meesterschap, servicespecialist',
+    },
+    {
+      name: 'Expert',
+      taskDescription:
+        'Integratie van kennis en vaardigheden uit meerdere domeinen, innovatief, nieuwe oplossingen',
+      personDescription: 'Expert, vernieuwer, instructeur',
+    },
+  ],
   sections: {
     label: 'Onderdelen',
     skills: {

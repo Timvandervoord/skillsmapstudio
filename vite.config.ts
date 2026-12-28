@@ -14,5 +14,10 @@ export default defineConfig({
   plugins: [svelte(), contentSecurityPolicy()],
   test: {
     include: ['*.test.ts', 'scripts/**/*.test.ts', 'src/**/*.test.ts'],
+    coverage: {
+      include: ['src/core/**/*.ts'],
+      reporter: ['text'],
+      thresholds: { lines: 95, branches: 95 },
+    },
   },
 });
