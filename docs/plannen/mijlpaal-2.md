@@ -12,10 +12,17 @@ een gebruiker verliest nooit werk zonder waarschuwing. De taken gaan op volgorde
 - Een bestand dat via de bestandskiezer is geopend of opgeslagen, wordt bij Opslaan opnieuw beschreven. Na verversen vraagt
   de app opnieuw om een plek; de koppeling met het bestand wordt niet bewaard.
 - Annuleren in de bestandskiezer is geen fout en verandert niets.
+- Er loopt altijd maar één bestandsactie tegelijk. Lukt schrijven naar hetzelfde bestand niet, dan biedt de app een nieuwe plek aan.
+- Een kopie heet "Kopie van …", in het Engels "Copy of …". Achteraan zou het woord bij een lange titel wegvallen.
+- Kiest iemand in het opslaanvenster een bestaand bestand, dan maakt de browser dat meteen leeg. Mislukt het schrijven daarna,
+  dan vraagt de app duidelijk om opnieuw op te slaan.
 
 **Automatisch bewaren**
 - Bewaard wordt de tekst van `serialiseSkillsMap`, met de vraag of die al in een bestand staat. Lezen gaat via `parseSkillsMap`.
-- 500 ms na de laatste wijziging, en meteen als het tabblad naar de achtergrond gaat.
+- 500 ms na de laatste wijziging, en meteen als het tabblad naar de achtergrond gaat of de pagina sluit. Alleen `pagehide`
+  is niet genoeg: WebKit verliest een wijziging op dat moment, maar bewaart die bij `beforeunload` wel.
+- Na een mislukte of onleesbare `load` bewaart de app niets automatisch tot de gebruiker kiest, want er kan nog een document staan.
+- De melding dat automatisch bewaren niet lukt, verdwijnt zodra bewaren weer lukt.
 - Alleen het tabblad met het slot leest en schrijft de automatisch bewaarde mapping. Een tweede tabblad begint met het
   startvenster, meldt blijvend dat het niet automatisch bewaart, en neemt het slot later niet over.
 - Zonder Web Locks of IndexedDB werkt de app door, met een blijvende melding.
