@@ -1,0 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import packageJson from '../package.json' with { type: 'json' };
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+const licenseFiles: Record<keyof typeof packageJson.dependencies, string> = {
+  '@fontsource/barlow': 'LICENSE',
+  svelte: 'LICENSE.md',
+};
+
+it.each(Object.entries(licenseFiles))('publishes the license of %s to the letter', (name, file) => {
+  expect(read('../public/licenses.txt')).toContain(read(`../node_modules/${name}/${file}`).trim());
+});

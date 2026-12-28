@@ -1,7 +1,40 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-test('loads cleanly, without requests to other addresses', async ({ page, baseURL }) => {
+const languages = [
+  {
+    locale: 'nl-NL',
+    language: 'nl',
+    title: 'Naamloze mapping',
+    sections: ['Skills', 'Mapping', 'Skillsprofiel', 'Gapanalyse', 'Niveaus'],
+  },
+  {
+    locale: 'en-GB',
+    language: 'en',
+    title: 'Untitled mapping',
+    sections: ['Skills', 'Mapping', 'Skills profile', 'Gap analysis', 'Levels'],
+  },
+];
+
+const wide = { width: 1440, height: 900 };
+const narrow = { width: 360, height: 640 };
+
+const menuButton = (page: Page) => page.getByRole('button', { name: 'Menu' });
+const dock = (page: Page) => page.getByRole('navigation');
+// The language buttons exist only while the menu is open, for people and for roles alike.
+const languageButton = (page: Page, name: 'NL' | 'EN') =>
+  page.getByRole('button', { name: new RegExp(`^${name},`) });
+
+async function expectSection(page: Page, name: string): Promise<void> {
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(name);
+  await expect(page).toHaveTitle(`${name} – SkillsMapStudio`);
+  await expect(dock(page).locator('[aria-current="page"]')).toHaveAccessibleName(name);
+}
+
+test('makes no errors and no requests to other addresses on a full tour', async ({
+  page,
+  baseURL,
+}) => {
   const problems: string[] = [];
   page.on('console', (message) => {
     // The browser also reports violations of the Content Security Policy here.
@@ -10,17 +43,294 @@ test('loads cleanly, without requests to other addresses', async ({ page, baseUR
   page.on('pageerror', (error) => problems.push(error.message));
   page.on('requestfailed', (request) => problems.push(`failed: ${request.url()}`));
   page.on('response', (response) => {
-    if (!response.ok()) problems.push(`${response.status()}: ${response.url()}`);
+    // 304 is the browser asking whether its own copy is still current.
+    if (response.status() >= 400) problems.push(`${response.status()}: ${response.url()}`);
   });
   page.on('request', (request) => {
     if (!request.url().startsWith(baseURL ?? '')) problems.push(`outside app: ${request.url()}`);
   });
 
   await page.goto('./');
-
-  await expect(page.getByRole('heading', { name: 'SkillsMapStudio' })).toBeVisible();
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toBeAttached();
-  const accessibility = await new AxeBuilder({ page }).analyze();
-  expect(accessibility.violations).toEqual([]);
+  for (const { language, title, sections } of languages) {
+    await menuButton(page).click();
+    await languageButton(page, language === 'nl' ? 'NL' : 'EN').click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    for (const name of sections) {
+      await dock(page).getByRole('link', { name, exact: true }).click();
+      await expectSection(page, name);
+    }
+  }
+  await page.reload();
+  await expectSection(page, 'Levels');
+
   expect(problems).toEqual([]);
 });
+
+test('keeps the section in the address', async ({ page }) => {
+  await page.goto('./#unknown');
+  await expectSection(page, 'Skills');
+
+  await dock(page).getByRole('link', { name: 'Mapping' }).click();
+  await dock(page).getByRole('link', { name: 'Levels' }).click();
+  await expect(page).toHaveURL(/#levels$/);
+  await page.goBack();
+  await expectSection(page, 'Mapping');
+  await page.goForward();
+  await expectSection(page, 'Levels');
+  await page.reload();
+  await expectSection(page, 'Levels');
+});
+
+test('shows what comes later as disabled buttons', async ({ page }) => {
+  await page.goto('./');
+  await menuButton(page).click();
+
+  for (const name of ['Undo', 'Redo', 'Save', 'Export', 'Help']) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
+  }
+  for (const name of ['New', 'Open', 'Make a copy', 'Example', 'Manual']) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
+  }
+});
+
+for (const [locale, language, title] of [
+  ['nl-BE', 'nl', 'Naamloze mapping'],
+  ['en-GB', 'en', 'Untitled mapping'],
+  ['de-DE', 'en', 'Untitled mapping'],
+] as const) {
+  test.describe(`in a browser set to ${locale}`, () => {
+    test.use({ locale });
+
+    test(`starts in ${language}`, async ({ page }) => {
+      await page.goto('./');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+    });
+  });
+}
+
+for (const storage of ['available', 'blocked'] as const) {
+  test(`changes the language with storage ${storage}`, async ({ page }) => {
+    if (storage === 'blocked') {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'localStorage', {
+          get: () => {
+            throw new DOMException('blocked', 'SecurityError');
+          },
+        });
+      });
+    }
+    await page.goto('./#gaps');
+    await menuButton(page).click();
+    await languageButton(page, 'NL').click();
+
+    await expect(languageButton(page, 'NL')).toHaveAttribute('aria-pressed', 'true');
+    await expect(languageButton(page, 'EN')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
+    await expectSection(page, 'Gapanalyse');
+
+    // Without storage the choice cannot survive, but the app has to start all the same.
+    await page.reload();
+    await expectSection(page, storage === 'available' ? 'Gapanalyse' : 'Gap analysis');
+  });
+}
+
+test('operates the menu with only the keyboard', async ({ page }) => {
+  await page.goto('./');
+  const button = menuButton(page);
+  const sourceCode = page.getByRole('link', { name: /^Source code/ });
+
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect(sourceCode).toBeHidden();
+  await page.keyboard.press('Enter');
+  await expect(sourceCode).toBeVisible();
+
+  await page.keyboard.press('Tab');
+  await expect(sourceCode).toBeFocused();
+  await expect(sourceCode).toHaveAccessibleName(/opens in a new tab/);
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /^Licenses/ })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(languageButton(page, 'NL')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(languageButton(page, 'EN')).toBeFocused();
+
+  await page.keyboard.press('Escape');
+  await expect(sourceCode).toBeHidden();
+  await expect(button).toBeFocused();
+
+  // An open menu must not cover the next element that gets focus.
+  await page.keyboard.press('Space');
+  await expect(sourceCode).toBeVisible();
+  for (let step = 0; step < 5; step += 1) await page.keyboard.press('Tab');
+  await expect(sourceCode).toBeHidden();
+  await expect(dock(page).getByRole('link', { name: 'Skills', exact: true })).toBeFocused();
+});
+
+test('closes the menu with a click elsewhere or on its own button', async ({ page }) => {
+  await page.goto('./');
+  const group = page.getByRole('group', { name: 'Language' });
+
+  await menuButton(page).click();
+  await expect(group).toBeVisible();
+  await page.getByText('No skills yet.').click();
+  await expect(group).toBeHidden();
+
+  await menuButton(page).click();
+  await expect(group).toBeVisible();
+  await menuButton(page).click();
+  await expect(group).toBeHidden();
+});
+
+test('opens the licenses of what the build contains', async ({ page }) => {
+  await page.goto('./');
+  await menuButton(page).click();
+  const opened = page.waitForEvent('popup');
+  await page.getByRole('link', { name: /^Licenses/ }).click();
+  const licenses = await opened;
+  for (const name of [
+    'Svelte Contributors',
+    'The Bootstrap Authors',
+    'The Barlow Project Authors',
+  ]) {
+    await expect(licenses.getByText(name).first()).toBeVisible();
+  }
+});
+
+test('loads other parts of the font only for text that needs them', async ({ page }) => {
+  const fonts = new Set<string>();
+  page.on('request', (request) => {
+    const subset = /barlow-(.+)-\d+-normal/.exec(request.url())?.[1];
+    if (subset) fonts.add(subset);
+  });
+  await page.goto('./');
+  for (const { language, sections } of languages) {
+    await menuButton(page).click();
+    await languageButton(page, language === 'nl' ? 'NL' : 'EN').click();
+    for (const name of sections) {
+      await dock(page).getByRole('link', { name, exact: true }).click();
+      await expectSection(page, name);
+      await page.evaluate(() => document.fonts.ready);
+    }
+  }
+  expect([...fonts]).toEqual(['latin']);
+
+  await page.getByRole('heading', { level: 1 }).evaluate((heading) => {
+    heading.textContent = 'Šł';
+  });
+  await expect.poll(() => [...fonts]).toEqual(['latin', 'latin-ext']);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`with forced colours in a ${colorScheme} theme`, () => {
+    test.use({ colorScheme, contextOptions: { forcedColors: 'active' } });
+
+    test('marks the current section and language with a line', async ({ page }) => {
+      await page.goto('./#mapping');
+      await menuButton(page).click();
+
+      for (const [target, marked] of [
+        [dock(page).getByRole('link', { name: 'Mapping' }), true],
+        [dock(page).getByRole('link', { name: 'Skills', exact: true }), false],
+        [languageButton(page, 'EN'), true],
+        [languageButton(page, 'NL'), false],
+      ] as const) {
+        const line = await target.evaluate((element) => {
+          const style = getComputedStyle(element, '::after');
+          const visible =
+            style.content !== 'none' &&
+            style.borderBottomStyle === 'solid' &&
+            parseFloat(style.borderBottomWidth) >= 2 &&
+            parseFloat(style.width) > 0;
+          return visible && style.borderBottomColor === getComputedStyle(element).color;
+        });
+        expect(line).toBe(marked);
+      }
+    });
+
+    test('shows icons in the colour of their text, without a background', async ({ page }) => {
+      await page.goto('./#mapping');
+      for (const name of ['Mapping', 'Levels']) {
+        const link = dock(page).getByRole('link', { name });
+        const color = await link.evaluate((element) => getComputedStyle(element).color);
+        // The browser does not replace these colours of an icon, so they would clash with the theme.
+        await expect(link.locator('svg')).toHaveCSS('color', color);
+        await expect(link.locator('svg')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+      }
+    });
+  });
+}
+
+for (const viewport of [
+  { width: 720, height: 450 },
+  { width: 1024, height: 400 },
+]) {
+  test.describe(`in a low window of ${viewport.width} by ${viewport.height}`, () => {
+    test.use({ viewport });
+
+    test('keeps the dock and the languages in view', async ({ page }) => {
+      await page.goto('./');
+      await expect(dock(page)).toBeInViewport({ ratio: 1 });
+      await menuButton(page).click();
+      await expect(languageButton(page, 'NL')).toBeInViewport({ ratio: 1 });
+      await expect(page.getByText(/^Version/)).toBeInViewport({ ratio: 1 });
+
+      const licenses = page.getByRole('link', { name: /^Licenses/ });
+      await licenses.focus();
+      await expect(licenses).toBeInViewport({ ratio: 1 });
+      await expect(languageButton(page, 'NL')).toBeInViewport({ ratio: 1 });
+    });
+  });
+}
+
+for (const { locale, language, sections } of languages) {
+  for (const viewport of [wide, narrow]) {
+    test.describe(`${language}, ${viewport.width} px wide`, () => {
+      // Without transitions, so that no colour is measured halfway a change.
+      test.use({ locale, viewport, contextOptions: { reducedMotion: 'reduce' } });
+
+      test('has no accessibility violations', async ({ page }) => {
+        await page.goto('./');
+        for (const name of sections) {
+          await dock(page).getByRole('link', { name, exact: true }).click();
+          await expectSection(page, name);
+          expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+          await menuButton(page).click();
+          await expect(languageButton(page, 'EN')).toBeVisible();
+          expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+          await page.keyboard.press('Escape');
+        }
+      });
+
+      test('fits, with everything large enough to tap', async ({ page }) => {
+        await page.goto('./');
+        for (const name of sections) {
+          await dock(page).getByRole('link', { name, exact: true }).click();
+          await expectSection(page, name);
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          );
+          expect(overflow).toBe(0);
+        }
+
+        await menuButton(page).click();
+        await expect(languageButton(page, 'EN')).toBeVisible();
+        const targets = await page.getByRole('button').or(page.getByRole('link')).all();
+        // The menu button, 5 actions, 5 sections, and 7 items and 2 languages in the menu
+        expect(targets).toHaveLength(20);
+        for (const target of targets) {
+          const box = await target.boundingBox();
+          const label = await target.innerText();
+          expect(box?.width, `width of ${label}`).toBeGreaterThanOrEqual(44);
+          expect(box?.height, `height of ${label}`).toBeGreaterThanOrEqual(44);
+          expect(box?.x, `left of ${label}`).toBeGreaterThanOrEqual(0);
+          expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(viewport.width);
+        }
+      });
+    });
+  }
+}

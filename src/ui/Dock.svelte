@@ -1,0 +1,65 @@
+<script lang="ts">
+  import { sections, type Section } from '../state/section';
+  import Icon from './Icon.svelte';
+  import { sectionIcons } from './section-icons';
+  import { getTexts } from './texts';
+
+  let { current }: { current: Section } = $props();
+
+  const texts = $derived(getTexts().sections);
+</script>
+
+<nav aria-label={texts.label}>
+  <ul>
+    {#each sections as section (section)}
+      <li>
+        <a
+          class="control"
+          href="#{section}"
+          title={texts[section].name}
+          aria-current={section === current ? 'page' : undefined}
+        >
+          <Icon name={sectionIcons[section]} />
+          <span class="visually-hidden-when-narrow">{texts[section].name}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
+</nav>
+
+<style>
+  /* Part of the page instead of on top of it, so at the end of the page it covers nothing */
+  nav {
+    position: sticky;
+    bottom: var(--page-margin);
+    width: fit-content;
+    margin: var(--page-margin) auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-round);
+    box-shadow: var(--shadow-dock);
+  }
+
+  ul {
+    display: flex;
+    gap: var(--space-1);
+    padding: calc(var(--space-1) - 1px);
+  }
+
+  .control {
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-round);
+  }
+
+  @media (width < 48rem) {
+    .control {
+      padding-inline: var(--space-3);
+    }
+  }
+
+  @media (height < 25rem) {
+    nav {
+      position: static;
+    }
+  }
+</style>
