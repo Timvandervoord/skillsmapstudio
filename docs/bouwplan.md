@@ -69,6 +69,8 @@ Ontwerp: 6 (Opbouw, Start), 8.
 - Beide opslagroutes zijn getest: met en zonder File System Access API.
 - Een tweede tabblad overschrijft niets.
 - Met geblokkeerde IndexedDB blijft de app bruikbaar en waarschuwt hij.
+- Nadert een mapping 5 MB, dan waarschuwt de app. Een wijziging die eroverheen gaat, wordt geweigerd met uitleg, zodat elk
+  opgeslagen bestand weer te openen is.
 
 ## [ ] Mijlpaal 3: skills en leeruitkomsten
 

@@ -22,6 +22,7 @@ Hoort bij [bouwplan.md](../bouwplan.md) en hoofdstuk 3, 4, 5 en 8 (Openen) van [
 - Een fout heeft een code en een plek (pad in het document), nooit de inhoud zelf. De interface maakt er later een zin van.
 - Onbekende velden vallen weg, ook bij dezelfde versie. Het resultaat bevat dan een waarschuwing, zodat niets stil verdwijnt.
   Bij een nieuwere minor is er altijd een waarschuwing.
+- Een bestand dat na opslaan groter dan 5 MB zou zijn, wordt geweigerd als te groot, ook als het zelf kleiner is.
 - Een oudere versie zonder bekende omzetting wordt geweigerd.
 - Zod mag geen code genereren (`jitless`): de CSP verbiedt dat en de browser zou het als fout melden.
 

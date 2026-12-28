@@ -114,7 +114,8 @@ Regels:
 
 Grenzen [O]: bestand 5 MB, 200 skills, 100 rollen, 50 leeruitkomsten per skill, 50 regels per leeruitkomst,
 namen en titels 200 tekens, overige tekst 5.000 tekens. De grenzen staan op één plek in de code en gelden
-zowel in de schermen als bij het openen van een bestand.
+zowel in de schermen als bij het openen van een bestand. De 5 MB geldt voor het bestand zoals de app het opslaat, dus
+met inspringing: wat open kan, is na opslaan ook weer te openen [T].
 
 ### Standaardniveaus
 
