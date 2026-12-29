@@ -119,3 +119,15 @@ export function analyseGap(map: SkillsMap, from: GapSide, to: GapSide): GapResul
     },
   };
 }
+
+/** In the order of the mapping, or with the largest gap first. */
+export type SkillOrder = 'skills' | 'gap';
+
+/**
+ * Sorts the outcome of an analysis, which is in the order of the mapping. By gap, equal gaps keep
+ * that order, and skills without a rating come last: their gap is unknown, which is not 0.
+ */
+export function sortSkillGaps(skills: readonly SkillGap[], order: SkillOrder): SkillGap[] {
+  if (order === 'skills') return [...skills];
+  return skills.toSorted((first, second) => (second.gap ?? -1) - (first.gap ?? -1));
+}

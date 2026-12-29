@@ -8,6 +8,7 @@ import type { TabSlot } from '../platform/tab-slot';
 import { Autosave } from './autosave.svelte';
 import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
+import { GapChoices } from './gap-choices.svelte';
 import { LevelChanges } from './level-changes';
 import { OpenDocument } from './open-document.svelte';
 import type { RatingView } from './rating-view';
@@ -32,6 +33,7 @@ export class Session {
   readonly roleRemoval: RoleRemoval;
   readonly levelChanges: LevelChanges;
   readonly panel: SpecificationPanel;
+  readonly gapChoices: GapChoices;
   /** What the matrix shows. Here, so that it stays while the user visits another part of the app. */
   ratingView = $state<RatingView>('both');
   #isReady = $state(false);
@@ -44,10 +46,12 @@ export class Session {
     this.autosave = new Autosave(platform.autosaves, () => this.#createAutosave());
     this.document = new OpenDocument((change) => {
       this.panel.follow(change);
+      this.gapChoices.follow(change);
       if (change === 'replaced') this.ratingView = 'both';
       this.autosave.schedule();
     });
     this.panel = new SpecificationPanel(this.document);
+    this.gapChoices = new GapChoices(this.document);
     this.removal = new SkillRemoval(this.document, this.conversation);
     this.roleRemoval = new RoleRemoval(this.document, this.conversation);
     this.levelChanges = new LevelChanges(this.document, this.conversation);

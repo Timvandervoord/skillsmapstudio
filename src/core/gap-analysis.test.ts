@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { bakery, deepFreeze, ids, open } from './fixtures/bakery';
 import { createScale, roleA, roleB, type SkillPlan } from './fixtures/scale';
-import { analyseGap, chooseSides, type GapAnalysis, type GapSide } from './gap-analysis';
+import { workshop, workshopIds } from './fixtures/workshop';
+import {
+  analyseGap,
+  chooseSides,
+  type GapAnalysis,
+  type GapSide,
+  sortSkillGaps,
+} from './gap-analysis';
 import { clearRating } from './role-operations';
 import type { SkillsMap } from './schema';
+import { parseSkillsMap, serialiseSkillsMap } from './skills-map-file';
 
 const current: GapSide = { roleId: roleA, side: 'current' };
 const desired: GapSide = { roleId: roleA, side: 'desired' };
@@ -265,4 +273,86 @@ it('gives the outcomes of the worked example', () => {
   ]);
   expect(analysis.totalGap).toBe(3);
   expect(analysis.unratedCount).toBe(2);
+});
+
+describe('the worked example in docs/plannen/mijlpaal-5.md', () => {
+  const planner = workshopIds.planner;
+  const unrated = { status: 'unrated', gap: null, missing: [], without: [] };
+  const met = { status: 'met', gap: 0, missing: [], without: [] };
+
+  it('is a file that opens without a warning', () => {
+    expect(parseSkillsMap(serialiseSkillsMap(workshop))).toEqual({
+      ok: true,
+      map: workshop,
+      warnings: [],
+    });
+  });
+
+  it('compares a role now and later', () => {
+    const { from, to } = chooseSides(workshop, planner, planner);
+    const analysis = analyse(workshop, from, to);
+    expect(summarise(analysis)).toEqual([
+      {
+        from: 2,
+        to: 4,
+        status: 'gap',
+        gap: 2,
+        missing: ['Solves complaints', 'Prevents complaints'],
+        without: ['Knows the house rules'],
+      },
+      { from: 3, to: 3, ...met },
+      { from: 4, to: 2, ...met, status: 'surplus' },
+      { from: null, to: 3, ...unrated },
+      { from: 0, to: 1, status: 'gap', gap: 1, missing: ['Places an order'], without: [] },
+      { from: 0, to: 0, ...met },
+    ]);
+    expect(analysis).toMatchObject({ totalGap: 3, unratedCount: 1 });
+  });
+
+  it('compares the current role with a new role', () => {
+    const { from, to } = chooseSides(workshop, planner, workshopIds.supervisor);
+    const analysis = analyse(workshop, from, to);
+    expect(summarise(analysis)).toEqual([
+      {
+        from: 2,
+        to: 5,
+        status: 'gap',
+        gap: 3,
+        missing: ['Solves complaints', 'Prevents complaints', 'Improves the procedure'],
+        without: ['Knows the house rules'],
+      },
+      { from: 3, to: 4, status: 'gap', gap: 1, missing: ['Plans for a team'], without: [] },
+      { from: 4, to: 4, ...met },
+      { from: null, to: null, ...unrated },
+      { from: 0, to: 0, ...met },
+      { from: 0, to: 2, status: 'gap', gap: 2, missing: [], without: [] },
+    ]);
+    expect(analysis).toMatchObject({ totalGap: 6, unratedCount: 1 });
+  });
+});
+
+describe('sortSkillGaps', () => {
+  // The gaps are: unknown, 0 (surplus), 1, 3, 0 (met), 1, unknown.
+  const { skills } = analyse(
+    createScale(6, [
+      { current: null, desired: 5 },
+      { current: 4, desired: 2 },
+      { current: 1, desired: 2 },
+      { current: 1, desired: 4 },
+      { current: 3, desired: 3 },
+      { current: 0, desired: 1 },
+      { current: 2, desired: null },
+    ]),
+  );
+  const positions = (sorted: typeof skills) => sorted.map((skill) => skills.indexOf(skill));
+
+  it('keeps the order of the skills', () => {
+    expect(positions(sortSkillGaps(skills, 'skills'))).toEqual([0, 1, 2, 3, 4, 5, 6]);
+  });
+
+  it('puts the largest gap first, keeps equal gaps in order, and unrated skills last', () => {
+    deepFreeze(skills);
+    expect(positions(sortSkillGaps(skills, 'gap'))).toEqual([3, 2, 5, 1, 4, 0, 6]);
+    expect(sortSkillGaps([], 'gap')).toEqual([]);
+  });
 });

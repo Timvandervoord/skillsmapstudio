@@ -1,6 +1,7 @@
 import { hasVisibleText } from './visible-text';
 
-const extension = '.skillsmap.json';
+/** What an image of a chart can be, which is also the extension of the file. */
+export type ImageType = 'png' | 'svg';
 
 /**
  * Without the extension, in UTF-8. Most systems allow 255 bytes for the whole name. This leaves room
@@ -21,10 +22,19 @@ const reservedName = /^(con|prn|aux|nul|conin\$|conout\$|(com|lpt)[1-9¹²³]) *
  *   usable name itself
  */
 export function createFileName(title: string, fallback: string): string {
+  return `${createStem(title, fallback)}.skillsmap.json`;
+}
+
+/** Gives a name for an image that belongs to a mapping, by the same rules as `createFileName`. */
+export function createImageFileName(title: string, fallback: string, type: ImageType): string {
+  return `${createStem(title, fallback)}.${type}`;
+}
+
+function createStem(title: string, fallback: string): string {
   const readable = trim(title.replace(unsafeCharacters, ' ').replace(/\s+/g, ' '));
   const shortened = trim(shorten(readable));
   const stem = hasVisibleText(shortened.replaceAll('.', '')) ? shortened : fallback;
-  return `${reservedName.test(stem) ? '_' : ''}${stem}${extension}`;
+  return `${reservedName.test(stem) ? '_' : ''}${stem}`;
 }
 
 /** Windows ignores spaces and dots at the end, and a dot at the start hides a file elsewhere. */

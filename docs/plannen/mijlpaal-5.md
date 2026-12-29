@@ -29,7 +29,7 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes uit de 
 - Wat op het scherm staat, is wat de export bevat: één SVG met titel, legenda, witte achtergrond en een systeemlettertype.
   Op een smal scherm scrolt hij in een eigen vak, zodat de tekst leesbaar blijft.
 - Tot en met 24 assen staan de namen horizontaal, over maximaal 3 regels. Daarboven staan ze op één regel in de richting van de as.
-- Skills weglaten gaat met selectievakjes in een uitklapbaar deel. De tabel en de totalen veranderen daar niet door.
+- Skills weglaten gaat met selectievakjes in een uitklapbaar deel. Daar staan ook knoppen voor alles en niets. De tabel en de totalen veranderen daar niet door.
 - Een as waarvan één of beide kanten ontbreken, krijgt de tekst "nog niet ingeschat". De tabel laat zien welke kant het is.
 
 **Export**

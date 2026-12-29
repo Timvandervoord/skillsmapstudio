@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createFileName } from './file-name';
+import { createFileName, createImageFileName } from './file-name';
 
 const extension = '.skillsmap.json';
 
@@ -68,5 +68,15 @@ describe('createFileName', () => {
 
   it('has no space or dot at the end after shortening', () => {
     expect(stemOf(`${'x'.repeat(148)} . y`)).toBe('x'.repeat(148));
+  });
+});
+
+describe('createImageFileName', () => {
+  it('has the extension of the type, and otherwise the same rules', () => {
+    expect(createImageFileName('Bakkerij Zoë', 'fallback', 'png')).toBe('Bakkerij Zoë.png');
+    expect(createImageFileName('Sales/Marketing', 'fallback', 'svg')).toBe('Sales Marketing.svg');
+    expect(createImageFileName('CON', 'fallback', 'svg')).toBe('_CON.svg');
+    expect(createImageFileName('???', 'fallback', 'png')).toBe('fallback.png');
+    expect(createImageFileName('x'.repeat(200), 'fallback', 'png')).toBe(`${'x'.repeat(150)}.png`);
   });
 });
