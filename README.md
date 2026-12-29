@@ -6,7 +6,7 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 ## Status
 
-SkillsMapStudio is in development. You can describe skills, set up levels and roles, and choose the current and desired level of each role for each skill. The app **does not calculate or show skills gaps yet**.
+SkillsMapStudio is in development. You can describe skills, set up levels and roles, choose the current and desired level of each role for each skill, and see the skills gaps in a table and a radar chart. The skills profile and reports are not there yet.
 
 What you can do now, in Dutch or English:
 
@@ -17,14 +17,24 @@ What you can do now, in Dutch or English:
 - change the levels: a new mapping has six, from 0 to 5, and you can rename, add, reorder and remove them, with 2 to 11 levels in a mapping
 - add, rename, describe and remove roles
 - choose the current and desired level for each skill and role in a table, or leave it as not rated yet, which is not the same as level 0
-- save it as a file, open it again and make a copy
+- compare the current with the desired level of a role, or a role with another role, and see the gap for each skill, the total gap and the missing learning outcomes
+- see the comparison in a radar chart and download it as a PNG or SVG image
+- save the mapping as a file, open it again and make a copy
 - undo and redo up to 50 steps
 - close or reload the page and go on where you left off, because the browser keeps your work automatically
 
 What does not work yet:
 
-- the skills profile, the gap analysis and the radar chart
-- exporting, the example and the manual; their buttons are visible but disabled
+- the skills profile
+- printing and reports; the **Export** button at the top is still disabled, but the buttons for PNG and SVG below the radar chart work
+- the example and the manual; their buttons are visible but disabled
+
+## Reading the gap analysis
+
+- **Not rated is not level 0.** If one of the two sides has no rating, the gap of that skill is not known. It does not count in the total gap, and the line in the radar chart is interrupted there.
+- **Higher than needed is not a gap.** It counts as 0 and does not make up for a gap in another skill.
+- **The radar chart needs at least 3 skills.** With fewer, you still get the table.
+- **You can leave skills out of the radar chart.** The table and the total gap are always about all skills.
 
 ## Where your work is
 
@@ -35,6 +45,7 @@ What does not work yet:
 - **Saving again:** this depends on the browser.
   - If the browser lets the app write to files (the File System Access API), **Save** writes to the same file again. After a reload, the app asks for a place again.
   - Otherwise, every **Save** downloads a new file. The app cannot see whether the download succeeded, so check that the file is there.
+- **Images:** a PNG or SVG of the radar chart is always a new download. It is not a copy of your work, because the app cannot open it again.
 
 The app has only been tested in Chromium so far. Safari and Firefox have not been fully tested yet.
 
@@ -76,9 +87,9 @@ After that, `npm run verify` runs every check. The workflow in `.github/workflow
 ## Code layout
 
 ```
-src/core/       data model, calculations and file format, in pure TypeScript
-src/platform/   access to the browser: files, storage and the check for other tabs
-src/state/      the open mapping, undo and redo, saving and opening
+src/core/       data model, calculations, layout of the radar chart and file format, in pure TypeScript
+src/platform/   access to the browser: files, images, storage and the check for other tabs
+src/state/      the open mapping, undo and redo, saving and opening, choices in the gap analysis
 src/ui/         Svelte components
 src/i18n/       texts in Dutch and English
 scripts/        build plugin and repository checks

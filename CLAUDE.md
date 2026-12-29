@@ -4,7 +4,7 @@ Publieke open source webtool om voor elk vakgebied skillsmappings te maken en sk
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
 hoort bij dezelfde toolset als MetroMap Studio.
 
-**Status: mijlpaal 0 tot en met 4 zijn klaar. Volgende stap: mijlpaal 5.**
+**Status: mijlpaal 0 tot en met 5 zijn klaar. Volgende stap: mijlpaal 6.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`

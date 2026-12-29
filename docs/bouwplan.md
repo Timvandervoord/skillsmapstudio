@@ -103,7 +103,7 @@ Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 - "Nog niet ingeschat" is zichtbaar anders dan niveau 0.
 - 50 skills en 30 rollen: een wijziging is binnen 100 ms zichtbaar.
 
-## [ ] Mijlpaal 5: spinnenweb en gapanalyse
+## [x] Mijlpaal 5: spinnenweb en gapanalyse
 
 Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 
@@ -122,6 +122,9 @@ Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 ## [ ] Mijlpaal 6: skillsprofiel en rapporten
 
 Ontwerp: 5 (Skillsprofiel), 6 (Skillsprofiel), 9.
+
+- De knop Exporteren in het eiland staat nog uit. Bepaal wat hij doet, nu PNG en SVG bij de grafiek staan en Afdrukken erbij komt.
+- De tabel van de gapanalyse heeft geen kop die blijft staan. In de afdruk moeten tabelkoppen wel per pagina herhalen.
 
 **Klaar als:**
 - Profiel en gaprapport bevatten alles uit hoofdstuk 9, in nl en en.
@@ -146,6 +149,7 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
   - Escape in een open keuzelijst sluit alleen die lijst: bij Niveau in het paneel, en in het venster dat om een vervangend niveau vraagt.
   - Terugkomen uit een ander programma laat de matrix niet verspringen.
   - Velden die niet meegroeien, zijn groter te slepen en hun tekst is leesbaar.
+  - PNG en SVG van het spinnenweb downloaden, en beide openen in een tekstverwerker en een presentatieprogramma.
   - Een inschatting wissen met alleen het toetsenbord, en de matrix en het paneel op een echt aanraakscherm.
 
 **Klaar als:**
