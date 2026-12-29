@@ -371,6 +371,19 @@ describe('with unsaved work', () => {
     expect(target.write).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['create', 'replace'],
+    ['open', 'replace'],
+    ['copy', 'copy'],
+  ] as const)('%s tells that the next step is to %s', async (name, nextStep) => {
+    await openAndEdit();
+    const action = actions[name]();
+    const question = await findQuestion(conversation, 'unsaved-work');
+    expect(question.nextStep).toBe(nextStep);
+    question.answer('cancel');
+    await action;
+  });
+
   it.each(replacing)('%s goes on without saving after discard', async (name) => {
     const target = await openAndEdit();
     const { map } = document;

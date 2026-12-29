@@ -1,53 +1,38 @@
 <script lang="ts">
-  import type { Section } from '../state/section';
+  import type { OpenDocument } from '../state/open-document.svelte';
+  import { hasContentFor, type Section } from '../state/section';
   import Icon from './Icon.svelte';
+  import MappingField from './MappingField.svelte';
   import { sectionIcons } from './section-icons';
   import { getTexts } from './texts';
 
-  let { section }: { section: Section } = $props();
+  let { document, section }: { document: OpenDocument; section: Section } = $props();
 
   const texts = $derived(getTexts());
+  const hasContent = $derived(document.map !== undefined && hasContentFor(section, document.map));
 </script>
 
-<main>
-  <h1>{texts.mapping.untitled}</h1>
-  <p class="description">{texts.mapping.description}</p>
+<main class="sheet" tabindex="-1">
+  <MappingField {document} field="title" />
+  <MappingField {document} field="description" />
 
   <section>
     <h2>{texts.sections[section].name}</h2>
     <div class="empty">
       <Icon name={sectionIcons[section]} large />
-      <p>{texts.sections[section].empty}</p>
+      <p>
+        {#if hasContent}
+          {texts.sections[section].kept}
+          {texts.sections.notShown}
+        {:else}
+          {texts.sections[section].empty}
+        {/if}
+      </p>
     </div>
   </section>
 </main>
 
 <style>
-  main {
-    display: flex;
-    flex-direction: column;
-    width: calc(100% - 2 * var(--page-margin-inline));
-    margin-inline: auto;
-    padding: var(--sheet-padding);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-panel);
-  }
-
-  h1 {
-    font-size: var(--font-size-title);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .description {
-    max-width: var(--text-width);
-    margin-top: var(--space-1);
-    color: var(--color-text-secondary);
-  }
-
   section {
     display: flex;
     flex: 1;

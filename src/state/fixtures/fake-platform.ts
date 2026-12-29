@@ -27,6 +27,7 @@ export function createFakeTarget() {
 
 export const testTexts: DocumentTexts = {
   fileName: 'mapping',
+  rescueFileName: 'rescued',
   levels: [{ name: 'Low' }, { name: 'High', taskDescription: 'Hard' }],
   createCopyTitle: (title) => `Copy of ${title}`,
 };

@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { startMapping } from './helpers';
 
 const languages = [
   {
@@ -50,7 +51,7 @@ test('makes no errors and no requests to other addresses on a full tour', async 
     if (!request.url().startsWith(baseURL ?? '')) problems.push(`outside app: ${request.url()}`);
   });
 
-  await page.goto('./');
+  await startMapping(page);
   await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toBeAttached();
   for (const { language, title, sections } of languages) {
     await menuButton(page).click();
@@ -69,7 +70,7 @@ test('makes no errors and no requests to other addresses on a full tour', async 
 });
 
 test('keeps the section in the address', async ({ page }) => {
-  await page.goto('./#unknown');
+  await startMapping(page, '#unknown');
   await expectSection(page, 'Skills');
 
   await dock(page).getByRole('link', { name: 'Mapping' }).click();
@@ -83,16 +84,20 @@ test('keeps the section in the address', async ({ page }) => {
   await expectSection(page, 'Levels');
 });
 
-test('shows what comes later as disabled buttons', async ({ page }) => {
+test('disables what comes later, and what needs a mapping when there is none', async ({ page }) => {
   await page.goto('./');
+  await expect(page.getByRole('button', { name: 'New mapping' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'View the example' })).toBeDisabled();
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
   await menuButton(page).click();
+  for (const name of ['New', 'Open']) await expect(button(name)).toBeEnabled();
+  const never = ['Undo', 'Redo', 'Export', 'Help', 'Example', 'Manual'];
+  for (const name of ['Save', 'Make a copy', ...never]) await expect(button(name)).toBeDisabled();
 
-  for (const name of ['Undo', 'Redo', 'Save', 'Export', 'Help']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
-  }
-  for (const name of ['New', 'Open', 'Make a copy', 'Example', 'Manual']) {
-    await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
-  }
+  await button('New').click();
+  await menuButton(page).click();
+  for (const name of ['Save', 'Make a copy']) await expect(button(name)).toBeEnabled();
+  for (const name of never) await expect(button(name)).toBeDisabled();
 });
 
 for (const [locale, language, title] of [
@@ -104,7 +109,7 @@ for (const [locale, language, title] of [
     test.use({ locale });
 
     test(`starts in ${language}`, async ({ page }) => {
-      await page.goto('./');
+      await startMapping(page);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
       await expect(page.locator('html')).toHaveAttribute('lang', language);
     });
@@ -122,7 +127,7 @@ for (const storage of ['available', 'blocked'] as const) {
         });
       });
     }
-    await page.goto('./#gaps');
+    await startMapping(page, '#gaps');
     await menuButton(page).click();
     await languageButton(page, 'NL').click();
 
@@ -138,7 +143,9 @@ for (const storage of ['available', 'blocked'] as const) {
 }
 
 test('operates the menu with only the keyboard', async ({ page }) => {
-  await page.goto('./');
+  await startMapping(page);
+  await page.reload();
+  await expect(page.getByRole('main')).toContainText('No skills yet.');
   const button = menuButton(page);
   const sourceCode = page.getByRole('link', { name: /^Source code/ });
 
@@ -148,6 +155,10 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(sourceCode).toBeVisible();
 
+  for (const name of ['New', 'Open', 'Make a copy']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name, exact: true })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(sourceCode).toBeFocused();
   await expect(sourceCode).toHaveAccessibleName(/opens in a new tab/);
@@ -165,13 +176,13 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   // An open menu must not cover the next element that gets focus.
   await page.keyboard.press('Space');
   await expect(sourceCode).toBeVisible();
-  for (let step = 0; step < 5; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 8; step += 1) await page.keyboard.press('Tab');
   await expect(sourceCode).toBeHidden();
-  await expect(dock(page).getByRole('link', { name: 'Skills', exact: true })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeFocused();
 });
 
 test('closes the menu with a click elsewhere or on its own button', async ({ page }) => {
-  await page.goto('./');
+  await startMapping(page);
   const group = page.getByRole('group', { name: 'Language' });
 
   await menuButton(page).click();
@@ -206,7 +217,7 @@ test('loads other parts of the font only for text that needs them', async ({ pag
     const subset = /barlow-(.+)-\d+-normal/.exec(request.url())?.[1];
     if (subset) fonts.add(subset);
   });
-  await page.goto('./');
+  await startMapping(page);
   for (const { language, sections } of languages) {
     await menuButton(page).click();
     await languageButton(page, language === 'nl' ? 'NL' : 'EN').click();
@@ -218,9 +229,7 @@ test('loads other parts of the font only for text that needs them', async ({ pag
   }
   expect([...fonts]).toEqual(['latin']);
 
-  await page.getByRole('heading', { level: 1 }).evaluate((heading) => {
-    heading.textContent = 'Šł';
-  });
+  await page.getByRole('textbox', { name: 'Title of the mapping' }).fill('Šł');
   await expect.poll(() => [...fonts]).toEqual(['latin', 'latin-ext']);
 });
 
@@ -229,7 +238,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     test.use({ colorScheme, contextOptions: { forcedColors: 'active' } });
 
     test('marks the current section and language with a line', async ({ page }) => {
-      await page.goto('./#mapping');
+      await startMapping(page, '#mapping');
       await menuButton(page).click();
 
       for (const [target, marked] of [
@@ -252,7 +261,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
 
     test('shows icons in the colour of their text, without a background', async ({ page }) => {
-      await page.goto('./#mapping');
+      await startMapping(page, '#mapping');
       for (const name of ['Mapping', 'Levels']) {
         const link = dock(page).getByRole('link', { name });
         const color = await link.evaluate((element) => getComputedStyle(element).color);
@@ -272,7 +281,7 @@ for (const viewport of [
     test.use({ viewport });
 
     test('keeps the dock and the languages in view', async ({ page }) => {
-      await page.goto('./');
+      await startMapping(page);
       await expect(dock(page)).toBeInViewport({ ratio: 1 });
       await menuButton(page).click();
       await expect(languageButton(page, 'NL')).toBeInViewport({ ratio: 1 });
@@ -299,7 +308,7 @@ for (const { width, height, fontSize, sticks } of [
       // The setting of the browser itself, because media queries ignore a font size on the page.
       const browser = await page.context().newCDPSession(page);
       await browser.send('Page.setFontSizes', { fontSizes: { standard: fontSize } });
-      await page.goto('./');
+      await startMapping(page);
       await page.getByRole('main').evaluate((main) => {
         for (let count = 0; count < 40; count += 1) {
           const row = document.createElement('p');
@@ -357,7 +366,7 @@ for (const { locale, language, sections } of languages) {
       });
 
       test('has no accessibility violations', async ({ page }) => {
-        await page.goto('./');
+        await startMapping(page);
         for (const name of sections) {
           await dock(page).getByRole('link', { name, exact: true }).click();
           await expectSection(page, name);
@@ -371,7 +380,7 @@ for (const { locale, language, sections } of languages) {
       });
 
       test('fits, with everything large enough to tap', async ({ page }) => {
-        await page.goto('./');
+        await startMapping(page);
         expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(touch);
         for (const name of sections) {
           await dock(page).getByRole('link', { name, exact: true }).click();
@@ -380,6 +389,12 @@ for (const { locale, language, sections } of languages) {
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
           );
           expect(overflow).toBe(0);
+        }
+
+        for (const field of await page.getByRole('textbox').all()) {
+          const height = (await field.boundingBox())?.height;
+          // The text itself is lower than 36 px; with a mouse that is enough.
+          expect(height).toBeGreaterThanOrEqual(smallest === 44 ? 44 : 24);
         }
 
         await menuButton(page).click();

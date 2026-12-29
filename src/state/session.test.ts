@@ -182,7 +182,7 @@ describe('with an unreadable document', () => {
     question.answer('save-text');
     question = await findQuestion(session.conversation, 'unreadable-document');
     expect(question).toMatchObject({ rawText: 'saved', error: undefined });
-    expect(platform.files.save).toHaveBeenLastCalledWith('mapping.skillsmap.json', 'raw');
+    expect(platform.files.save).toHaveBeenLastCalledWith('rescued.skillsmap.json', 'raw');
     expect(session.isReady).toBe(false);
 
     question.answer('start-over');
@@ -275,7 +275,7 @@ describe('with an unreadable document', () => {
     (await findQuestion(session.conversation, 'unreadable-document')).answer('save-text');
     (await findQuestion(session.conversation, 'unreadable-document')).answer('start-over');
     await starting;
-    expect(platform.files.save).toHaveBeenCalledExactlyOnceWith('mapping.skillsmap.json', text);
+    expect(platform.files.save).toHaveBeenCalledExactlyOnceWith('rescued.skillsmap.json', text);
     expect(session.document.map).toBeUndefined();
   });
 });

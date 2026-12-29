@@ -1,0 +1,240 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+/** Opens the app and starts a new mapping, in the language of the browser. */
+export async function startMapping(page: Page, hash = ''): Promise<void> {
+  await page.goto(`./${hash}`);
+  await page.getByRole('button', { name: /^(Nieuwe|New) mapping$/ }).click();
+}
+
+export async function expectAccessible(page: Page): Promise<void> {
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+}
+
+type Behaviour = 'work' | 'cancel' | 'refuse' | 'break';
+
+declare global {
+  interface Window {
+    /** Controls the imitation of the File System Access API, from a test. */
+    fakePickers: {
+      open: Behaviour;
+      save: Behaviour;
+      /** What writing to a chosen file does. */
+      write: Behaviour;
+      /** The file that the user chooses. */
+      fileToOpen: string;
+      /** How often the user had to choose. */
+      openCount: number;
+      saveCount: number;
+    };
+  }
+}
+
+/** One of the two ways in which browsers open and save files. */
+export interface FileRoute {
+  name: string;
+  canWriteAgain: boolean;
+  /** Call this before the page opens. */
+  prepare: (page: Page) => Promise<unknown>;
+  /** Lets the user save with this action. Gives the name and content of the file. */
+  save: (page: Page, action: () => Promise<void>) => Promise<{ name: string; text: string }>;
+  /** Lets the user choose a file with this content after this action. */
+  open: (page: Page, content: string | Buffer, action: () => Promise<void>) => Promise<void>;
+}
+
+export const downloadRoute: FileRoute = {
+  name: 'without the File System Access API',
+  canWriteAgain: false,
+
+  prepare: (page) => {
+    // Playwright catches the window to choose a file only while something listens. Listening from the
+    // start is needed, because the click can otherwise come before the browser knows about it.
+    page.on('filechooser', () => undefined);
+    return page.addInitScript(() => {
+      for (const name of ['showOpenFilePicker', 'showSaveFilePicker']) {
+        Reflect.deleteProperty(window, name);
+      }
+    });
+  },
+
+  async save(page, action) {
+    const started = page.waitForEvent('download');
+    await action();
+    const download = await started;
+    return {
+      name: download.suggestedFilename(),
+      text: await readFile(await download.path(), 'utf8'),
+    };
+  },
+
+  async open(page, content, action) {
+    const asked = page.waitForEvent('filechooser');
+    await action();
+    await (
+      await asked
+    ).setFiles({
+      name: 'chosen.skillsmap.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(content),
+    });
+  },
+};
+
+/**
+ * The window to choose a file is not part of the page, so a test cannot use it. This imitates only
+ * that window. The files are real ones, in the private file system of the browser.
+ */
+export const pickerRoute: FileRoute = {
+  name: 'with the File System Access API',
+  canWriteAgain: true,
+
+  prepare: (page) =>
+    page.addInitScript(() => {
+      const control: Window['fakePickers'] = {
+        open: 'work',
+        save: 'work',
+        write: 'work',
+        fileToOpen: '',
+        openCount: 0,
+        saveCount: 0,
+      };
+      window.fakePickers = control;
+
+      function behave(behaviour: Behaviour): void {
+        if (behaviour === 'cancel') throw new DOMException('', 'AbortError');
+        if (behaviour === 'refuse') throw new DOMException('', 'NotAllowedError');
+        if (behaviour === 'break') throw new DOMException('', 'InvalidStateError');
+      }
+      async function chooseFile(name: string, options?: FileSystemGetFileOptions) {
+        // Like the real window, only shortly after a click or key press
+        if (!navigator.userActivation.isActive) behave('refuse');
+        const folder = await navigator.storage.getDirectory();
+        const handle = await folder.getFileHandle(name, options);
+        const createWritable = handle.createWritable.bind(handle);
+        handle.createWritable = async () => {
+          behave(control.write);
+          return createWritable();
+        };
+        return handle;
+      }
+      Object.assign(window, {
+        async showOpenFilePicker() {
+          control.openCount += 1;
+          behave(control.open);
+          return [await chooseFile(control.fileToOpen)];
+        },
+        async showSaveFilePicker({ suggestedName }: { suggestedName: string }) {
+          control.saveCount += 1;
+          behave(control.save);
+          return chooseFile(suggestedName, { create: true });
+        },
+      });
+    }),
+
+  async save(page, action) {
+    let before: StoredFile[] | undefined;
+    await expect.poll(async () => (before = await listFiles(page))).toBeDefined();
+    await action();
+    // Saving takes a moment, and nothing outside the app tells when it is done.
+    let changed: StoredFile | undefined;
+    await expect
+      .poll(async () => {
+        const files = await listFiles(page);
+        changed = files?.find(
+          ({ name, text, time }) =>
+            text !== '' && !before?.some((file) => file.name === name && file.time === time),
+        );
+        return changed;
+      })
+      .toBeDefined();
+    if (!changed) throw new Error('No file was saved');
+    return { name: changed.name, text: changed.text };
+  },
+
+  async open(page, content, action) {
+    const bytes = Buffer.from(content).toString('base64');
+    await page.evaluate(async (encoded) => {
+      const name = 'chosen.skillsmap.json';
+      const folder = await navigator.storage.getDirectory();
+      const stream = await (await folder.getFileHandle(name, { create: true })).createWritable();
+      await stream.write(Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0)));
+      await stream.close();
+      window.fakePickers.fileToOpen = name;
+    }, bytes);
+    await action();
+  },
+};
+
+export const fileRoutes = [pickerRoute, downloadRoute];
+
+interface StoredFile {
+  name: string;
+  text: string;
+  time: number;
+}
+
+/** Gives nothing when a file is replaced at the same moment. Then try again. */
+function listFiles(page: Page): Promise<StoredFile[] | undefined> {
+  return page.evaluate(async () => {
+    const folder = await navigator.storage.getDirectory();
+    const files = [];
+    for await (const handle of folder.values()) {
+      if (!(handle instanceof FileSystemFileHandle)) continue;
+      try {
+        const file = await handle.getFile();
+        files.push({ name: file.name, text: await file.text(), time: file.lastModified });
+      } catch (error) {
+        // The browser replaced the file after it was listed, or while it was read.
+        const isReplaced =
+          error instanceof DOMException &&
+          ['NotFoundError', 'NotReadableError'].includes(error.name);
+        if (isReplaced) return undefined;
+        throw error;
+      }
+    }
+    return files;
+  });
+}
+
+/** Puts something in the place where the browser keeps the mapping. */
+export async function replaceAutosave(page: Page, value: unknown): Promise<void> {
+  await page.evaluate(
+    (document) =>
+      new Promise<void>((resolve, reject) => {
+        const opening = indexedDB.open('skillsmapstudio');
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const database = opening.result;
+          const transaction = database.transaction('documents', 'readwrite');
+          transaction.objectStore('documents').put(document, 'current');
+          transaction.onerror = () => reject(transaction.error);
+          transaction.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+        };
+      }),
+    value,
+  );
+}
+
+/** Gives what the browser keeps. */
+export async function readAutosave(page: Page): Promise<unknown> {
+  return page.evaluate(
+    () =>
+      new Promise<unknown>((resolve, reject) => {
+        const opening = indexedDB.open('skillsmapstudio');
+        opening.onerror = () => reject(opening.error);
+        opening.onsuccess = () => {
+          const database = opening.result;
+          const reading = database.transaction('documents').objectStore('documents').get('current');
+          reading.onerror = () => reject(reading.error);
+          reading.onsuccess = () => {
+            database.close();
+            resolve(reading.result);
+          };
+        };
+      }),
+  );
+}

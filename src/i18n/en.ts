@@ -1,4 +1,7 @@
+import { limits } from '../core/limits';
 import type { LevelTexts } from '../core/skills-map';
+
+const maximumSize = `${limits.fileBytes / 1024 / 1024} MB`;
 
 /** The levels that a new mapping starts with, from low to high. */
 const standardLevels: LevelTexts[] = [
@@ -52,36 +55,226 @@ export const en = {
     undo: 'Undo',
     redo: 'Redo',
     save: 'Save',
+    status: {
+      new: 'No changes yet',
+      saved: 'Saved in a file',
+      unsaved: 'Not saved in a file',
+    },
     export: 'Export',
     help: 'Help',
   },
+  start: {
+    loading: 'Starting…',
+    intro: 'Map which skills are needed and which are already there.',
+    newMapping: 'New mapping',
+    openFile: 'Open a file',
+    example: 'View the example',
+    storage:
+      'Everything stays in this browser. The app keeps your work here automatically, but the browser can delete it. So save your work as a file too.',
+    storageWithoutAutosave:
+      'Everything stays in this browser. The app does not keep your work automatically now. So save it as a file before you close or reload this page.',
+    roles: 'Use roles or personas instead of the names of people.',
+  },
   mapping: {
     untitled: 'Untitled mapping',
+    unopened: 'Unopened mapping',
+    copyOf: 'Copy of',
     description: 'Map which skills are needed and which are already there.',
+    titleLabel: 'Title of the mapping',
+    descriptionLabel: 'Description of the mapping',
+    refused: {
+      title: `A title can have up to ${limits.nameLength} characters. Your last change was not made.`,
+      description: `The description can have up to ${limits.textLength} characters. Your last change was not made.`,
+      size: `This would make the mapping larger than ${maximumSize}, and then the file could not be opened again. Your last change was not made. Shorten or remove something first.`,
+    },
+  },
+  broken: {
+    heading: 'This part cannot be shown',
+    work: 'Something went wrong while showing your mapping. Your work is still in the app.',
+    advice: 'Save it as a file, or choose another part.',
+  },
+  notices: {
+    label: 'Notices',
+    'other-tab':
+      'SkillsMapStudio is already open in another tab, and only that tab keeps work automatically. You lose what you do here if you close or reload this page without saving it as a file. Is the other tab closed? Then save first, and reload this page after that.',
+    'no-tab-lock':
+      'This browser cannot tell whether the app is open in another tab. That is why your work is not kept automatically. Save it as a file.',
+    'off-until-reload':
+      'Your work is not kept automatically. The browser did not give access to its storage, or could not open what was in it. Save your work as a file. After that, reload the page to try again.',
+    full: 'The storage of your browser is full, so your latest changes are not kept automatically. Save your work as a file.',
+    unavailable:
+      'The browser could not keep your latest changes automatically. Save your work as a file. The app tries again after your next change.',
+    nearSizeLimit: `Your mapping is almost ${maximumSize}, the largest size that the app can open. Changes that make it larger than that are refused. Shorten or remove something to make room.`,
+  },
+  dialogs: {
+    cancel: 'Cancel',
+    close: 'Close',
+    unsavedWork: {
+      heading: 'Save your mapping first?',
+      replace:
+        'This mapping has changes that are not in a file yet. If you do not save it, it disappears from the app.',
+      copy: 'This mapping has changes that are not in a file yet. The copy has everything and opens in the app. If you do not save first, the changes are only in the copy.',
+      save: 'Save',
+      discard: 'Do not save',
+    },
+    openWarnings: {
+      file: {
+        heading: 'Open this file?',
+        'newer-minor-version':
+          'The file was made with a newer version of SkillsMapStudio. If you save it here, it becomes a file of this version.',
+        'unknown-fields':
+          'The file has information that this version does not know. You will not see it here, and it disappears from the file if you save here.',
+      },
+      browser: {
+        heading: 'Open the mapping that the browser kept?',
+        'newer-minor-version': 'It was made with a newer version of SkillsMapStudio.',
+        'unknown-fields':
+          'It has information that this version does not know. That information disappears if you open it here. If you cancel, you can first save everything as a file.',
+      },
+      open: 'Open',
+    },
+    chooseFile: {
+      heading: 'Choose a file',
+      body: 'The browser asks for one more click before you can choose the file to open. Nothing has changed yet.',
+      choose: 'Choose a file',
+    },
+    saveFailed: {
+      heading: 'Your mapping was not saved',
+      'not-allowed': 'The browser is not allowed to write the file.',
+      'write-failed':
+        'The file could not be written. The disk may be full, or the file may have been moved.',
+      'same-file':
+        'The file still has its old content. Your work is still in the app. Save it in another place.',
+      'new-place':
+        'Your work is still in the app. Did you choose an existing file? Then that file can be empty now. Save again to be sure.',
+      saveElsewhere: 'Save in another place',
+      saveAgain: 'Save again',
+    },
+    unreadableDocument: {
+      heading: 'The mapping that the browser kept is not open',
+      unsaved:
+        'This version of the app cannot open it, or not all of it. It is still in the browser. Save the content as a file first, so that you lose nothing. After that you can start over.',
+      saved:
+        'The content was saved as a file. Check that you can find it. If you start over, your next mapping replaces what the browser kept.',
+      use: 'You can try later to open the file in a newer version of the app, or ask someone to look at it. It is not certain that this works.',
+      absent:
+        'What the browser kept is not a mapping, and there is no text in it to save. You can start over.',
+      failed:
+        'Saving did not work. Try again, or continue without automatic saving. Then the content stays in the browser. If you chose an existing file, that file can be empty now.',
+      saveText: 'Save the content',
+      saveTextAgain: 'Save the content again',
+      startOver: 'Start over',
+      withoutAutosave: 'Continue without automatic saving',
+    },
+    openFailed: {
+      heading: 'The file was not opened',
+      place: 'Where:',
+      work: 'Your mapping is still in the app and has not changed.',
+      causes: {
+        'too-large': `The file is larger than ${maximumSize}, the most that the app can open. Choose a smaller file.`,
+        'invalid-encoding':
+          'This is not a file of SkillsMapStudio. Choose a file with a name that ends in .skillsmap.json.',
+        'not-allowed': 'The browser did not allow the app to open the file. Try again.',
+        'read-failed':
+          'The file could not be read. Check that it still exists and that you may open it, and try again.',
+        'invalid-json':
+          'The file is damaged or incomplete, or it is not a file of SkillsMapStudio. Choose another file, or an earlier version of this one.',
+        'wrong-format':
+          'This is not a file of SkillsMapStudio. Choose a file with a name that ends in .skillsmap.json.',
+        'invalid-version':
+          'The file does not say correctly with which version it was made. Choose an earlier version of this file.',
+        'newer-version':
+          'The file was made with a newer version of SkillsMapStudio, which this version cannot read. Open it with the newest version of the app.',
+        'unsupported-version':
+          'The file was made with an old version that the app cannot read any more. Choose a newer version of this file.',
+        'invalid-value':
+          'Something is missing in the file, or has a value that is not possible. Choose an earlier version of this file.',
+        'invalid-id':
+          'An internal code in the file is not correct. Choose an earlier version of this file.',
+        'blank-name': 'A name in the file is empty. Choose an earlier version of this file.',
+        'text-too-long':
+          'A text in the file is longer than the app allows. Choose an earlier version of this file.',
+        'too-few': `The file has fewer than ${limits.minimumLevels} levels. Choose an earlier version of this file.`,
+        'too-many':
+          'A list in the file is longer than the app allows. Choose an earlier version of this file.',
+        'duplicate-id':
+          'Two parts of the file have the same internal code. Choose an earlier version of this file.',
+        'unknown-level':
+          'The file refers to a level that is not in it. Choose an earlier version of this file.',
+        'unknown-skill':
+          'The file has a rating for a skill that is not in it. Choose an earlier version of this file.',
+      },
+    },
+    copyTooLarge: {
+      heading: 'The copy was not made',
+      body: `The copy would be larger than ${maximumSize}, because its title is longer. Your mapping is still in the app and has not changed. Shorten or remove something and try again.`,
+    },
+  },
+  /** Words for a place in a file, from large to small: "skill 3, learning outcome 1, title". */
+  places: {
+    items: {
+      levels: 'level',
+      skills: 'skill',
+      outcomes: 'learning outcome',
+      rows: 'row',
+      roles: 'role',
+    },
+    fields: {
+      levels: 'the list of levels',
+      skills: 'the list of skills',
+      outcomes: 'the learning outcomes',
+      rows: 'the rows',
+      roles: 'the list of roles',
+      ratings: 'the ratings',
+      current: 'the current level of a skill',
+      desired: 'the desired level of a skill',
+      id: 'the internal code',
+      name: 'the name',
+      title: 'the title',
+      description: 'the description',
+      createdAt: 'the date it was made',
+      updatedAt: 'the date of the last change',
+      taskDescription: 'the description of the task',
+      personDescription: 'the description of the person',
+      levelId: 'the level',
+      type: 'the type',
+      verb: 'the verb',
+      object: 'the object',
+      preposition: 'the preposition',
+      context: 'the context',
+      verbParticle: 'the loose part of the verb',
+      requirement: 'the requirements',
+    },
   },
   standardLevels,
   sections: {
     label: 'Sections',
+    notShown: 'This version of the app cannot show this part yet.',
     skills: {
       name: 'Skills',
       empty: 'No skills yet. This is where the list of all skills in the mapping will appear.',
+      kept: 'The skills are in this mapping, and stay in it when you save.',
     },
     mapping: {
       name: 'Mapping',
       empty: 'Nothing to assess yet. This is where the level for each skill and role will appear.',
+      kept: 'What has been filled in so far is in this mapping, and stays in it when you save.',
     },
     profile: {
       name: 'Skills profile',
       empty: 'No profile yet. This is where the levels that belong to one role will appear.',
+      kept: 'The roles are in this mapping, and stay in it when you save.',
     },
     gaps: {
       name: 'Gap analysis',
       empty:
         'Nothing to compare yet. This is where the difference between current and desired levels will appear.',
+      kept: 'The current and desired levels are in this mapping, and stay in it when you save.',
     },
     levels: {
       name: 'Levels',
       empty: 'No levels yet. This is where the levels will appear, from high to low.',
+      kept: 'The levels are in this mapping, and stay in it when you save.',
     },
   },
 };

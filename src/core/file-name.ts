@@ -1,3 +1,5 @@
+import { hasVisibleText } from './visible-text';
+
 const extension = '.skillsmap.json';
 
 /**
@@ -8,9 +10,6 @@ const maximumBytes = 150;
 
 /** Not allowed in Windows, macOS or Linux, without a meaning, or half a character. */
 const unsafeCharacters = /[<>:"/\\|?*\p{Control}\p{Bidi_Control}\p{Unassigned}\p{Surrogate}]/gu;
-
-/** Some invisible characters have a function inside a text, such as in emoji, but not alone. */
-const visibleCharacter = /[^\p{Default_Ignorable_Code_Point} .]/u;
 
 /** Windows reserves these names, also when a dot and more follow. */
 const reservedName = /^(con|prn|aux|nul|conin\$|conout\$|(com|lpt)[1-9¹²³]) *(\.|$)/i;
@@ -24,7 +23,7 @@ const reservedName = /^(con|prn|aux|nul|conin\$|conout\$|(com|lpt)[1-9¹²³]) *
 export function createFileName(title: string, fallback: string): string {
   const readable = trim(title.replace(unsafeCharacters, ' ').replace(/\s+/g, ' '));
   const shortened = trim(shorten(readable));
-  const stem = visibleCharacter.test(shortened) ? shortened : fallback;
+  const stem = hasVisibleText(shortened.replaceAll('.', '')) ? shortened : fallback;
   return `${reservedName.test(stem) ? '_' : ''}${stem}${extension}`;
 }
 

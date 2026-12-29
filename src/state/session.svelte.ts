@@ -110,7 +110,7 @@ export class Session {
       } else if (choice === 'continue-without-autosave') {
         if (error) return false;
       } else if (text !== undefined) {
-        const name = createFileName('', this.#getTexts().fileName);
+        const name = createFileName('', this.#getTexts().rescueFileName);
         const result = await this.#platform.files.save(name, text);
         // A failure can leave the file empty, also when it had the text before.
         if (result.status !== 'cancelled') isSaved = result.status === 'done';

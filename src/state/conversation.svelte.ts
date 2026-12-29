@@ -3,8 +3,16 @@ import type { OpenErrorCode, SaveErrorCode } from '../platform/file-store';
 
 /** `answer` continues the action that asked. The answer has to follow a click or key press. */
 export type Question =
-  /** The next step replaces the document, and it has work that is not in a file. */
-  | { code: 'unsaved-work'; answer: (choice: 'save' | 'discard' | 'cancel') => void }
+  /**
+   * The document has work that is not in a file, and something else takes its place.
+   * - `replace`: another document. The work is gone when the user does not save it.
+   * - `copy`: a copy of the document, which has the same work.
+   */
+  | {
+      code: 'unsaved-work';
+      nextStep: 'replace' | 'copy';
+      answer: (choice: 'save' | 'discard' | 'cancel') => void;
+    }
   /** The document can be opened, but not everything in it. `browser`: it was saved automatically. */
   | {
       code: 'open-warnings';

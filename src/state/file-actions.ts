@@ -13,6 +13,8 @@ import type { OpenDocument } from './open-document.svelte';
 export interface DocumentTexts {
   /** The name without extension of a file when the title gives none. */
   fileName: string;
+  /** The same for the text of a document that does not open. */
+  rescueFileName: string;
   /** For a new mapping, from low to high. */
   levels: readonly LevelTexts[];
   /** Never gives an empty text: a mapping without any text counts as new after another visit. */
@@ -62,7 +64,7 @@ export class FileActions {
   /** Starts a new mapping. */
   create(): Promise<void> {
     return this.#run(async () => {
-      if (!(await this.#canReplace())) return;
+      if (!(await this.#canReplace('replace'))) return;
       const levels = this.#getTexts().levels.map((level) => ({ ...level, id: createId() }));
       const map = createSkillsMap({ id: createId(), now: getCurrentTime(), levels });
       this.#document.replace(map, 'new');
@@ -73,7 +75,7 @@ export class FileActions {
   /** Lets the user choose a file and opens it. */
   open(): Promise<void> {
     return this.#run(async () => {
-      if (!(await this.#canReplace())) return;
+      if (!(await this.#canReplace('replace'))) return;
       const file = await this.#chooseFile();
       if (file.status === 'cancelled') return;
       if (file.status === 'failed') {
@@ -96,7 +98,7 @@ export class FileActions {
       }
       // Again, because the document can have changed while the user chose a file.
       this.#hasWritten = false;
-      if (!(await this.#canReplace())) return;
+      if (!(await this.#canReplace('replace'))) return;
       // Saving just now can have changed the file that was read before that. Then the text is an old
       // version, and writing it to that file would destroy the newer work.
       this.#document.replace(map, this.#hasWritten ? 'unsaved' : 'saved');
@@ -121,7 +123,7 @@ export class FileActions {
   /** Continues with a copy of the document, which is not in a file yet. */
   copy(): Promise<void> {
     return this.#run(async () => {
-      if (!(await this.#canReplace())) return;
+      if (!(await this.#canReplace('copy'))) return;
       const { map } = this.#document;
       if (!map) return;
       const title = this.#getTexts().createCopyTitle(map.title);
@@ -142,11 +144,12 @@ export class FileActions {
   }
 
   /** Tells whether the document can go. Asks for every version with work that is not in a file. */
-  async #canReplace(): Promise<boolean> {
+  async #canReplace(nextStep: 'replace' | 'copy'): Promise<boolean> {
     while (this.#document.hasUnsavedWork && this.#document.map !== this.#abandoned) {
       const { map } = this.#document;
       const choice = await this.#conversation.ask<'save' | 'discard' | 'cancel'>((answer) => ({
         code: 'unsaved-work',
+        nextStep,
         answer,
       }));
       if (choice === 'cancel') return false;

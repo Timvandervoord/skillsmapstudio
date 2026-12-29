@@ -2,8 +2,11 @@
   import { version } from '../../package.json';
   import { languages } from '../core/language';
   import { languageNames } from '../i18n/index';
+  import type { Session } from '../state/session.svelte';
   import Icon from './Icon.svelte';
   import { getTexts, languageSetting } from './texts';
+
+  let { session }: { session: Session } = $props();
 
   const texts = $derived(getTexts().menu);
 
@@ -15,6 +18,12 @@
   function closeWhenFocusLeaves({ relatedTarget }: FocusEvent): void {
     if (!(relatedTarget instanceof Node)) return;
     if (!menu.contains(relatedTarget) && !button.contains(relatedTarget)) menu.hidePopover();
+  }
+
+  /** Closes the menu first, so that the focus returns to its button after a question. */
+  function choose(action: 'create' | 'open' | 'copy'): void {
+    menu.hidePopover();
+    void session.actions[action]();
   }
 </script>
 
@@ -31,17 +40,32 @@
 <div bind:this={menu} id="menu" popover="auto" onfocusout={closeWhenFocusLeaves}>
   <ul>
     <li>
-      <button class="control" type="button" disabled>
+      <button
+        class="control"
+        type="button"
+        disabled={!session.isReady}
+        onclick={() => choose('create')}
+      >
         <Icon name="file-earmark-plus" />{texts.newMapping}
       </button>
     </li>
     <li>
-      <button class="control" type="button" disabled>
+      <button
+        class="control"
+        type="button"
+        disabled={!session.isReady}
+        onclick={() => choose('open')}
+      >
         <Icon name="folder2-open" />{texts.openFile}
       </button>
     </li>
     <li>
-      <button class="control" type="button" disabled>
+      <button
+        class="control"
+        type="button"
+        disabled={!session.document.map}
+        onclick={() => choose('copy')}
+      >
         <Icon name="files" />{texts.makeCopy}
       </button>
     </li>
