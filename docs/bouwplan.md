@@ -108,6 +108,10 @@ Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 
 - In `core`: sorteren van de gaptabel. Niet-ingeschatte skills staan bij sorteren op gap onderaan, niet tussen de skills met gap 0.
+- Voorleggen aan Tim: opent een skill vanuit de gapanalyse ook meteen om te bewerken? In de skillslijst wil Tim dat, en de matrix
+  doet het ook zo.
+- Tests met een grote matrix wachten eerst tot die er staat, zoals `openMapping` in `tests/e2e/mapping.spec.ts`. Anders loopt
+  Playwright seconden vast op de namen van duizenden keuzelijsten. De app zelf heeft dat niet.
 
 **Klaar als:**
 - De meetkunde is getest: hoeken, stralen, onderbroken lijnen, 3 en 24 assen, 2 en 11 niveaus.
@@ -139,6 +143,11 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
 - Releaseworkflow die een zip van de build maakt.
 - Beveiligingscontrole tegen hoofdstuk 10 en handmatige toegankelijkheidscontrole met VoiceOver.
 - Controle in echte Safari en Firefox: bewaren vlak voor sluiten, en terugkeren met de terugknop (tabbladslot).
+- Controle met de hand, omdat een browser zonder venster dit niet laat zien, in elke browser:
+  - Escape in een open keuzelijst sluit alleen die lijst: bij Niveau in het paneel, en in het venster dat om een vervangend niveau vraagt.
+  - Terugkomen uit een ander programma laat de matrix niet verspringen.
+  - Velden die niet meegroeien, zijn groter te slepen en hun tekst is leesbaar.
+  - Een inschatting wissen met alleen het toetsenbord, en de matrix en het paneel op een echt aanraakscherm.
 
 **Klaar als:**
 - E2e slaagt in Chromium, Firefox en WebKit.
