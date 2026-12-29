@@ -108,8 +108,7 @@ Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 
 - In `core`: sorteren van de gaptabel. Niet-ingeschatte skills staan bij sorteren op gap onderaan, niet tussen de skills met gap 0.
-- Voorleggen aan Tim: opent een skill vanuit de gapanalyse ook meteen om te bewerken? In de skillslijst wil Tim dat, en de matrix
-  doet het ook zo.
+- Een skill opent vanuit de gapanalyse meteen om te bewerken. Besluit van Tim op 2026-12-29.
 - Tests met een grote matrix wachten eerst tot die er staat, zoals `openMapping` in `tests/e2e/mapping.spec.ts`. Anders loopt
   Playwright seconden vast op de namen van duizenden keuzelijsten. De app zelf heeft dat niet.
 

@@ -252,6 +252,7 @@ zichtbaar is en naar het dock gaat [O].
 
 **Gapanalyse:** kies van en naar. Toont spinnenweb, gaptabel, ontbrekende leeruitkomsten, en knoppen voor PNG, SVG en Afdrukken.
 De tabel is te sorteren op volgorde van de skills en op grootte van de gap.
+Een skill opent ook vanuit de gapanalyse meteen om te bewerken [T].
 
 **Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
 
