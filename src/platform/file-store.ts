@@ -70,6 +70,6 @@ export async function readFile(file: File): Promise<ReadResult> {
   }
 }
 
-export function failed<Code extends OpenErrorCode | SaveErrorCode>(error: Code): Failed<Code> {
+export function failed<Code extends string>(error: Code): Failed<Code> {
   return { status: 'failed', error };
 }

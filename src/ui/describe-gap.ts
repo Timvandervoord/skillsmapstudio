@@ -1,4 +1,5 @@
 import type { GapAnalysis } from '../core/gap-analysis';
+import type { GapEnd } from '../state/gap-choices.svelte';
 import type { RatingSide } from '../core/role-operations';
 import type { Id, Role } from '../core/schema';
 import type { Texts } from '../i18n/en';
@@ -60,4 +61,22 @@ export function describeSide(
   { sides }: Pick<Texts['matrix'], 'sides'>,
 ): string {
   return `${roleName}, ${sides[side].toLowerCase()}`;
+}
+
+/** Names one side without its role, such as "From, current". */
+export function describeEnd(
+  end: GapEnd,
+  side: RatingSide,
+  { gapAnalysis, matrix }: Pick<Texts, 'gapAnalysis' | 'matrix'>,
+): string {
+  return `${gapAnalysis[end]}, ${matrix.sides[side].toLowerCase()}`;
+}
+
+/** Tells how many skills are in the chart, such as "12 of 30 skills". */
+export function describeSelection(
+  visible: number,
+  total: number,
+  { of, skills }: Pick<GapTexts['chart'], 'of' | 'skills'>,
+): string {
+  return `${visible} ${of} ${total} ${skills}`;
 }

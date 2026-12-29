@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ids, testId } from '../core/fixtures/bakery';
+import { createScale, skillId } from '../core/fixtures/scale';
 import { workshop, workshopIds } from '../core/fixtures/workshop';
 import { addRole, clearRating, setRating, removeRole } from '../core/role-operations';
 import type { Id, SkillsMap } from '../core/schema';
@@ -235,4 +236,33 @@ it('keeps the choices with every change, but not with another document', () => {
   expect(look()).toEqual(standard);
   expect(choices.order).toBe('skills');
   expect(listVisible()).toEqual(names);
+});
+
+describe('whether there is a chart', () => {
+  it('needs three skills that are visible', () => {
+    expect(choices.chartStatus).toBe('ready');
+    choices.hideAll();
+    expect(choices.chartStatus).toBe('too-many-hidden');
+    choices.setVisible(workshopIds.stock, true);
+    choices.setVisible(workshopIds.planning, true);
+    expect(choices.chartStatus).toBe('too-many-hidden');
+    choices.setVisible(workshopIds.complaints, true);
+    expect(choices.chartStatus).toBe('ready');
+  });
+
+  it('is not possible with less than three skills, whatever is visible', () => {
+    const { skills } = workshop;
+    session.document.replace({ ...workshop, skills: skills.slice(0, 2) }, 'saved');
+    expect(choices.chartStatus).toBe('too-few-skills');
+    choices.hideAll();
+    expect(choices.chartStatus).toBe('too-few-skills');
+  });
+
+  it('is crowded from 25 visible skills', () => {
+    const plans = Array.from({ length: 25 }, () => ({ current: 1, desired: 2 }));
+    session.document.replace(createScale(6, plans), 'saved');
+    expect(choices.isCrowded).toBe(true);
+    choices.setVisible(skillId(0), false);
+    expect(choices.isCrowded).toBe(false);
+  });
 });

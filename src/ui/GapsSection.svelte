@@ -8,6 +8,7 @@
   import GapTable from './GapTable.svelte';
   import Icon from './Icon.svelte';
   import MissingOutcomes from './MissingOutcomes.svelte';
+  import RadarPart from './RadarPart.svelte';
   import { sectionIcons } from './section-icons';
   import { getTexts } from './texts';
 
@@ -82,6 +83,7 @@
       {/each}
     </div>
   {:else if sides && result?.ok}
+    <RadarPart {session} {sides} {roleNames} />
     <GapTable {session} {sides} {roleNames} />
     <MissingOutcomes analysis={result.analysis} skills={choices.sortedSkills} />
   {/if}

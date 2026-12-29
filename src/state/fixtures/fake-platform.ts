@@ -1,6 +1,7 @@
 import { vi } from 'vitest';
 import type { AutosaveStore } from '../../platform/autosave-store';
 import type { FileStore, FileTarget } from '../../platform/file-store';
+import type { ImageStore } from '../../platform/image-store';
 import type { TabSlot } from '../../platform/tab-slot';
 import type { Conversation, Question } from '../conversation.svelte';
 import type { DocumentTexts } from '../file-actions';
@@ -17,6 +18,7 @@ export function createFakePlatform() {
       save: vi.fn<AutosaveStore['save']>().mockResolvedValue({ ok: true }),
       clear: vi.fn<AutosaveStore['clear']>().mockResolvedValue({ ok: true }),
     },
+    images: { save: vi.fn<ImageStore['save']>().mockResolvedValue({ status: 'done' }) },
     claimTabSlot: vi.fn<() => Promise<TabSlot>>().mockResolvedValue('acquired'),
   };
 }

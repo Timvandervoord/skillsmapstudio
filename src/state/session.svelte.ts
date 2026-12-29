@@ -4,8 +4,10 @@ import type { SkillsMap } from '../core/schema';
 import { parseSkillsMap, serialiseSkillsMap } from '../core/skills-map-file';
 import type { AutosavedDocument, AutosaveStore } from '../platform/autosave-store';
 import type { FileStore, SaveErrorCode } from '../platform/file-store';
+import type { ImageStore } from '../platform/image-store';
 import type { TabSlot } from '../platform/tab-slot';
 import { Autosave } from './autosave.svelte';
+import { ChartExport } from './chart-export.svelte';
 import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
 import { GapChoices } from './gap-choices.svelte';
@@ -20,6 +22,7 @@ import { SpecificationPanel } from './specification-panel.svelte';
 export interface Platform {
   files: FileStore;
   autosaves: AutosaveStore;
+  images: ImageStore;
   claimTabSlot: () => Promise<TabSlot>;
 }
 
@@ -34,6 +37,7 @@ export class Session {
   readonly levelChanges: LevelChanges;
   readonly panel: SpecificationPanel;
   readonly gapChoices: GapChoices;
+  readonly chartExport: ChartExport;
   /** What the matrix shows. Here, so that it stays while the user visits another part of the app. */
   ratingView = $state<RatingView>('both');
   #isReady = $state(false);
@@ -52,6 +56,7 @@ export class Session {
     });
     this.panel = new SpecificationPanel(this.document);
     this.gapChoices = new GapChoices(this.document);
+    this.chartExport = new ChartExport(this.document, platform.images, getTexts);
     this.removal = new SkillRemoval(this.document, this.conversation);
     this.roleRemoval = new RoleRemoval(this.document, this.conversation);
     this.levelChanges = new LevelChanges(this.document, this.conversation);

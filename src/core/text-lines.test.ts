@@ -28,9 +28,18 @@ describe('splitIntoLines', () => {
     expect(split('level\u00a03 of 5', 9)).toEqual(['level\u00a03', 'of 5']);
   });
 
-  it('breaks a word that is too long for a line, and goes on behind it', () => {
-    expect(split('a housekeeping job', 5)).toEqual(['a', 'house', 'keep…']);
-    expect(split('housekeeping job', 9)).toEqual(['housekeep', 'ing job']);
+  it('breaks a word that is too long for a line with a hyphen, and goes on behind it', () => {
+    expect(split('a housekeeping job', 5)).toEqual(['a', 'hous-', 'ekee…']);
+    expect(split('housekeeping job', 9)).toEqual(['housekee-', 'ping job']);
+  });
+
+  it.each([
+    ['at a hyphen that is there', 'house-keeping', 6, ['house-', 'keepi-', 'ng']],
+    ['before a hyphen that is there', 'house-keeping', 5, ['house', '-kee-', 'ping']],
+    ['in a number', '1234567', 4, ['1234', '567']],
+    ['behind a slash', 'input/output', 6, ['input/', 'output']],
+  ])('adds no hyphen %s', (_, text, width, lines) => {
+    expect(split(text, width)).toEqual(lines);
   });
 
   it('ends with an ellipsis when the text does not fit', () => {
@@ -40,12 +49,15 @@ describe('splitIntoLines', () => {
     expect(split('Baking', 5, 1)).toEqual(['Baki…']);
   });
 
-  it.each(['👩‍🍳', 'e\u0301', '🇳🇱', '語'])('never breaks inside %s', (character) => {
-    expect(split(character.repeat(8), 3)).toEqual([
-      character.repeat(3),
-      character.repeat(3),
-      character.repeat(2),
-    ]);
+  it.each([
+    ['👩‍🍳', ''],
+    ['e\u0301', '-'],
+    ['🇳🇱', ''],
+    ['語', ''],
+  ])('never breaks inside %s, and hyphenates only an alphabet', (character, hyphen) => {
+    const line = character.repeat(3) + hyphen;
+    const width = 3 + hyphen.length;
+    expect(split(character.repeat(8), width)).toEqual([line, line, character.repeat(2)]);
     expect(split(character.repeat(8), 3, 1)).toEqual([`${character.repeat(2)}…`]);
   });
 

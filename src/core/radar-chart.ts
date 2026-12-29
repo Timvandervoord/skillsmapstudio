@@ -72,15 +72,18 @@ export interface RadarChart {
 export type RadarChartResult =
   { ok: true; chart: RadarChart } | { ok: false; error: { code: 'too-few-axes' } };
 
-const minimumAxes = 3;
-const maximumAxesWithHorizontalNames = 24;
+export const minimumAxes = 3;
+/** With more, names follow their axis on one line, and the chart gets hard to read. */
+export const maximumAxesWithHorizontalNames = 24;
 /** The lowest level is a ring instead of the centre, so that lines stay readable there. */
 const innerShare = 0.2;
 
 /** All sizes of the names are relative to the radius of the chart. */
 const nameDistance = 1.07;
 const largestFontSize = 0.045;
-const horizontalNameWidth = 0.6;
+/** From the centre to the side. A name can be wider where it starts closer to the centre. */
+const horizontalNameReach = 1.67;
+const largestNameWidth = 0.9;
 const rotatedNameWidth = 0.8;
 /** Relative to the font size. */
 const lineHeight = 1.25;
@@ -190,8 +193,8 @@ function arrangeHorizontalNames(count: number, radius: number): NameArrangement 
 
   // The names straight above and below fit between their neighbours, which start here.
   const neighbour = distance * Math.sin((2 * Math.PI) / count);
-  const width = radius * horizontalNameWidth;
-  const centredWidth = Math.min(width, 2 * (neighbour - fontSize / 2));
+  const largestWidth = radius * largestNameWidth;
+  const centredWidth = Math.min(largestWidth, 2 * (neighbour - fontSize / 2));
 
   return {
     fontSize,
@@ -211,6 +214,7 @@ function arrangeHorizontalNames(count: number, radius: number): NameArrangement 
       // Both halves are the same, and only the right one is in the list.
       const position = Math.min(index, count - index) - 1;
       const anchor = index * 2 < count ? 'start' : 'end';
+      const width = Math.min(largestWidth, radius * horizontalNameReach - Math.abs(x));
       return { ...shared, x, y: heights[position] ?? y, anchor, width };
     },
   };

@@ -237,6 +237,18 @@ describe('the names', () => {
     for (const { name } of axes) expect(name.width / nameFontSize).toBeGreaterThan(10);
   });
 
+  it('use the width that is free, without making the image wider', () => {
+    for (const count of counts.filter((count) => count <= 24)) {
+      for (const { name } of drawAxes(count).axes) {
+        const reach = Math.abs(name.x + middleOf(name)) + name.width / 2;
+        expect(reach).toBeLessThanOrEqual(radius * 1.67 + 1e-6);
+        if (name.anchor === 'middle') continue;
+        expect(name.width).toBeCloseTo(Math.min(radius * 0.9, radius * 1.67 - Math.abs(name.x)));
+      }
+    }
+    expect(drawAxes(4).axes[0]?.name.width).toBeCloseTo(radius * 0.9);
+  });
+
   it('are horizontal up to 24 axes, with three lines and one to tell that a skill is not rated', () => {
     for (const count of [3, 24]) {
       const { axes, nameLineHeight } = drawAxes(count);

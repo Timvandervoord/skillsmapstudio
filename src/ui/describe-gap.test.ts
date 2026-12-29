@@ -3,7 +3,14 @@ import { bakery, testId } from '../core/fixtures/bakery';
 import { createScale, roleA, type SkillPlan } from '../core/fixtures/scale';
 import { analyseGap } from '../core/gap-analysis';
 import { translations } from '../i18n/index';
-import { describeNoGaps, describeSide, describeTotals, nameRoles } from './describe-gap';
+import {
+  describeEnd,
+  describeNoGaps,
+  describeSelection,
+  describeSide,
+  describeTotals,
+  nameRoles,
+} from './describe-gap';
 
 function analyse(skills: SkillPlan[]) {
   const map = createScale(6, skills);
@@ -100,4 +107,14 @@ it.each([
   ['en', 'desired', 'Baker, desired'],
 ] as const)('names a side in %s that is %s', (language, side, text) => {
   expect(describeSide('Baker', side, translations[language].matrix)).toBe(text);
+});
+
+it.each([
+  ['nl', 'Van, huidig', 'Naar, gewenst', '12 van 30 skills'],
+  ['en', 'From, current', 'To, desired', '12 of 30 skills'],
+] as const)('names in %s the lines and the selection of the chart', (language, from, to, count) => {
+  const texts = translations[language];
+  expect(describeEnd('from', 'current', texts)).toBe(from);
+  expect(describeEnd('to', 'desired', texts)).toBe(to);
+  expect(describeSelection(12, 30, texts.gapAnalysis.chart)).toBe(count);
 });

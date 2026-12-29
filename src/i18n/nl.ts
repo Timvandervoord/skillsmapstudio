@@ -125,6 +125,32 @@ export const nl: Texts = {
       one: 'skill is nog niet ingeschat en telt niet mee.',
       other: 'skills zijn nog niet ingeschat en tellen niet mee.',
     },
+    chart: {
+      heading: 'Spinnenweb',
+      savePng: 'PNG downloaden',
+      saveSvg: 'SVG downloaden',
+      failures: {
+        'image-failed':
+          'De afbeelding kon niet worden gemaakt. Er is niets gedownload. Probeer het opnieuw.',
+        'write-failed': 'De download kon niet beginnen. Probeer het opnieuw.',
+      },
+      scrollLabel: 'Spinnenweb, om opzij te scrollen',
+      compares: 'Vergelijkt het niveau per skill.',
+      unratedGap: 'Een lijn heeft een gat bij een skill die nog niet is ingeschat.',
+      levels: 'Niveaus',
+      of: 'van',
+      skills: 'skills',
+      tooFewSkills:
+        'Voor een spinnenweb zijn minstens 3 skills nodig. De tabel hieronder toont de uitkomst wel.',
+      tooManyHidden:
+        'Voor een spinnenweb zijn minstens 3 skills nodig. Kies hieronder welke je wilt zien.',
+      crowded:
+        'Met zoveel skills is het spinnenweb lastig te lezen. Laat hieronder skills weg die je nu niet nodig hebt.',
+      choose: 'Skills in het spinnenweb',
+      chooseHint: 'De tabel en de totale gap blijven altijd over alle skills gaan.',
+      showAll: 'Alles tonen',
+      hideAll: 'Alles weglaten',
+    },
     table: 'Gap per skill',
     hint: 'Kies een skill om de specificatie te openen.',
     order: 'Volgorde',

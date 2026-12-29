@@ -4,6 +4,7 @@
   import type { Id } from '../core/schema';
   import type { GapEnd } from '../state/gap-choices.svelte';
   import type { Session } from '../state/session.svelte';
+  import { describeEnd } from './describe-gap';
   import { formatLevel } from './describe-level';
   import { ignoreHeldEnter } from './single-press';
   import { getTexts } from './texts';
@@ -94,7 +95,7 @@
 <!-- The kind of rating comes first, because a long name is cut off -->
 {#snippet side(end: GapEnd)}
   <th scope="col">
-    {texts[end]}, {getTexts().matrix.sides[sides[end].side].toLowerCase()}:
+    {describeEnd(end, sides[end].side, getTexts())}:
     <span class="name" title={nameRole(end)}>{nameRole(end)}</span>
   </th>
 {/snippet}

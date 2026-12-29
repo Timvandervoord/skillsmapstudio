@@ -1,7 +1,5 @@
+import { startDownload } from './download';
 import { failed, type FileStore, readFile } from './file-store';
-
-/** A browser reads the address after the click, and does not tell when it is done. */
-const downloadStartsWithin = 60_000;
 
 /** Works in every browser. Saving is a download, so there is no file to write to again. */
 export function createDownloadFileStore(): FileStore {
@@ -17,12 +15,7 @@ export function createDownloadFileStore(): FileStore {
 
     async save(name, text) {
       try {
-        const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-        setTimeout(() => URL.revokeObjectURL(url), downloadStartsWithin);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = name;
-        link.click();
+        startDownload(name, new Blob([text], { type: 'application/json' }));
         return { status: 'done', target: undefined };
       } catch {
         return failed('write-failed');

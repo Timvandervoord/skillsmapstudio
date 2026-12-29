@@ -86,8 +86,12 @@ Het logo is een eigen pictogram in de stijl van MetroMap Studio, bijvoorbeeld ee
 
 - Gewenst of "naar": `#0d6efd`, doorgetrokken lijn, rond en open bolletje.
 - Huidig of "van": `#6f42c1`, stippellijn, ruitje, bovenop getekend en iets kleiner.
+- De blauwe lijn is breder (5 px) dan de paarse (2 px). Onder de stippellijn ligt een witte rand van 3 px. Vallen de
+  lijnen samen, dan blijft blauw aan weerszijden zichtbaar en zijn het ook in zwart-wit twee lijnen.
 - Ringen: oplopende, zeer lichte tinten van blauw naar paars, voor elk aantal niveaus berekend. Beide lijnen houden
   minimaal 3:1 contrast met elke ring.
+- Niveaunummers staan bij hun ring, op een plek waar ze geen inschatting (lijn of markering) afdekken. Is die plek er
+  niet, dan vervalt het nummer bij de ring. In de legenda staan altijd alle nummers, met naam en tint.
 - Exports gebruiken een systeemlettertype, omdat een afbeelding geen lettertype van de app kan laden.
 
 ## Mapping

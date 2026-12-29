@@ -28,8 +28,10 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes uit de 
 - Zonder skills, rollen of inschattingen legt het onderdeel uit wat er nog nodig is.
 
 **Spinnenweb**
-- De ringen zijn veelhoeken, zoals in het voorbeeld uit de training. Per niveau één tint; de nummers staan langs de eerste as en
-  de namen in de legenda.
+- De ringen zijn veelhoeken, zoals in het voorbeeld uit de training. Per niveau één tint; nummers en namen staan in de legenda.
+- De nummers staan ook bij de ringen, op een plek waar ze geen inschatting afdekken. Is die er niet, dan vervalt dat nummer daar.
+- Onder de stippellijn ligt een witte rand, zodat samenvallende lijnen ook in zwart-wit als twee lijnen te zien zijn.
+- Een woord dat niet op een regel past, breekt af met een koppelteken. Dat volgt geen spellingsregels.
 - Wat op het scherm staat, is wat de export bevat: één SVG met titel, legenda, witte achtergrond en een systeemlettertype.
   Op een smal scherm scrolt hij in een eigen vak, zodat de tekst leesbaar blijft.
 - Tot en met 24 assen staan de namen horizontaal, over maximaal 3 regels. Daarboven staan ze op één regel in de richting van de as.

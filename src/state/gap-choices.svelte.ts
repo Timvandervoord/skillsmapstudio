@@ -7,6 +7,7 @@ import {
   type SkillOrder,
   sortSkillGaps,
 } from '../core/gap-analysis';
+import { maximumAxesWithHorizontalNames, minimumAxes } from '../core/radar-chart';
 import type { RatingSide } from '../core/role-operations';
 import type { Id } from '../core/schema';
 import type { DocumentChange, OpenDocument } from './open-document.svelte';
@@ -59,6 +60,17 @@ export class GapChoices {
   /** The skills in the chart. Empty when there is no analysis. */
   get visibleSkills(): readonly SkillGap[] {
     return this.#visibleSkills;
+  }
+
+  /** Whether the visible skills can form a chart, and if not, whether the user can change that. */
+  get chartStatus(): 'ready' | 'too-few-skills' | 'too-many-hidden' {
+    if (this.#visibleSkills.length >= minimumAxes) return 'ready';
+    return this.#skills.length < minimumAxes ? 'too-few-skills' : 'too-many-hidden';
+  }
+
+  /** Whether the chart is easier to read with less skills. */
+  get isCrowded(): boolean {
+    return this.#visibleSkills.length > maximumAxesWithHorizontalNames;
   }
 
   #findSides(): Record<GapEnd, GapSide> | undefined {

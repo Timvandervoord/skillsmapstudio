@@ -3,6 +3,7 @@
   import { MediaQuery } from 'svelte/reactivity';
   import { createAutosaveStore } from '../platform/autosave-store';
   import { createFileStore } from '../platform/create-file-store';
+  import { createImageStore } from '../platform/image-store';
   import { claimTabSlot } from '../platform/tab-slot';
   import { watchPage } from '../state/page-events';
   import { listFromHigh } from '../state/level-list';
@@ -31,7 +32,12 @@
   import './styles/base.css';
 
   const session = new Session(
-    { files: createFileStore(), autosaves: createAutosaveStore(), claimTabSlot },
+    {
+      files: createFileStore(),
+      autosaves: createAutosaveStore(),
+      images: createImageStore(),
+      claimTabSlot,
+    },
     () => createDocumentTexts(getTexts()),
   );
   void session.start();
