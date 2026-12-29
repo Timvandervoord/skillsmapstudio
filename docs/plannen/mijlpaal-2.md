@@ -35,7 +35,6 @@ een gebruiker verliest nooit werk zonder waarschuwing. De taken gaan op volgorde
   opslaan, dan blijft alles zoals het was.
 - Geeft het openen een waarschuwing (nieuwere versie, onbekende velden), dan kiest de gebruiker eerst of hij doorgaat.
 - De grootte van een bestand wordt gecontroleerd voordat het wordt gelezen. Geen geldige UTF-8 is een onleesbaar bestand.
-
 - Is er tijdens het openen nog iets opgeslagen, dan opent het gekozen bestand als niet opgeslagen en zonder koppeling. Het kan
   namelijk een oude versie zijn van wat net is geschreven.
 - De browser waarschuwt bij sluiten ook zolang er een bestand wordt geschreven of het opslaanvenster openstaat.
@@ -74,7 +73,7 @@ een gebruiker verliest nooit werk zonder waarschuwing. De taken gaan op volgorde
 
 | Criterium | Bewijs |
 |---|---|
-| Titel wijzigen, opslaan, nieuw, openen | E2e, met beide opslagroutes |
+| Titel wijzigen, opslaan, nieuw, openen | E2e, met beide opslagroutes; de bestandskiezer zelf is nagebootst |
 | Wijzigen en verversen | E2e, ook direct na het typen |
 | Kapot bestand laat het werk staan | E2e per soort fout, in nl en en |
 | Tweede tabblad overschrijft niets | E2e met twee pagina's in dezelfde browser |

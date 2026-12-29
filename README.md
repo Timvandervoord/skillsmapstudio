@@ -1,22 +1,37 @@
 # SkillsMapStudio
 
-SkillsMapStudio is an open source web tool for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
+SkillsMapStudio is an open source web tool in development, for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
 
 The app runs entirely in the browser. There is no server, there are no accounts and there is no tracking. It belongs to the same set of tools as MetroMap Studio.
 
 ## Status
 
-SkillsMapStudio is in development and **not usable yet**. Only the foundation is there: an empty app with its five sections and a choice between Dutch and English, plus the tests and checks around it. The data model, the calculations and the safe reading of files exist in `src/core/`, but the app does not use them yet.
+SkillsMapStudio is in development. You can make a mapping and save it, but you **cannot add skills yet**, so it is not useful for real work.
 
-These parts do not work yet:
+What you can do now, in Dutch or English:
 
-- describing skills and their learning outcomes
-- the mapping of skills to roles and levels
-- saving and opening files
-- the radar chart
-- the skills profile and gap reports
+- start a mapping and give it a title and a description
+- save it as a file, open it again and make a copy
+- undo and redo up to 50 steps
+- close or reload the page and go on where you left off, because the browser keeps your work automatically
 
-Buttons for later features are visible but disabled.
+What does not work yet:
+
+- adding or changing skills, learning outcomes, roles, ratings and levels; if a file has them, they stay in it, but the app does not show them
+- the skills profile, the gap analysis and the radar chart
+- exporting, the example and the manual; their buttons are visible but disabled
+
+## Where your work is
+
+**The file on your computer is the copy to rely on.** Choose **Save** to make it. Its name ends in `.skillsmap.json`. The top of the page shows whether your latest changes are in a file; on a narrow screen, an icon on the **Save** button shows this.
+
+- **Automatic saving:** the app also keeps the open mapping in your browser, one mapping at a time. The browser can delete this by itself, for example when it needs space, and it is gone when you clear the data of the site. So save your work as a file too.
+- **A second tab:** only the first tab keeps work automatically. A second tab shows a notice and does not overwrite the work of the first one. What you do there is lost when you close or reload it without saving it as a file.
+- **Saving again:** this depends on the browser.
+  - If the browser lets the app write to files (the File System Access API), **Save** writes to the same file again. After a reload, the app asks for a place again.
+  - Otherwise, every **Save** downloads a new file. The app cannot see whether the download succeeded, so check that the file is there.
+
+The app has only been tested in Chromium so far. Safari and Firefox have not been fully tested yet.
 
 ## Run it locally
 
@@ -37,7 +52,7 @@ The end-to-end tests need a browser, which you install once:
 npx playwright install chromium
 ```
 
-After that, `npm run verify` runs every check. The workflow in `.github/workflows/verify.yml` runs the same command for pull requests and pushes to `main`.
+After that, `npm run verify` runs every check. The workflow in `.github/workflows/verify.yml` runs the same command for pull requests and pushes to `main`, and then `npm audit --omit=dev`.
 
 | Command                | What it does                                                                                  |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
@@ -56,9 +71,9 @@ After that, `npm run verify` runs every check. The workflow in `.github/workflow
 ## Code layout
 
 ```
-src/core/       pure TypeScript, without Svelte, browser or storage
-src/platform/   access to the browser, such as storage
-src/state/      state of the app
+src/core/       data model, calculations and file format, in pure TypeScript
+src/platform/   access to the browser: files, storage and the check for other tabs
+src/state/      the open mapping, undo and redo, saving and opening
 src/ui/         Svelte components
 src/i18n/       texts in Dutch and English
 scripts/        build plugin and repository checks

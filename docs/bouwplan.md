@@ -55,7 +55,7 @@ Ontwerp: 3, 4, 5, 8 (Openen).
 - Een niveau verwijderen met vervanging raakt alle inschattingen (huidig en gewenst) en leeruitkomsten.
 - Testdekking van `core` is minimaal 95% van de regels en takken.
 
-## [ ] Mijlpaal 2: bewaren en openen
+## [x] Mijlpaal 2: bewaren en openen
 
 Ontwerp: 6 (Opbouw, Start), 8.
 
@@ -78,6 +78,8 @@ Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 
 - Skillslijst en specificatie met lezen en bewerken in ULO-format.
 - In `core`: tellen wat er meegaat bij het verwijderen van een skill, en of een niveau het laagste is (voor keuzelijst en waarschuwing).
+- Beslis of een verplichte naam van alleen onzichtbare tekens geldig is. `schema.ts` staat die nu toe; `hasVisibleText` in `core` herkent hem.
+- Toon per foutcode een eigen uitleg. `MappingField.svelte` kent maar twee redenen; neem dat patroon niet over.
 
 **Klaar als:**
 - E2e: skill maken, leeruitkomst met een R-, V- en K-regel invullen, sluiten, heropenen, alles staat er.
@@ -134,6 +136,7 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
 - Private vulnerability reporting aan op GitHub; `SECURITY.md` verwijst daarnaar.
 - Releaseworkflow die een zip van de build maakt.
 - Beveiligingscontrole tegen hoofdstuk 10 en handmatige toegankelijkheidscontrole met VoiceOver.
+- Controle in echte Safari en Firefox: bewaren vlak voor sluiten, en terugkeren met de terugknop (tabbladslot).
 
 **Klaar als:**
 - E2e slaagt in Chromium, Firefox en WebKit.
