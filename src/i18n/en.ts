@@ -88,6 +88,38 @@ export const en = {
       size: `This would make the mapping larger than ${maximumSize}, and then the file could not be opened again. Your last change was not made. Shorten or remove something first.`,
     },
   },
+  skillList: {
+    newName: 'New skill',
+    add: 'Add',
+    nameLabel: 'Name of the skill',
+    oldNameReturns: 'If you leave the field, the old name comes back.',
+    nameReturns: 'If you leave the field, the last valid name comes back.',
+    rename: 'Rename',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    remove: 'Remove',
+    // These follow the name of the skill, and a number comes after them.
+    added: 'was added at position',
+    moved: 'is now at position',
+    of: 'of',
+    removed: 'was removed. Number of skills:',
+  },
+  /** Why the app did not make a change. */
+  refusals: {
+    blankName: 'Enter a name. It is required.',
+    nameTooLong: `This is too long. A name or title can have at most ${limits.nameLength} characters.`,
+    textTooLong: `This is too long. This text can have at most ${limits.textLength} characters.`,
+    tooMany: {
+      skill: `A mapping can have at most ${limits.skills} skills. Remove one first to add another.`,
+      outcome: `A skill can have at most ${limits.outcomesPerSkill} learning outcomes. Remove one first to add another.`,
+      row: `A learning outcome can have at most ${limits.rowsPerOutcome} rows. Remove one first to add another.`,
+    },
+    tooFewLevels: `A mapping needs at least ${limits.minimumLevels} levels.`,
+    lowestLevel:
+      'A learning outcome on the lowest level could never be missing. Choose a higher level.',
+    levelInUse: 'This level is in use. First choose a level that takes its place.',
+    busy: 'Nothing was removed, because another action is still running, such as saving. Try again in a moment.',
+  },
   broken: {
     heading: 'This part cannot be shown',
     work: 'Something went wrong while showing your mapping. Your work is still in the app.',
@@ -109,6 +141,9 @@ export const en = {
   dialogs: {
     cancel: 'Cancel',
     close: 'Close',
+    remove: 'Remove',
+    has: 'has',
+    and: 'and',
     unsavedWork: {
       heading: 'Save your mapping first?',
       replace:
@@ -149,6 +184,19 @@ export const en = {
         'Your work is still in the app. Did you choose an existing file? Then that file can be empty now. Save again to be sure.',
       saveElsewhere: 'Save in another place',
       saveAgain: 'Save again',
+    },
+    removeSkill: {
+      heading: 'Remove this skill?',
+      outcomes: { one: 'learning outcome', other: 'learning outcomes' },
+      ratings: { one: 'rating', other: 'ratings' },
+      description: 'a description',
+      undo: 'That disappears together with the skill. Undo puts everything back.',
+    },
+    removeOutcome: {
+      heading: 'Remove this learning outcome?',
+      untitled: 'This learning outcome',
+      rows: { one: 'row with text', other: 'rows with text' },
+      undo: 'That disappears together with the learning outcome. Undo puts everything back.',
     },
     unreadableDocument: {
       heading: 'The mapping that the browser kept is not open',
@@ -252,8 +300,7 @@ export const en = {
     notShown: 'This version of the app cannot show this part yet.',
     skills: {
       name: 'Skills',
-      empty: 'No skills yet. This is where the list of all skills in the mapping will appear.',
-      kept: 'The skills are in this mapping, and stay in it when you save.',
+      empty: 'No skills yet. Add the first one below, such as “Handling complaints”.',
     },
     mapping: {
       name: 'Mapping',

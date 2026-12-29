@@ -12,8 +12,18 @@ import { hasSameContent } from './document-comparison';
  */
 export type DocumentStatus = 'new' | 'saved' | 'unsaved';
 
+/** `replaced`: another document is open. `changed`: anything else, also when only the status changed. */
+export type DocumentChange = 'replaced' | 'changed';
+
 export type ChangeError = OperationError | { code: 'document-too-large' };
 export type ChangeResult = { ok: true } | { ok: false; error: ChangeError };
+
+/** What the user typed in a field, but what cannot be in the document. */
+export interface RefusedText {
+  field: string;
+  text: string;
+  error: ChangeError;
+}
 
 /** With the size of the file, because measuring takes long for a large document. */
 interface Version {
@@ -33,10 +43,11 @@ export class OpenDocument {
   #safeVersion = $state.raw<{ map: SkillsMap; status: 'new' | 'saved' }>();
   /** The field of the last step, as long as typing there continues that step. */
   #typingIn: string | undefined;
-  readonly #onChange: () => void;
+  #refusedText = $state.raw<RefusedText>();
+  readonly #onChange: (change: DocumentChange) => void;
 
   /** @param onChange called after every change of the document or its status */
-  constructor(onChange: () => void) {
+  constructor(onChange: (change: DocumentChange) => void) {
     this.#onChange = onChange;
   }
 
@@ -55,11 +66,12 @@ export class OpenDocument {
   }
 
   get canUndo(): boolean {
-    return this.#past.length > 0;
+    return this.#refusedText !== undefined || this.#past.length > 0;
   }
 
+  /** Not while a text is refused: redo would change something else than what the user works on. */
   get canRedo(): boolean {
-    return this.#future.length > 0;
+    return this.#refusedText === undefined && this.#future.length > 0;
   }
 
   /** Whether the document is almost too large to open again after saving. */
@@ -74,7 +86,8 @@ export class OpenDocument {
     this.#future = [];
     this.#safeVersion = status === 'unsaved' ? undefined : { map, status };
     this.#typingIn = undefined;
-    this.#onChange();
+    this.#refusedText = undefined;
+    this.#onChange('replaced');
   }
 
   /**
@@ -110,16 +123,53 @@ export class OpenDocument {
       this.#typingIn = field;
     }
     this.#future = [];
-    this.#onChange();
+    this.#refusedText = undefined;
+    this.#onChange('changed');
     return { ok: true };
   }
 
-  /** Call this when the focus leaves a text field. */
+  /**
+   * Applies an operation with the text of a field, like `change`. A text that is refused stays
+   * available for the field, so that nobody is stopped while typing. Undo then only takes back that
+   * text, and so does `endTyping`.
+   */
+  changeText(
+    operation: (map: SkillsMap) => OperationResult,
+    field: string,
+    text: string,
+  ): ChangeResult {
+    const result = this.change(operation, field);
+    this.#refusedText = result.ok ? undefined : { field, text, error: result.error };
+    return result;
+  }
+
+  /** Gives what is in this field instead of the text in the document. */
+  findRefusedText(field: string): RefusedText | undefined {
+    return this.#refusedText?.field === field ? this.#refusedText : undefined;
+  }
+
+  /** Call this when the focus leaves a text field, and when the field disappears. */
   endTyping(): void {
+    this.#dropRefusedText();
     this.#typingIn = undefined;
   }
 
+  /**
+   * Goes back to the last valid text. After erasing a name that is only its first letter, which
+   * nobody meant as a name, so then it goes back to before the typing, without a step.
+   */
+  #dropRefusedText(): void {
+    const refused = this.#refusedText;
+    this.#refusedText = undefined;
+    const start = this.#past.at(-1);
+    if (refused?.error.code !== 'blank-name' || refused.field !== this.#typingIn || !start) return;
+    this.#past = this.#past.slice(0, -1);
+    this.#moveTo(start);
+  }
+
+  /** Takes back a refused text, or else the last step. */
   undo(): void {
+    if (this.#refusedText) return this.#dropRefusedText();
     const target = this.#past.at(-1);
     if (!this.#current || !target) return;
     this.#future = [this.#current, ...this.#future];
@@ -128,6 +178,7 @@ export class OpenDocument {
   }
 
   redo(): void {
+    if (!this.canRedo) return;
     const [target, ...future] = this.#future;
     if (!this.#current || !target) return;
     this.#past = [...this.#past, this.#current];
@@ -138,19 +189,19 @@ export class OpenDocument {
   #moveTo(version: Version): void {
     this.#current = version;
     this.#typingIn = undefined;
-    this.#onChange();
+    this.#onChange('changed');
   }
 
   /** @param version what was written, because the document can have changed in the meantime */
   markSaved(version: SkillsMap): void {
     this.#safeVersion = { map: version, status: 'saved' };
-    this.#onChange();
+    this.#onChange('changed');
   }
 
   /** The file may not have its content any more. */
   markFileLost(): void {
     if (this.#safeVersion?.status !== 'saved') return;
     this.#safeVersion = undefined;
-    this.#onChange();
+    this.#onChange('changed');
   }
 }

@@ -1,3 +1,4 @@
+import type { SkillContent } from '../core/skill-operations';
 import type { DocumentPath, ParseErrorCode, ParseWarning } from '../core/skills-map-file';
 import type { OpenErrorCode, SaveErrorCode } from '../platform/file-store';
 
@@ -31,6 +32,20 @@ export type Question =
       error: SaveErrorCode;
       place: 'same-file' | 'new-place';
       answer: (choice: 'save-elsewhere' | 'cancel') => void;
+    }
+  /** Something goes with the skill. */
+  | {
+      code: 'remove-skill';
+      name: string;
+      content: SkillContent;
+      answer: (choice: 'remove' | 'cancel') => void;
+    }
+  /** Rows with text go with the learning outcome. The title can be empty. */
+  | {
+      code: 'remove-outcome';
+      title: string;
+      filledRows: number;
+      answer: (choice: 'remove' | 'cancel') => void;
     }
   /**
    * At the start. `error` is why saving the text failed the last time. An answer that is not possible

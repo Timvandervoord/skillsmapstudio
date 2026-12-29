@@ -9,6 +9,8 @@ import { Autosave } from './autosave.svelte';
 import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
 import { OpenDocument } from './open-document.svelte';
+import { SkillRemoval } from './skill-removal';
+import { SpecificationPanel } from './specification-panel.svelte';
 
 /** The parts of the browser that a session needs. */
 export interface Platform {
@@ -23,6 +25,8 @@ export class Session {
   readonly conversation = new Conversation();
   readonly autosave: Autosave;
   readonly actions: FileActions;
+  readonly removal: SkillRemoval;
+  readonly panel: SpecificationPanel;
   #isReady = $state(false);
   readonly #platform: Platform;
   readonly #getTexts: () => DocumentTexts;
@@ -31,7 +35,12 @@ export class Session {
     this.#platform = platform;
     this.#getTexts = getTexts;
     this.autosave = new Autosave(platform.autosaves, () => this.#createAutosave());
-    this.document = new OpenDocument(() => this.autosave.schedule());
+    this.document = new OpenDocument((change) => {
+      this.panel.follow(change);
+      this.autosave.schedule();
+    });
+    this.panel = new SpecificationPanel(this.document);
+    this.removal = new SkillRemoval(this.document, this.conversation);
     this.actions = new FileActions(this.document, platform.files, this.conversation, getTexts);
   }
 

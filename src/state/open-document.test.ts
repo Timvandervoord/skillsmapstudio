@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bakery } from '../core/fixtures/bakery';
+import { bakery, ids } from '../core/fixtures/bakery';
 import { limits } from '../core/limits';
 import { type MappingFields, updateMapping } from '../core/mapping-operations';
 import type { SkillsMap } from '../core/schema';
+import { updateSkill } from '../core/skill-operations';
 import * as skillsMapFile from '../core/skills-map-file';
 import { createLargeMap } from './fixtures/large-map';
 import { OpenDocument } from './open-document.svelte';
@@ -196,6 +197,118 @@ describe('typing', () => {
     type('Shopping');
     document.undo();
     expect(document.map).toBe(bakery);
+  });
+});
+
+describe('typing something that is refused', () => {
+  const name = 'name of Cleaning';
+  const tooLong = 'x'.repeat(limits.nameLength + 1);
+  const type = (text: string) =>
+    document.changeText((map) => updateSkill(map, ids.cleaning, { name: text }), name, text);
+  const getName = () => document.map?.skills.at(-1)?.name;
+  let before: SkillsMap | undefined;
+
+  // The step before the typing, which has to stay as it is.
+  beforeEach(() => {
+    document.change(edit({ title: 'Shop' }));
+    before = document.map;
+  });
+
+  it('keeps the text for the field, until it is valid', () => {
+    expect(type('')).toEqual({ ok: false, error: { code: 'blank-name', field: 'name' } });
+    expect(document.findRefusedText(name)).toEqual({
+      field: name,
+      text: '',
+      error: { code: 'blank-name', field: 'name' },
+    });
+    expect(document.findRefusedText('another field')).toBeUndefined();
+    expect(document.map).toBe(before);
+    expect(type('Mopping')).toEqual({ ok: true });
+    expect(document.findRefusedText(name)).toBeUndefined();
+    type('');
+    // Not a change, but valid again
+    type('Mopping');
+    expect(document.findRefusedText(name)).toBeUndefined();
+  });
+
+  it.each(['undo', 'endTyping'] as const)(
+    'goes back to before the typing with %s after erasing everything',
+    (action) => {
+      for (const text of ['Clean', 'C', '']) type(text);
+      expect(getName()).toBe('C');
+      onChange.mockClear();
+      document[action]();
+      expect(document.map).toBe(before);
+      expect(onChange).toHaveBeenCalledOnce();
+      expect(document.findRefusedText(name)).toBeUndefined();
+      expect(document.canRedo).toBe(false);
+      document.undo();
+      expect(document.map).toBe(bakery);
+      expect(document.canUndo).toBe(false);
+    },
+  );
+
+  it.each(['undo', 'endTyping'] as const)(
+    'goes back to the last valid text with %s after a text that is too long',
+    (action) => {
+      type('Mopping');
+      const valid = document.map;
+      type(tooLong);
+      document[action]();
+      expect(document.map).toBe(valid);
+      expect(document.findRefusedText(name)).toBeUndefined();
+      document.undo();
+      expect(document.map).toBe(before);
+    },
+  );
+
+  it.each(['', tooLong])('undoes only the typing when nothing valid came before: %j', (text) => {
+    type(text);
+    document.undo();
+    expect(document.map).toBe(before);
+    expect(document.findRefusedText(name)).toBeUndefined();
+  });
+
+  it('still goes back to the start after undoing a text that is too long', () => {
+    type('Clean');
+    type(tooLong);
+    document.undo();
+    type('C');
+    type('');
+    document.undo();
+    expect(document.map).toBe(before);
+  });
+
+  it('can be undone when there is nothing else to undo', () => {
+    document.replace(bakery, 'saved');
+    type('');
+    expect(document.canUndo).toBe(true);
+    document.undo();
+    expect(document.canUndo).toBe(false);
+    expect([document.map, document.status]).toEqual([bakery, 'saved']);
+  });
+
+  it('cannot be mixed with redo, which waits until the text is gone', () => {
+    document.undo();
+    type('');
+    expect(document.canRedo).toBe(false);
+    document.redo();
+    expect(document.map).toBe(bakery);
+    expect(document.findRefusedText(name)).toBeDefined();
+    document.undo();
+    expect(document.canRedo).toBe(true);
+    document.redo();
+    expect(document.map).toBe(before);
+  });
+
+  it('is forgotten with another change or another document', () => {
+    type('');
+    document.change(edit({ description: 'Text' }));
+    expect(document.findRefusedText(name)).toBeUndefined();
+    type('');
+    document.replace(bakery, 'saved');
+    expect(document.findRefusedText(name)).toBeUndefined();
+    expect(document.canUndo).toBe(false);
   });
 });
 

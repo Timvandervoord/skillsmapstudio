@@ -160,6 +160,40 @@ ul {
   box-shadow: var(--shadow-panel);
 }
 
+/* What a part shows as long as it has no content */
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding-block: var(--space-8);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.empty p {
+  max-width: var(--text-width-short);
+  text-wrap: balance;
+}
+
+.text-field {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-size);
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text);
+  font: inherit;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-button);
+}
+
+.text-field[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
 /* The browser replaces the colour of text here, but not a colour that is set on an icon */
 @media (forced-colors: active) {
   .control[aria-disabled='true'] {

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { limits } from './limits';
+import { hasVisibleText } from './visible-text';
 
 // Zod is faster when it generates code, but the Content Security Policy forbids that and the browser
 // reports even an attempt. This has to come before the first schema.
@@ -56,7 +57,7 @@ function listOf<Item>(item: z.ZodType<Item>, maximum: number, minimum = 0) {
   });
 }
 
-const name = textUpTo(limits.nameLength).refine((text) => text.trim() !== '', code('blank-name'));
+const name = textUpTo(limits.nameLength).refine(hasVisibleText, code('blank-name'));
 const title = textUpTo(limits.nameLength);
 const text = textUpTo(limits.textLength);
 const id = z.uuidv4(code('invalid-id'));

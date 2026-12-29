@@ -8,6 +8,11 @@
 
   const texts = $derived(getTexts().actions);
   const status = $derived(session.document.status);
+
+  /** Leaving a field would already take back a refused text, and undo then takes one step more. */
+  function keepFocus(event: MouseEvent): void {
+    event.preventDefault();
+  }
 </script>
 
 <div class="island" role="group" aria-label={texts.label}>
@@ -29,6 +34,7 @@
     title={texts.undo}
     aria-label={texts.undo}
     aria-disabled={!session.document.canUndo}
+    onmousedown={keepFocus}
     onclick={() => session.document.undo()}
   >
     <Icon name="arrow-counterclockwise" />
@@ -39,6 +45,7 @@
     title={texts.redo}
     aria-label={texts.redo}
     aria-disabled={!session.document.canRedo}
+    onmousedown={keepFocus}
     onclick={() => session.document.redo()}
   >
     <Icon name="arrow-clockwise" />

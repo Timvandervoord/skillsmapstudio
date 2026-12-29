@@ -77,7 +77,7 @@
     <!-- Another part or another mapping gets a new chance when this one could not be shown. -->
     {#key `${section} ${map.id}`}
       <svelte:boundary>
-        <Workspace document={session.document} {section} />
+        <Workspace {session} {section} />
         {#snippet failed()}
           <Broken />
         {/snippet}

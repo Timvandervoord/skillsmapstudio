@@ -55,6 +55,36 @@ export const nl: Texts = {
       size: `Hiermee wordt de mapping groter dan ${maximumSize}, en dan is het bestand niet meer te openen. Je laatste wijziging is niet doorgevoerd. Kort eerst iets in of verwijder iets.`,
     },
   },
+  skillList: {
+    newName: 'Nieuwe skill',
+    add: 'Toevoegen',
+    nameLabel: 'Naam van de skill',
+    oldNameReturns: 'Verlaat je het veld, dan komt de oude naam terug.',
+    nameReturns: 'Verlaat je het veld, dan komt de laatste geldige naam terug.',
+    rename: 'Hernoemen',
+    moveUp: 'Omhoog',
+    moveDown: 'Omlaag',
+    remove: 'Verwijderen',
+    added: 'is toegevoegd op plek',
+    moved: 'staat nu op plek',
+    of: 'van',
+    removed: 'is verwijderd. Aantal skills:',
+  },
+  refusals: {
+    blankName: 'Vul een naam in. Die is verplicht.',
+    nameTooLong: `Dit is te lang. Een naam of titel mag maximaal ${limits.nameLength} tekens hebben.`,
+    textTooLong: `Dit is te lang. Deze tekst mag maximaal ${limits.textLength} tekens hebben.`,
+    tooMany: {
+      skill: `Een mapping mag maximaal ${limits.skills} skills hebben. Verwijder er eerst een om een andere toe te voegen.`,
+      outcome: `Een skill mag maximaal ${limits.outcomesPerSkill} leeruitkomsten hebben. Verwijder er eerst een om een andere toe te voegen.`,
+      row: `Een leeruitkomst mag maximaal ${limits.rowsPerOutcome} regels hebben. Verwijder er eerst een om een andere toe te voegen.`,
+    },
+    tooFewLevels: `Een mapping heeft minimaal ${limits.minimumLevels} niveaus nodig.`,
+    lowestLevel:
+      'Een leeruitkomst op het laagste niveau kan nooit ontbreken. Kies daarom een hoger niveau.',
+    levelInUse: 'Dit niveau is in gebruik. Kies eerst een niveau dat ervoor in de plaats komt.',
+    busy: 'Er is niets verwijderd, omdat er nog een andere actie loopt, zoals opslaan. Probeer het zo opnieuw.',
+  },
   broken: {
     heading: 'Dit onderdeel kan niet worden getoond',
     work: 'Er ging iets mis bij het tonen van je mapping. Je werk staat nog in de app.',
@@ -76,6 +106,9 @@ export const nl: Texts = {
   dialogs: {
     cancel: 'Annuleren',
     close: 'Sluiten',
+    remove: 'Verwijderen',
+    has: 'heeft',
+    and: 'en',
     unsavedWork: {
       heading: 'Wil je je mapping eerst opslaan?',
       replace:
@@ -116,6 +149,19 @@ export const nl: Texts = {
         'Je werk staat nog in de app. Koos je een bestaand bestand? Dan kan dat nu leeg zijn. Sla voor de zekerheid opnieuw op.',
       saveElsewhere: 'Op een andere plek opslaan',
       saveAgain: 'Opnieuw opslaan',
+    },
+    removeSkill: {
+      heading: 'Wil je deze skill verwijderen?',
+      outcomes: { one: 'leeruitkomst', other: 'leeruitkomsten' },
+      ratings: { one: 'inschatting', other: 'inschattingen' },
+      description: 'een omschrijving',
+      undo: 'Dat verdwijnt samen met de skill. Met Ongedaan maken zet je alles terug.',
+    },
+    removeOutcome: {
+      heading: 'Wil je deze leeruitkomst verwijderen?',
+      untitled: 'Deze leeruitkomst',
+      rows: { one: 'regel met tekst', other: 'regels met tekst' },
+      undo: 'Dat verdwijnt samen met de leeruitkomst. Met Ongedaan maken zet je alles terug.',
     },
     unreadableDocument: {
       heading: 'De mapping die de browser heeft bewaard, is niet geopend',
@@ -248,8 +294,7 @@ export const nl: Texts = {
     notShown: 'Deze versie van de app kan dit onderdeel nog niet tonen.',
     skills: {
       name: 'Skills',
-      empty: 'Nog geen skills. Hier komt de lijst met alle skills van de mapping.',
-      kept: 'De skills staan in deze mapping en blijven erin als je opslaat.',
+      empty: 'Nog geen skills. Voeg hieronder de eerste toe, zoals “Klachten afhandelen”.',
     },
     mapping: {
       name: 'Mapping',

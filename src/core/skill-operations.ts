@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { formatRow } from './format-row';
 import { limits } from './limits';
 import {
   assertNewId,
@@ -15,6 +16,7 @@ import {
 import {
   type Id,
   type LearningOutcome,
+  type Level,
   learningOutcomeSchema,
   outcomeRowSchema,
   type Skill,
@@ -22,6 +24,7 @@ import {
   skillSchema,
 } from './schema';
 import { getRank } from './skills-map';
+import { hasVisibleText } from './visible-text';
 
 const skillFields = skillSchema.omit({ id: true, outcomes: true });
 const outcomeFields = learningOutcomeSchema.omit({ id: true, rows: true });
@@ -91,6 +94,26 @@ export function moveSkill(map: SkillsMap, skillId: Id, position: number): Operat
   });
 }
 
+/** What disappears together with a skill. */
+export interface SkillContent {
+  outcomes: number;
+  /** Current and desired together, in all roles. */
+  ratings: number;
+  /** Whether there is a description with something to see. */
+  hasDescription: boolean;
+}
+
+/** Counts what goes with a skill in `removeSkill`. */
+export function countSkillContent(map: SkillsMap, skillId: Id): SkillContent {
+  const { outcomes, description } = findItem(map.skills, skillId, 'skill');
+  const sides = map.roles.flatMap(({ ratings }) => [ratings.current, ratings.desired]);
+  return {
+    outcomes: outcomes.length,
+    ratings: sides.filter((ratings) => Object.hasOwn(ratings, skillId)).length,
+    hasDescription: hasVisibleText(description),
+  };
+}
+
 /** Removes a skill with its learning outcomes and with its ratings in every role. */
 export function removeSkill(map: SkillsMap, skillId: Id): OperationResult {
   findItem(map.skills, skillId, 'skill');
@@ -107,9 +130,17 @@ export function removeSkill(map: SkillsMap, skillId: Id): OperationResult {
   });
 }
 
-/** Tells whether this is the lowest level, which nobody can choose for a learning outcome. */
-function isLowestLevel(map: SkillsMap, levelId: Id | null): boolean {
+/**
+ * Tells whether this is the lowest level, which nobody can choose for a learning outcome. One can
+ * still end up there when levels are moved or removed.
+ */
+export function isLowestLevel(map: SkillsMap, levelId: Id | null): boolean {
   return levelId !== null && getRank(map, levelId) === 0;
+}
+
+/** Gives the levels that a learning outcome can get, from low to high. */
+export function listOutcomeLevels(map: SkillsMap): Level[] {
+  return map.levels.filter(({ id }) => !isLowestLevel(map, id));
 }
 
 /** Adds a learning outcome at the end of a skill, without rows. By default it has no level. */
@@ -145,6 +176,11 @@ export function updateOutcome(
     return fail('lowest-level', 'levelId');
   }
   return succeed(replaceOutcome(map, { ...outcome, ...checked.fields }));
+}
+
+/** Counts the rows with something to see, which go with a learning outcome in `removeOutcome`. */
+export function countFilledRows(map: SkillsMap, outcomeId: Id): number {
+  return findOutcome(map, outcomeId).rows.filter((row) => hasVisibleText(formatRow(row))).length;
 }
 
 export function removeOutcome(map: SkillsMap, outcomeId: Id): OperationResult {

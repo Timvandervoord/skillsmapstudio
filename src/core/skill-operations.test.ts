@@ -5,6 +5,10 @@ import {
   addOutcome,
   addRow,
   addSkill,
+  countFilledRows,
+  countSkillContent,
+  isLowestLevel,
+  listOutcomeLevels,
   moveSkill,
   removeOutcome,
   removeRow,
@@ -52,6 +56,7 @@ describe('skills', () => {
     const blank = { ok: false, error: { code: 'blank-name', field: 'name' } };
     expect(addSkill(bakery, { id: ids.unused, name: ' \n' })).toEqual(blank);
     expect(updateSkill(bakery, ids.baking, { name: '' })).toEqual(blank);
+    expect(updateSkill(bakery, ids.baking, { name: '\u200b' })).toEqual(blank);
   });
 
   it('have limits', () => {
@@ -98,6 +103,29 @@ describe('skills', () => {
 
   it.each([-1, 3, 0.5, NaN])('cannot move to position %d', (position) => {
     expect(() => moveSkill(bakery, ids.baking, position)).toThrow(RangeError);
+  });
+
+  it('count what goes with them, also a rating on the lowest level', () => {
+    expect(countSkillContent(bakery, ids.baking)).toEqual({
+      outcomes: 2,
+      ratings: 2,
+      hasDescription: true,
+    });
+    expect(countSkillContent(bakery, ids.selling)).toEqual({
+      outcomes: 1,
+      ratings: 3,
+      hasDescription: false,
+    });
+    expect(countSkillContent(bakery, ids.cleaning)).toEqual({
+      outcomes: 0,
+      ratings: 0,
+      hasDescription: false,
+    });
+  });
+
+  it('do not count a description without anything to see', () => {
+    const map = open(updateSkill(bakery, ids.cleaning, { description: ' \u200b\n' }));
+    expect(countSkillContent(map, ids.cleaning).hasDescription).toBe(false);
   });
 
   it('take their learning outcomes and all their ratings with them', () => {
@@ -149,6 +177,24 @@ describe('learning outcomes', () => {
     const refused = { ok: false, error: { code: 'lowest-level', field: 'levelId' } };
     expect(addOutcome(bakery, ids.baking, { id: ids.unused, levelId: ids.none })).toEqual(refused);
     expect(updateOutcome(bakery, ids.bread, { levelId: ids.none })).toEqual(refused);
+  });
+
+  it.each([2, 3, 11])('can choose every level except the lowest of %i', (count) => {
+    const levels = Array.from({ length: count }, (_, rank) => ({
+      id: testId(1000 + rank),
+      name: `Level ${rank}`,
+      taskDescription: '',
+      personDescription: '',
+    }));
+    const map = { ...bakery, levels, skills: [], roles: [] };
+    expect(listOutcomeLevels(map)).toEqual(levels.slice(1));
+  });
+
+  it('are on the lowest level only when that is their level', () => {
+    expect(isLowestLevel(bakery, ids.none)).toBe(true);
+    expect(isLowestLevel(bakery, ids.some)).toBe(false);
+    expect(isLowestLevel(bakery, null)).toBe(false);
+    expect(isLowestLevel({ ...bakery, levels: bakery.levels.slice(1) }, ids.some)).toBe(true);
   });
 
   it('can get the level just above the lowest', () => {
@@ -257,6 +303,23 @@ describe('rows', () => {
     expect(addRow(map, ids.bread, { id: ids.unused, type: 'skill' })).toEqual(tooMany);
   });
 
+  it.each(['verb', 'object', 'preposition', 'context', 'verbParticle', 'requirement'] as const)(
+    'count when there is something to see in %s',
+    (field) => {
+      const empty = open(addRow(bakery, ids.cake, { id: ids.unused, type: 'skill' }));
+      expect(countFilledRows(empty, ids.cake)).toBe(0);
+      const count = (text: string) =>
+        countFilledRows(open(updateRow(empty, ids.unused, { [field]: text })), ids.cake);
+      expect(count(' \u200b')).toBe(0);
+      expect(count('x')).toBe(1);
+    },
+  );
+
+  it('count per learning outcome', () => {
+    expect(countFilledRows(bakery, ids.bread)).toBe(2);
+    expect(countFilledRows(bakery, ids.cake)).toBe(0);
+  });
+
   it('can be removed', () => {
     expect(open(removeRow(bakery, ids.flourRow))).toEqual({
       ...bakery,
@@ -276,6 +339,8 @@ describe('programming errors', () => {
     ['updateSkill', (id) => updateSkill(bakery, id, {})],
     ['moveSkill', (id) => moveSkill(bakery, id, 0)],
     ['removeSkill', (id) => removeSkill(bakery, id)],
+    ['countSkillContent', (id) => countSkillContent(bakery, id)],
+    ['countFilledRows', (id) => countFilledRows(bakery, id)],
     ['addOutcome', (id) => addOutcome(bakery, id, { id: ids.unused })],
     ['updateOutcome', (id) => updateOutcome(bakery, id, {})],
     ['removeOutcome', (id) => removeOutcome(bakery, id)],

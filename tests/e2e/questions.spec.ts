@@ -502,7 +502,7 @@ test('tells that a part has information that it cannot show yet', async ({ page 
 
   await downloadRoute.open(page, example, () => chooseInMenuWithKeyboard(page, 'Open'));
   await expect(title(page)).toHaveValue('Bakery de Korenbloem 🥐');
-  for (const name of ['Skills', 'Mapping', 'Skills profile', 'Gap analysis', 'Levels']) {
+  for (const name of ['Mapping', 'Skills profile', 'Gap analysis', 'Levels']) {
     await link(name).click();
     await expect(main).toContainText('This version of the app cannot show');
     await expect(main).not.toContainText('yet. This is where');

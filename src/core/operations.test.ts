@@ -57,7 +57,13 @@ function createActions(random: () => number) {
   const actions: Record<
     Exclude<
       keyof typeof levelOperations | keyof typeof roleOperations | keyof typeof skillOperations,
-      'countLevelUse' | 'countRankChanges'
+      // These only look at a mapping.
+      | 'countLevelUse'
+      | 'countRankChanges'
+      | 'countSkillContent'
+      | 'countFilledRows'
+      | 'isLowestLevel'
+      | 'listOutcomeLevels'
     >,
     (map: SkillsMap) => OperationResult
   > & { updateMapping: (map: SkillsMap) => OperationResult } = {

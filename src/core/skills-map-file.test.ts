@@ -443,12 +443,19 @@ describe('schema', () => {
     { path: ['skills', 0, 'name'] },
     { path: ['roles', 0, 'name'] },
   ])('requires a name at $path', ({ path }) => {
-    for (const name of ['', ' ', '\t\n\u00a0']) {
+    for (const name of ['', ' ', '\t\n\u00a0', '\u200b', '\u2060 \u00ad']) {
       expect(parseWith(path, name)).toEqual(failure('blank-name', path));
     }
     const map = replaceAt(example, path, ' x ');
     expect(parse(map)).toEqual({ ...success, map });
   });
+
+  it.each<{ path: Path }>([{ path: ['title'] }, { path: ['skills', 0, 'outcomes', 0, 'title'] }])(
+    'does not require a title at $path',
+    ({ path }) => {
+      for (const title of ['', '\u200b']) expect(parseWith(path, title).ok).toBe(true);
+    },
+  );
 });
 
 describe('limits', () => {
