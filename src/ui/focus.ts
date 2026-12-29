@@ -111,11 +111,14 @@ export function createFocusKeeper(
 
 /**
  * Keeps the focus in a part of the page that can be sorted differently, or disappear, after a change.
- * Call this before the page shows the change.
+ * When a button of a skill disappears, the name of that skill gets the focus if it is still there. Call
+ * this before the page shows the change.
  */
 export async function keepFocus(part: HTMLElement | undefined): Promise<void> {
   const focused = document.activeElement;
-  if (focused instanceof HTMLElement && part?.contains(focused)) await restoreFocus(focused);
+  if (!(focused instanceof HTMLElement) || !part?.contains(focused)) return;
+  const skillId = focused.closest('[data-skill]')?.getAttribute('data-skill');
+  await restoreFocus(focused, ...(skillId ? [itemElements.skill(skillId)] : []));
 }
 
 /**

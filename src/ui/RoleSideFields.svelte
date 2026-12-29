@@ -6,7 +6,7 @@
   import { getTexts } from './texts';
 
   interface Props {
-    /** Which of the two sides this is. */
+    /** What the role and the kind of rating are for, such as one side of a comparison. */
     label: string;
     side: GapSide;
     /** Every role that can be chosen, with a name that no other role has. */
@@ -17,7 +17,7 @@
 
   let { label, side, roleNames, onrole, onkind }: Props = $props();
 
-  const texts = $derived(getTexts().gapAnalysis);
+  const texts = $derived(getTexts().roleSide);
   const kindNames = $derived(getTexts().matrix.sides);
   const kinds = listSides('both');
   const id = $props.id();

@@ -456,6 +456,20 @@ test('follows undo and redo of a removed skill, and keeps the focus', async ({ p
   await expect(page.locator('body')).not.toBeFocused();
 });
 
+test('moves the focus to the table when undo takes away a gap', async ({ page }) => {
+  await openFile(page, workshop);
+  await goTo(page, 'Mapping');
+  await page
+    .getByRole('combobox', { name: 'Planning, Planner, desired', exact: true })
+    .selectOption({ label: '5 Expert' });
+  await goTo(page, 'Gap analysis');
+  const toggle = button(page, 'Learning outcomes: Planning');
+  await toggle.focus();
+  await undo(page);
+  await expect(toggle).toHaveCount(0);
+  await expect(button(page, 'Planning')).toBeFocused();
+});
+
 for (const target of ['the choice of a role', 'the skill'] as const) {
   test(`keeps the focus in the sheet when undo takes away ${target}`, async ({ page }) => {
     const roles = workshop.roles.map((role) => ({

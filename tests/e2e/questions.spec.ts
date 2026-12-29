@@ -489,7 +489,7 @@ test('asks about unsaved work in other words before making a copy', async ({ pag
   await expectAccessible(page);
 });
 
-test('tells that a part has information that it cannot show yet', async ({ page }) => {
+test('explains what a part needs first, and then shows it', async ({ page }) => {
   await downloadRoute.prepare(page);
   await startMapping(page);
   const main = page.getByRole('main');
@@ -497,13 +497,13 @@ test('tells that a part has information that it cannot show yet', async ({ page 
     page.getByRole('navigation').getByRole('link', { name, exact: true });
   await expect(main).toContainText('No skills yet.');
   await link('Skills profile').click();
-  await expect(main).toContainText('yet. This is where');
+  await expect(main).toContainText('There are no roles yet.');
 
   await downloadRoute.open(page, example, () => chooseInMenuWithKeyboard(page, 'Open'));
   await expect(title(page)).toHaveValue('Bakery de Korenbloem 🥐');
   await link('Skills profile').click();
-  await expect(main).toContainText('This version of the app cannot show');
-  await expect(main).not.toContainText('yet. This is where');
+  await expect(main).toContainText('Profile of ');
+  await expect(main).not.toContainText('There are no roles yet.');
   await link('Gap analysis').click();
   await expect(page.getByRole('table', { name: 'Gap for each skill' })).toBeVisible();
 });

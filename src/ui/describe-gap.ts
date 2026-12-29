@@ -71,12 +71,3 @@ export function describeEnd(
 ): string {
   return `${gapAnalysis[end]}, ${matrix.sides[side].toLowerCase()}`;
 }
-
-/** Tells how many skills are in the chart, such as "12 of 30 skills". */
-export function describeSelection(
-  visible: number,
-  total: number,
-  { of, skills }: Pick<GapTexts['chart'], 'of' | 'skills'>,
-): string {
-  return `${visible} ${of} ${total} ${skills}`;
-}

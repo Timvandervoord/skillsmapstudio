@@ -133,6 +133,54 @@ export const en = {
     goToSkills: 'Add them under Skills',
     needsRoles: 'There are no roles yet. Add one above, such as “Team leader”.',
   },
+  /** The fields to choose a role and a kind of rating. */
+  roleSide: {
+    role: 'Role',
+    kind: 'Rating',
+  },
+  profile: {
+    intro: 'See which levels and learning outcomes belong to a role.',
+    needs: {
+      skills: { reason: 'There are no skills yet.', link: 'Add them under Skills' },
+      roles: { reason: 'There are no roles yet.', link: 'Add them under Mapping' },
+    },
+    of: 'Profile of',
+    noneRated: 'No skill is rated yet for this choice.',
+    /** These follow a number. */
+    unratedSkills: { one: 'skill is not rated yet.', other: 'skills are not rated yet.' },
+    chart: {
+      summary: 'Shows the level for each skill.',
+      unratedGap: 'The line has a gap at a skill that is not rated yet.',
+      tooFewSkills: 'A radar chart needs at least 3 skills. The list below does show the levels.',
+      chooseHint: 'The list below always has all skills.',
+    },
+    skills: 'Level and learning outcomes for each skill',
+    noOutcomes: 'This skill has no learning outcomes yet.',
+    noOutcomesToLevel: 'This skill has no learning outcomes up to and including this level.',
+    whyWithoutLevel:
+      'Without a level, it is not known whether these learning outcomes belong to this profile.',
+  },
+  /** What the radar charts of all sections share. */
+  radarChart: {
+    heading: 'Radar chart',
+    savePng: 'Download PNG',
+    saveSvg: 'Download SVG',
+    failures: {
+      'image-failed': 'The image could not be made. Nothing was downloaded. Try again.',
+      'write-failed': 'The download could not start. Try again.',
+    },
+    scrollLabel: 'Radar chart, scrolls sideways',
+    levels: 'Levels',
+    of: 'of',
+    skills: 'skills',
+    tooManyHidden:
+      'A radar chart needs at least 3 skills. Choose below which ones you want to see.',
+    crowded:
+      'With this many skills, the radar chart is hard to read. Leave out the skills below that you do not need now.',
+    choose: 'Skills in the radar chart',
+    showAll: 'Show all',
+    hideAll: 'Hide all',
+  },
   gapAnalysis: {
     intro: 'Compare what a role can do now with what is needed, for the same role or another one.',
     needs: {
@@ -142,8 +190,6 @@ export const en = {
     },
     from: 'From',
     to: 'To',
-    role: 'Role',
-    kind: 'Rating',
     sameSide:
       'From and To are the same now, so there is nothing to compare. Choose another role or rating for one of them.',
     total: 'Total gap:',
@@ -156,28 +202,10 @@ export const en = {
       other: 'skills are not rated yet and do not count.',
     },
     chart: {
-      heading: 'Radar chart',
-      savePng: 'Download PNG',
-      saveSvg: 'Download SVG',
-      failures: {
-        'image-failed': 'The image could not be made. Nothing was downloaded. Try again.',
-        'write-failed': 'The download could not start. Try again.',
-      },
-      scrollLabel: 'Radar chart, scrolls sideways',
-      compares: 'Compares the level for each skill.',
+      summary: 'Compares the level for each skill.',
       unratedGap: 'A line has a gap at a skill that is not rated yet.',
-      levels: 'Levels',
-      of: 'of',
-      skills: 'skills',
       tooFewSkills: 'A radar chart needs at least 3 skills. The table below does show the outcome.',
-      tooManyHidden:
-        'A radar chart needs at least 3 skills. Choose below which ones you want to see.',
-      crowded:
-        'With this many skills, the radar chart is hard to read. Leave out the skills below that you do not need now.',
-      choose: 'Skills in the radar chart',
       chooseHint: 'The table and the total gap are always about all skills.',
-      showAll: 'Show all',
-      hideAll: 'Hide all',
     },
     table: 'Gap for each skill',
     hint: 'Choose a skill to open its specification.',
@@ -519,7 +547,6 @@ export const en = {
   standardLevels,
   sections: {
     label: 'Sections',
-    notShown: 'This version of the app cannot show this part yet.',
     skills: {
       name: 'Skills',
       empty: 'No skills yet. Add the first one below, such as “Handling complaints”.',
@@ -529,8 +556,6 @@ export const en = {
     },
     profile: {
       name: 'Skills profile',
-      empty: 'No profile yet. This is where the levels that belong to one role will appear.',
-      kept: 'The roles are in this mapping, and stay in it when you save.',
     },
     gaps: {
       name: 'Gap analysis',

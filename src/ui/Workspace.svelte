@@ -2,11 +2,10 @@
   import type { Section } from '../state/section';
   import type { Session } from '../state/session.svelte';
   import GapsSection from './GapsSection.svelte';
-  import Icon from './Icon.svelte';
   import LevelsSection from './LevelsSection.svelte';
   import MappingField from './MappingField.svelte';
   import MappingSection from './MappingSection.svelte';
-  import { sectionIcons } from './section-icons';
+  import ProfileSection from './ProfileSection.svelte';
   import SkillsSection from './SkillsSection.svelte';
   import { getTexts } from './texts';
 
@@ -31,17 +30,7 @@
     {:else if section === 'gaps'}
       <GapsSection {session} />
     {:else}
-      <div class="empty">
-        <Icon name={sectionIcons[section]} large />
-        <p>
-          {#if document.map && document.map.roles.length > 0}
-            {texts.sections[section].kept}
-            {texts.sections.notShown}
-          {:else}
-            {texts.sections[section].empty}
-          {/if}
-        </p>
-      </div>
+      <ProfileSection {session} />
     {/if}
   </section>
 </main>

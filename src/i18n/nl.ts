@@ -97,6 +97,55 @@ export const nl: Texts = {
     goToSkills: 'Voeg ze toe bij Skills',
     needsRoles: 'Er zijn nog geen rollen. Voeg er hierboven een toe, zoals “Teamleider”.',
   },
+  roleSide: {
+    role: 'Rol',
+    kind: 'Inschatting',
+  },
+  profile: {
+    intro: 'Bekijk welke niveaus en leeruitkomsten bij een rol horen.',
+    needs: {
+      skills: { reason: 'Er zijn nog geen skills.', link: 'Voeg ze toe bij Skills' },
+      roles: { reason: 'Er zijn nog geen rollen.', link: 'Voeg ze toe bij Mapping' },
+    },
+    of: 'Profiel van',
+    noneRated: 'Voor deze keuze is nog geen enkele skill ingeschat.',
+    unratedSkills: {
+      one: 'skill is nog niet ingeschat.',
+      other: 'skills zijn nog niet ingeschat.',
+    },
+    chart: {
+      summary: 'Toont het niveau per skill.',
+      unratedGap: 'De lijn heeft een gat bij een skill die nog niet is ingeschat.',
+      tooFewSkills:
+        'Voor een spinnenweb zijn minstens 3 skills nodig. De lijst hieronder toont de niveaus wel.',
+      chooseHint: 'In de lijst hieronder staan altijd alle skills.',
+    },
+    skills: 'Niveau en leeruitkomsten per skill',
+    noOutcomes: 'Deze skill heeft nog geen leeruitkomsten.',
+    noOutcomesToLevel: 'Deze skill heeft geen leeruitkomsten tot en met dit niveau.',
+    whyWithoutLevel: 'Zonder niveau is niet bekend of deze leeruitkomsten bij dit profiel horen.',
+  },
+  radarChart: {
+    heading: 'Spinnenweb',
+    savePng: 'PNG downloaden',
+    saveSvg: 'SVG downloaden',
+    failures: {
+      'image-failed':
+        'De afbeelding kon niet worden gemaakt. Er is niets gedownload. Probeer het opnieuw.',
+      'write-failed': 'De download kon niet beginnen. Probeer het opnieuw.',
+    },
+    scrollLabel: 'Spinnenweb, om opzij te scrollen',
+    levels: 'Niveaus',
+    of: 'van',
+    skills: 'skills',
+    tooManyHidden:
+      'Voor een spinnenweb zijn minstens 3 skills nodig. Kies hieronder welke je wilt zien.',
+    crowded:
+      'Met zoveel skills is het spinnenweb lastig te lezen. Laat hieronder skills weg die je nu niet nodig hebt.',
+    choose: 'Skills in het spinnenweb',
+    showAll: 'Alles tonen',
+    hideAll: 'Alles weglaten',
+  },
   gapAnalysis: {
     intro: 'Vergelijk wat een rol nu kan met wat nodig is, voor dezelfde rol of voor een andere.',
     needs: {
@@ -112,8 +161,6 @@ export const nl: Texts = {
     },
     from: 'Van',
     to: 'Naar',
-    role: 'Rol',
-    kind: 'Inschatting',
     sameSide:
       'Van en Naar zijn nu gelijk, dus er is niets te vergelijken. Kies bij een van beide een andere rol of inschatting.',
     total: 'Totale gap:',
@@ -126,30 +173,11 @@ export const nl: Texts = {
       other: 'skills zijn nog niet ingeschat en tellen niet mee.',
     },
     chart: {
-      heading: 'Spinnenweb',
-      savePng: 'PNG downloaden',
-      saveSvg: 'SVG downloaden',
-      failures: {
-        'image-failed':
-          'De afbeelding kon niet worden gemaakt. Er is niets gedownload. Probeer het opnieuw.',
-        'write-failed': 'De download kon niet beginnen. Probeer het opnieuw.',
-      },
-      scrollLabel: 'Spinnenweb, om opzij te scrollen',
-      compares: 'Vergelijkt het niveau per skill.',
+      summary: 'Vergelijkt het niveau per skill.',
       unratedGap: 'Een lijn heeft een gat bij een skill die nog niet is ingeschat.',
-      levels: 'Niveaus',
-      of: 'van',
-      skills: 'skills',
       tooFewSkills:
         'Voor een spinnenweb zijn minstens 3 skills nodig. De tabel hieronder toont de uitkomst wel.',
-      tooManyHidden:
-        'Voor een spinnenweb zijn minstens 3 skills nodig. Kies hieronder welke je wilt zien.',
-      crowded:
-        'Met zoveel skills is het spinnenweb lastig te lezen. Laat hieronder skills weg die je nu niet nodig hebt.',
-      choose: 'Skills in het spinnenweb',
       chooseHint: 'De tabel en de totale gap blijven altijd over alle skills gaan.',
-      showAll: 'Alles tonen',
-      hideAll: 'Alles weglaten',
     },
     table: 'Gap per skill',
     hint: 'Kies een skill om de specificatie te openen.',
@@ -511,7 +539,6 @@ export const nl: Texts = {
   ],
   sections: {
     label: 'Onderdelen',
-    notShown: 'Deze versie van de app kan dit onderdeel nog niet tonen.',
     skills: {
       name: 'Skills',
       empty: 'Nog geen skills. Voeg hieronder de eerste toe, zoals “Klachten afhandelen”.',
@@ -521,8 +548,6 @@ export const nl: Texts = {
     },
     profile: {
       name: 'Skillsprofiel',
-      empty: 'Nog geen profiel. Hier komen de niveaus te staan die bij één rol horen.',
-      kept: 'De rollen staan in deze mapping en blijven erin als je opslaat.',
     },
     gaps: {
       name: 'Gapanalyse',

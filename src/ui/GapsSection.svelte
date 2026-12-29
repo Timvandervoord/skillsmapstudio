@@ -2,13 +2,13 @@
   import type { GapSide } from '../core/gap-analysis';
   import { listGapNeeds } from '../state/gap-needs';
   import type { Session } from '../state/session.svelte';
+  import { describeGapChart } from './describe-chart';
   import { describeSide, describeTotals, nameRoles } from './describe-gap';
-  import { keepFocus } from './focus';
-  import GapSideFields from './GapSideFields.svelte';
   import GapTable from './GapTable.svelte';
-  import Icon from './Icon.svelte';
   import MissingOutcomes from './MissingOutcomes.svelte';
   import RadarPart from './RadarPart.svelte';
+  import ResultSection from './ResultSection.svelte';
+  import RoleSideFields from './RoleSideFields.svelte';
   import { sectionIcons } from './section-icons';
   import { getTexts } from './texts';
 
@@ -16,115 +16,72 @@
 
   const texts = $derived(getTexts().gapAnalysis);
   const map = $derived(session.document.map);
-  const needs = $derived(map ? listGapNeeds(map) : []);
-  const canCompare = $derived(needs.length === 0);
-  const choices = $derived(session.gapChoices);
-  const { sides, result } = $derived(choices);
+  const { sides, result, visibleSkills, sortedSkills } = $derived(session.gapChoices);
   const roleNames = $derived(nameRoles(map?.roles ?? []));
-
-  const needPlaces = { skills: '#skills', roles: '#mapping', ratings: '#mapping' };
 
   const totals = $derived(result?.ok ? describeTotals(result.analysis, texts) : undefined);
   const nameSide = ({ roleId, side }: GapSide) =>
     describeSide(roleNames.get(roleId) ?? '', side, getTexts().matrix);
   const ends = ['from', 'to'] as const;
-
-  let element: HTMLElement;
-
-  // Undo and redo can move the row with the focus, or take away everything that was here. This runs
-  // before the page changes.
-  $effect.pre(() => {
-    void map;
-    void keepFocus(element);
-  });
 </script>
 
-<div bind:this={element} class="content">
-  {#if sides && canCompare}
-    <p class="intro">{texts.intro}</p>
-    <div class="sides">
-      {#each ends as end (end)}
-        <GapSideFields
-          label={texts[end]}
-          side={sides[end]}
-          {roleNames}
-          onrole={(roleId) => choices.chooseRole(end, roleId)}
-          onkind={(kind) => choices.chooseKind(end, kind)}
-        />
-      {/each}
-    </div>
-  {/if}
-
-  <!-- Always there, because screen readers only announce what changes in an existing element -->
-  <div class="totals" role="status">
-    {#if sides && canCompare}
-      {#if totals && result?.ok}
-        <p class="total">{totals.total}</p>
+<ResultSection
+  {session}
+  icon={sectionIcons.gaps}
+  intro={texts.intro}
+  needs={map ? listGapNeeds(map) : []}
+  needTexts={texts.needs}
+>
+  {#snippet choices()}
+    {#if sides}
+      <div class="sides">
         {#each ends as end (end)}
-          <p>{texts[end]}: {nameSide(sides[end])}.</p>
+          <RoleSideFields
+            label={texts[end]}
+            side={sides[end]}
+            {roleNames}
+            onrole={(roleId) => session.gapChoices.chooseRole(end, roleId)}
+            onkind={(kind) => session.gapChoices.chooseKind(end, kind)}
+          />
         {/each}
-        <p>
-          {totals.ratings}
-          {#if result.analysis.unratedCount > 0}
-            <a href={needPlaces.ratings}>{texts.needs.ratings.link}</a>.
-          {/if}
-        </p>
-      {:else}
-        <p>{texts.sameSide}</p>
-      {/if}
+      </div>
     {/if}
-  </div>
+  {/snippet}
 
-  {#if !canCompare}
-    <div class="empty">
-      <Icon name={sectionIcons.gaps} large />
-      {#each needs as need (need)}
-        <p>{texts.needs[need].reason} <a href={needPlaces[need]}>{texts.needs[need].link}</a>.</p>
+  {#snippet summary()}
+    {#if sides && totals && result?.ok}
+      <p class="main-result">{totals.total}</p>
+      {#each ends as end (end)}
+        <p>{texts[end]}: {nameSide(sides[end])}.</p>
       {/each}
-    </div>
-  {:else if sides && result?.ok}
-    <RadarPart {session} {sides} {roleNames} />
+      <p>
+        {totals.ratings}
+        {#if result.analysis.unratedCount > 0}
+          <a href="#mapping">{texts.needs.ratings.link}</a>.
+        {/if}
+      </p>
+    {:else if sides}
+      <p>{texts.sameSide}</p>
+    {/if}
+  {/snippet}
+
+  {#if map && sides && result?.ok}
+    <RadarPart
+      {session}
+      chart={describeGapChart(map, sides, visibleSkills, getTexts())}
+      texts={texts.chart}
+      withDownloads
+    />
     <GapTable {session} {sides} {roleNames} />
-    <MissingOutcomes analysis={result.analysis} skills={choices.sortedSkills} />
+    <MissingOutcomes analysis={result.analysis} skills={sortedSkills} />
   {/if}
-</div>
+</ResultSection>
 
 <style>
-  .content {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding-top: var(--space-4);
-  }
-
-  .content :global(h3) {
-    margin: var(--space-4) 0 0;
-    font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  .intro,
-  .totals {
-    max-width: var(--text-width);
-    color: var(--color-text-secondary);
-    overflow-wrap: anywhere;
-  }
-
   .sides {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(var(--gap-choice-width), 100%), 1fr));
     gap: var(--space-4) var(--space-6);
     max-width: var(--text-width);
-  }
-
-  .total {
-    color: var(--color-text);
-    font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
-  }
-
-  a {
-    color: var(--color-accent-hover);
   }
 </style>

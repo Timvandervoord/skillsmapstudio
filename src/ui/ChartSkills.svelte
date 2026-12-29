@@ -3,10 +3,17 @@
   import Icon from './Icon.svelte';
   import { getTexts } from './texts';
 
-  /** `selection` tells how many skills are in the chart. */
-  let { session, selection }: { session: Session; selection: string } = $props();
+  interface Props {
+    session: Session;
+    /** Tells how many skills are in the chart. */
+    selection: string;
+    /** Tells what always has all skills. */
+    hint: string;
+  }
 
-  const texts = $derived(getTexts().gapAnalysis.chart);
+  let { session, selection, hint }: Props = $props();
+
+  const texts = $derived(getTexts().radarChart);
   const choices = $derived(session.chartChoices);
   const skills = $derived(session.document.map?.skills ?? []);
 
@@ -27,7 +34,7 @@
   </button>
   <div id="{id}-content" class="content">
     {#if isOpen}
-      <p>{texts.chooseHint}</p>
+      <p>{hint}</p>
       <div class="all">
         <button class="button" type="button" onclick={() => choices.showAll()}>
           {texts.showAll}

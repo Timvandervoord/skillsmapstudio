@@ -6,7 +6,6 @@ import { translations } from '../i18n/index';
 import {
   describeEnd,
   describeNoGaps,
-  describeSelection,
   describeSide,
   describeTotals,
   nameRoles,
@@ -110,11 +109,10 @@ it.each([
 });
 
 it.each([
-  ['nl', 'Van, huidig', 'Naar, gewenst', '12 van 30 skills'],
-  ['en', 'From, current', 'To, desired', '12 of 30 skills'],
-] as const)('names in %s the lines and the selection of the chart', (language, from, to, count) => {
+  ['nl', 'Van, huidig', 'Naar, gewenst'],
+  ['en', 'From, current', 'To, desired'],
+] as const)('names in %s the lines of the chart', (language, from, to) => {
   const texts = translations[language];
   expect(describeEnd('from', 'current', texts)).toBe(from);
   expect(describeEnd('to', 'desired', texts)).toBe(to);
-  expect(describeSelection(12, 30, texts.gapAnalysis.chart)).toBe(count);
 });
