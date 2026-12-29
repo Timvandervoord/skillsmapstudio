@@ -60,7 +60,7 @@
   </button>
 {/snippet}
 
-<li>
+<li data-skill={skill.id}>
   <div class="name">
     <!-- Stays there while renaming, so that the row keeps its height -->
     <button

@@ -2,7 +2,7 @@
   import type { Skill } from '../core/schema';
   import { updateSkill } from '../core/skill-operations';
   import type { OpenDocument } from '../state/open-document.svelte';
-  import { describeRefusal } from './describe-refusal';
+  import { describeRefusedText } from './describe-refusal';
   import Refusal from './Refusal.svelte';
   import { getTexts } from './texts';
 
@@ -17,17 +17,11 @@
 
   let { document, skill, onfinish, onleave }: Props = $props();
 
-  const field = $derived(`name ${skill.id}`);
+  const field = $derived(`renaming-${skill.id}`);
   const refused = $derived(document.findRefusedText(field));
 
   const refusalId = $props.id();
-  const refusal = $derived.by(() => {
-    if (!refused) return undefined;
-    const texts = getTexts();
-    const { oldNameReturns, nameReturns } = texts.skillList;
-    const result = refused.error.code === 'blank-name' ? oldNameReturns : nameReturns;
-    return `${describeRefusal(refused.error, 'skill', texts)} ${result}`;
-  });
+  const refusal = $derived(refused && describeRefusedText(refused, 'skill', getTexts()));
 
   function change({ currentTarget }: { currentTarget: HTMLInputElement }): void {
     const text = currentTarget.value;
@@ -46,7 +40,7 @@
   function leave({ currentTarget }: { currentTarget: HTMLInputElement }): void {
     // The user only looks at another window.
     if (window.document.activeElement === currentTarget) return;
-    document.endTyping();
+    document.endTyping(field);
     onleave();
   }
 
@@ -54,8 +48,8 @@
     input.focus();
     input.select();
     // Not every way to leave this part of the app takes the focus away first.
-    const opened = document;
-    return () => opened.endTyping();
+    const [opened, name] = [document, field];
+    return () => opened.endTyping(name);
   }
 </script>
 

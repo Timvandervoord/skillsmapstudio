@@ -71,13 +71,18 @@ export type Notice =
 
 /** What the app asks and tells the user, for one action at a time. */
 export class Conversation {
-  #isBusy = $state(false);
+  #currentAction = $state.raw<object>();
   #question = $state.raw<Question>();
   #notice = $state.raw<Notice>();
 
   /** Whether an action runs. Until it ends, others do nothing. */
   get isBusy(): boolean {
-    return this.#isBusy;
+    return this.#currentAction !== undefined;
+  }
+
+  /** Another object for every action that runs. */
+  get currentAction(): object | undefined {
+    return this.#currentAction;
   }
 
   get question(): Question | undefined {
@@ -90,13 +95,13 @@ export class Conversation {
 
   /** Runs an action, or does nothing when another one still runs. */
   async run(action: () => Promise<void>): Promise<void> {
-    if (this.#isBusy) return;
-    this.#isBusy = true;
+    if (this.isBusy) return;
+    this.#currentAction = {};
     this.#notice = undefined;
     try {
       await action();
     } finally {
-      this.#isBusy = false;
+      this.#currentAction = undefined;
       this.#question = undefined;
     }
   }

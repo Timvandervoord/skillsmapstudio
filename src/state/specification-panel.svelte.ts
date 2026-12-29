@@ -5,6 +5,7 @@ import type { DocumentChange, OpenDocument } from './open-document.svelte';
 export class SpecificationPanel {
   #skillId = $state<Id>();
   #isEditing = $state(false);
+  #opening = $state.raw({});
   readonly #document: OpenDocument;
 
   constructor(document: OpenDocument) {
@@ -20,6 +21,11 @@ export class SpecificationPanel {
     return this.#isEditing;
   }
 
+  /** Another object every time that a skill opens, also when it was open already. */
+  get opening(): object {
+    return this.#opening;
+  }
+
   /**
    * Opens a skill to read, also when another one is open.
    *
@@ -30,6 +36,7 @@ export class SpecificationPanel {
       throw new Error('The mapping does not have this skill');
     }
     this.#skillId = skillId;
+    this.#opening = {};
     this.#isEditing = false;
   }
 

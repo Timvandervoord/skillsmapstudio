@@ -72,7 +72,7 @@
   }
 
   function leave(): void {
-    document.endTyping();
+    document.endTyping(field);
     refusal = undefined;
   }
 

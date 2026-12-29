@@ -1,5 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import { MediaQuery } from 'svelte/reactivity';
+  import type { Skill } from '../core/schema';
   import { createAutosaveStore } from '../platform/autosave-store';
   import { createFileStore } from '../platform/create-file-store';
   import { claimTabSlot } from '../platform/tab-slot';
@@ -11,10 +13,12 @@
   import Dialog from './Dialog.svelte';
   import Dock from './Dock.svelte';
   import { createDocumentTexts } from './document-texts';
+  import { focusAfterSkill, focusFirst } from './focus';
   import Logo from './Logo.svelte';
   import Menu from './Menu.svelte';
   import Notices from './Notices.svelte';
   import { findShortcut } from './shortcuts';
+  import Specification from './Specification.svelte';
   import Start from './Start.svelte';
   import { getTexts, languageSetting } from './texts';
   import Workspace from './Workspace.svelte';
@@ -31,6 +35,38 @@
   let hash = $state(location.hash);
   const section = $derived(findSection(hash));
   const map = $derived(session.document.map);
+
+  const { panel } = session;
+  const hasRoomForPanel = new MediaQuery('(width >= 80rem)');
+  /** Whether the panel lies on top of the sheet, so that nobody can use the sheet. */
+  const isCovered = $derived(panel.skill !== undefined && !hasRoomForPanel.current);
+
+  // Undo and redo can take away the skill with the focus, in the list or in the panel. This runs
+  // before the page changes.
+  let knownSkills: readonly Skill[] = [];
+  $effect.pre(() => {
+    const skills = map?.skills ?? [];
+    const position = knownSkills.findIndex(
+      ({ id }) =>
+        id === document.activeElement?.closest('[data-skill]')?.getAttribute('data-skill'),
+    );
+    const skill = knownSkills[position];
+    knownSkills = skills;
+    if (skill && !skills.some(({ id }) => id === skill.id)) void focusAfterSkill(skills, position);
+  });
+
+  /** Closes the panel if it lies on top of the part that the user asks for. */
+  function uncoverSheet(): void {
+    if (!isCovered) return;
+    const hadFocus = document.activeElement?.closest('[data-skill]');
+    panel.close();
+    if (hadFocus) void focusFirst();
+  }
+
+  function showSection(): void {
+    hash = location.hash;
+    uncoverSheet();
+  }
 
   $effect(() => {
     document.documentElement.lang = languageSetting.current;
@@ -57,13 +93,13 @@
   }
 </script>
 
-<svelte:window onhashchange={() => (hash = location.hash)} onkeydown={handleShortcut} />
+<svelte:window onhashchange={showSection} onkeydown={handleShortcut} />
 
 <svelte:head>
   <title>{map ? `${getTexts().sections[section].name} – ` : ''}SkillsMapStudio</title>
 </svelte:head>
 
-<div bind:this={app} class="app">
+<div bind:this={app} class={['app', { 'has-panel': panel.skill }]}>
   <header>
     <div class="brand island">
       <Menu {session} />
@@ -75,15 +111,22 @@
   <Notices {session} />
   {#if map}
     <!-- Another part or another mapping gets a new chance when this one could not be shown. -->
-    {#key `${section} ${map.id}`}
-      <svelte:boundary>
-        <Workspace {session} {section} />
-        {#snippet failed()}
-          <Broken />
-        {/snippet}
-      </svelte:boundary>
-    {/key}
-    <Dock current={section} />
+    <div class="part" inert={isCovered}>
+      {#key `${section} ${map.id}`}
+        <svelte:boundary>
+          <Workspace {session} {section} />
+          {#snippet failed()}
+            <Broken />
+          {/snippet}
+        </svelte:boundary>
+      {/key}
+    </div>
+    {#if panel.skill}
+      {#key panel.opening}
+        <Specification {session} {map} skill={panel.skill} isCovering={isCovered} />
+      {/key}
+    {/if}
+    <Dock current={section} onstay={uncoverSheet} />
   {:else if session.isReady}
     <Start
       hasAutosave={!session.autosave.problem}
@@ -103,6 +146,39 @@
     grid-template-rows: auto auto 1fr auto;
     grid-template-columns: minmax(0, 1fr);
     min-height: 100dvh;
+  }
+
+  /* Only there to make the sheet unreachable */
+  .part {
+    display: contents;
+  }
+
+  /* The panel covers it, except for a small piece around the dock */
+  @media (width < 40rem) {
+    .part[inert] {
+      visibility: hidden;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .has-panel {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .has-panel > header,
+    .has-panel > :global(nav) {
+      grid-column: 1 / -1;
+    }
+
+    /* Next to the notices too, so that these do not push it behind the dock */
+    .has-panel > :global(section) {
+      grid-row: 2 / span 2;
+      grid-column: 2;
+    }
+
+    .has-panel > :global(nav) {
+      grid-row: 4;
+    }
   }
 
   header {
@@ -163,6 +239,15 @@
   @media (height < 25rem), (width < calc(1.5rem + 320px)), (width < calc(9rem + 152px)) {
     header {
       position: static;
+    }
+  }
+
+  /* There the panel scrolls along too, and takes the place of the sheet. */
+  @media (height < 25rem) and (width < 80rem),
+    (width < calc(1.5rem + 320px)),
+    (width < calc(9rem + 152px)) {
+    .has-panel > .part {
+      display: none;
     }
   }
 </style>

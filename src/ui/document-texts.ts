@@ -13,6 +13,6 @@ export function createDocumentTexts({ mapping, standardLevels }: Texts): Documen
 }
 
 /** Gives the title, or what the app shows when there is none. */
-export function getVisibleTitle(title: string, { untitled }: Texts['mapping']): string {
+export function getVisibleTitle(title: string, { untitled }: { untitled: string }): string {
   return hasVisibleText(title) ? title : untitled;
 }

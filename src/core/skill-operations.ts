@@ -75,6 +75,7 @@ export function addSkill(
   return succeed({ ...map, skills: [...map.skills, { id, ...checked.fields, outcomes: [] }] });
 }
 
+/** Changes the name, the description or both. */
 export function updateSkill(
   map: SkillsMap,
   skillId: Id,
@@ -103,7 +104,11 @@ export interface SkillContent {
   hasDescription: boolean;
 }
 
-/** Counts what goes with a skill in `removeSkill`. */
+/**
+ * Counts what goes with a skill in `removeSkill`.
+ *
+ * @throws when the skill does not exist
+ */
 export function countSkillContent(map: SkillsMap, skillId: Id): SkillContent {
   const { outcomes, description } = findItem(map.skills, skillId, 'skill');
   const sides = map.roles.flatMap(({ ratings }) => [ratings.current, ratings.desired]);
@@ -133,6 +138,8 @@ export function removeSkill(map: SkillsMap, skillId: Id): OperationResult {
 /**
  * Tells whether this is the lowest level, which nobody can choose for a learning outcome. One can
  * still end up there when levels are moved or removed.
+ *
+ * @throws when the level does not exist
  */
 export function isLowestLevel(map: SkillsMap, levelId: Id | null): boolean {
   return levelId !== null && getRank(map, levelId) === 0;
@@ -178,11 +185,16 @@ export function updateOutcome(
   return succeed(replaceOutcome(map, { ...outcome, ...checked.fields }));
 }
 
-/** Counts the rows with something to see, which go with a learning outcome in `removeOutcome`. */
+/**
+ * Counts the rows with something to see, which go with a learning outcome in `removeOutcome`.
+ *
+ * @throws when the learning outcome does not exist
+ */
 export function countFilledRows(map: SkillsMap, outcomeId: Id): number {
   return findOutcome(map, outcomeId).rows.filter((row) => hasVisibleText(formatRow(row))).length;
 }
 
+/** Removes a learning outcome with its rows. */
 export function removeOutcome(map: SkillsMap, outcomeId: Id): OperationResult {
   const skill = findSkillOfOutcome(map, outcomeId);
   return succeed(replaceSkill(map, { ...skill, outcomes: withoutItem(skill.outcomes, outcomeId) }));
@@ -212,6 +224,7 @@ export function addRow(
   );
 }
 
+/** Changes the type or some of the texts of a row. */
 export function updateRow(map: SkillsMap, rowId: Id, changes: Partial<RowFields>): OperationResult {
   const outcome = findOutcomeOfRow(map, rowId);
   const row = findItem(outcome.rows, rowId, 'row');
@@ -221,6 +234,7 @@ export function updateRow(map: SkillsMap, rowId: Id, changes: Partial<RowFields>
   return succeed(replaceOutcome(map, { ...outcome, rows }));
 }
 
+/** Removes a row from its learning outcome. */
 export function removeRow(map: SkillsMap, rowId: Id): OperationResult {
   const outcome = findOutcomeOfRow(map, rowId);
   return succeed(replaceOutcome(map, { ...outcome, rows: withoutItem(outcome.rows, rowId) }));

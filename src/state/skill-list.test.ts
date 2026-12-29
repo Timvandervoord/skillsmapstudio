@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { bakery, ids } from '../core/fixtures/bakery';
-import { findNewPosition, findSkillAfterRemoval } from './skill-list';
+import { findNewPosition, findAfterRemoval } from './skill-list';
 
 it.each([
   [0, 3, 'up', undefined],
@@ -19,11 +19,11 @@ it.each([
   ['the first', 0, ids.selling],
   ['a middle one', 1, ids.cleaning],
   ['the last', 2, ids.selling],
-])('continues after removing %s with the next skill, or else the previous', (_, position, id) => {
+])('continues after removing %s with the next one, or else the previous', (_, position, id) => {
   const remaining = bakery.skills.toSpliced(position, 1);
-  expect(findSkillAfterRemoval(remaining, position)?.id).toBe(id);
+  expect(findAfterRemoval(remaining, position)?.id).toBe(id);
 });
 
-it('has no skill to continue with after removing the only one', () => {
-  expect(findSkillAfterRemoval([], 0)).toBeUndefined();
+it('has nothing to continue with after removing the only one', () => {
+  expect(findAfterRemoval([], 0)).toBeUndefined();
 });

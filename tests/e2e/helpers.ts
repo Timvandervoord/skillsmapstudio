@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import type { SkillsMap } from '../../src/core/schema';
 
 /** Opens the app and starts a new mapping, in the language of the browser. */
 export async function startMapping(page: Page, hash = ''): Promise<void> {
@@ -237,4 +238,43 @@ export async function readAutosave(page: Page): Promise<unknown> {
         };
       }),
   );
+}
+
+/** The buttons with the names. The other buttons in the list only have an icon. */
+export const skillNames = (page: Page) =>
+  page.getByRole('main').getByRole('listitem').getByRole('button').filter({ hasText: /\S/ });
+
+/** Opens a file from the start window, in the language of the browser. */
+export async function openFile(page: Page, map: SkillsMap): Promise<void> {
+  await downloadRoute.prepare(page);
+  await page.goto('./');
+  await downloadRoute.open(page, JSON.stringify(map), () =>
+    page.getByRole('button', { name: /^(Bestand openen|Open a file)$/ }).click(),
+  );
+  await expect(skillNames(page)).toHaveText(map.skills.map(({ name }) => name));
+}
+
+/** Saves with the keyboard and gives the content of the file. */
+export async function saveFile(page: Page): Promise<string> {
+  return (await downloadRoute.save(page, () => page.keyboard.press('ControlOrMeta+s'))).text;
+}
+
+/** Checks that nothing in the file differs, except for the time of the last change. */
+export function expectSameContent(text: string, map: SkillsMap): void {
+  expect(JSON.parse(text)).toEqual({ ...map, updatedAt: expect.any(String) });
+}
+
+export function measureOverflow(page: Page): Promise<number> {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}
+
+/** Presses Tab until something has the focus, as someone without a mouse does. */
+export async function tabTo(page: Page, target: Locator, key = 'Tab'): Promise<void> {
+  for (let step = 0; step < 60; step += 1) {
+    if (await target.evaluate((element) => element === document.activeElement)) return;
+    await page.keyboard.press(key);
+  }
+  throw new Error('The Tab key does not reach this element');
 }

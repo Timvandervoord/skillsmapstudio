@@ -53,6 +53,22 @@ describe('changing', () => {
     expect(onChange).toHaveBeenCalledTimes(2);
   });
 
+  it('has another revision after every change, but not after a refusal', () => {
+    const seen = [document.revision];
+    const note = () => seen.push(document.revision);
+    document.change(edit({ title: 'Shop' }));
+    note();
+    document.undo();
+    note();
+    document.redo();
+    note();
+    document.replace(bakery, 'saved');
+    note();
+    expect(new Set(seen).size).toBe(5);
+    document.change(edit({ title: 'x'.repeat(limits.nameLength + 1) }));
+    expect(document.revision).toBe(seen.at(-1));
+  });
+
   it('passes on why a change is refused, and keeps everything as it was', () => {
     document.change(edit({ title: 'Shop' }));
     document.undo();
@@ -144,11 +160,19 @@ describe('typing', () => {
     type('One');
     document.change(edit({ description: 'Text' }), 'description');
     type('Two');
-    document.endTyping();
+    document.endTyping('title');
     type('Three');
     const titles = [];
     for (; document.canUndo; document.undo()) titles.push(document.map?.title);
     expect(titles).toEqual(['Three', 'Two', 'One', 'One']);
+  });
+
+  it('goes on when another field ends its typing', () => {
+    type('One');
+    document.endTyping('description');
+    type('One and more');
+    document.undo();
+    expect(document.map).toBe(bakery);
   });
 
   it('is another step after a change that is not typing', () => {
@@ -163,7 +187,7 @@ describe('typing', () => {
 
   it.each(['undo', 'redo'] as const)('is another step after %s', (name) => {
     type('One');
-    document.endTyping();
+    document.endTyping('title');
     type('Two');
     document.undo();
     if (name === 'redo') document.redo();
@@ -205,6 +229,10 @@ describe('typing something that is refused', () => {
   const tooLong = 'x'.repeat(limits.nameLength + 1);
   const type = (text: string) =>
     document.changeText((map) => updateSkill(map, ids.cleaning, { name: text }), name, text);
+  const finish = {
+    undo: () => document.undo(),
+    endTyping: () => document.endTyping(name),
+  };
   const getName = () => document.map?.skills.at(-1)?.name;
   let before: SkillsMap | undefined;
 
@@ -237,7 +265,7 @@ describe('typing something that is refused', () => {
       for (const text of ['Clean', 'C', '']) type(text);
       expect(getName()).toBe('C');
       onChange.mockClear();
-      document[action]();
+      finish[action]();
       expect(document.map).toBe(before);
       expect(onChange).toHaveBeenCalledOnce();
       expect(document.findRefusedText(name)).toBeUndefined();
@@ -254,7 +282,7 @@ describe('typing something that is refused', () => {
       type('Mopping');
       const valid = document.map;
       type(tooLong);
-      document[action]();
+      finish[action]();
       expect(document.map).toBe(valid);
       expect(document.findRefusedText(name)).toBeUndefined();
       document.undo();
@@ -275,6 +303,15 @@ describe('typing something that is refused', () => {
     document.undo();
     type('C');
     type('');
+    document.undo();
+    expect(document.map).toBe(before);
+  });
+
+  it('stays when another field ends its typing', () => {
+    type('Clean');
+    type('');
+    document.endTyping('another field');
+    expect(document.findRefusedText(name)).toBeDefined();
     document.undo();
     expect(document.map).toBe(before);
   });

@@ -12,7 +12,7 @@ import {
   updateSkill,
 } from '../core/skill-operations';
 import { translations } from '../i18n/index';
-import { describeRefusal, type RefusedItem } from './describe-refusal';
+import { describeRefusal, describeRefusedText, type RefusedItem } from './describe-refusal';
 
 function refuse(result: OperationResult) {
   if (result.ok) throw new Error('Expected a refusal');
@@ -87,5 +87,15 @@ describe.each(languages)('in %s', (language) => {
     expect(describeIt({ code: 'level-in-use' })).toBe(texts.refusals.levelInUse);
     expect(describeIt({ code: 'document-too-large' })).toBe(texts.mapping.refused.size);
     expect(describeIt({ code: 'busy' })).toBe(texts.refusals.busy);
+  });
+
+  it.each<[string, OperationResult, 'oldNameReturns' | 'nameReturns' | 'textReturns']>([
+    ['an empty name', updateSkill(bakery, ids.baking, { name: '' }), 'oldNameReturns'],
+    ['a long name', updateSkill(bakery, ids.baking, { name: long }), 'nameReturns'],
+    ['a long text', updateRow(bakery, ids.flourRow, { verb: long }), 'textReturns'],
+  ])('tells what comes back after leaving a field with %s', (_, result, returns) => {
+    const error = refuse(result);
+    const explanation = describeRefusedText({ field: 'field', text: '', error }, 'row', texts);
+    expect(explanation).toBe(`${describeIt(error, 'row')} ${texts.refusals[returns]}`);
   });
 });

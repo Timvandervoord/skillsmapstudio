@@ -1,5 +1,5 @@
 import type { Texts } from '../i18n/en';
-import type { ChangeError } from '../state/open-document.svelte';
+import type { ChangeError, RefusedText } from '../state/open-document.svelte';
 
 /** Why the app did not do something. `busy`: it could not ask, because another action runs. */
 export type Refusal = ChangeError | { code: 'busy' };
@@ -33,4 +33,17 @@ export function describeRefusal(
     case 'busy':
       return refusals.busy;
   }
+}
+
+/** Explains why a text is not in the document, and what is in the field after leaving it. */
+export function describeRefusedText(
+  { error }: RefusedText,
+  item: RefusedItem,
+  texts: Pick<Texts, 'refusals' | 'mapping'>,
+): string {
+  const { oldNameReturns, nameReturns, textReturns } = texts.refusals;
+  const isBlank = error.code === 'blank-name';
+  const isName = error.code !== 'document-too-large' && error.field === 'name';
+  const result = isBlank ? oldNameReturns : isName ? nameReturns : textReturns;
+  return `${describeRefusal(error, item, texts)} ${result}`;
 }

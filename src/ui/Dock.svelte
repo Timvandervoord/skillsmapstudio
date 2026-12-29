@@ -4,7 +4,13 @@
   import { sectionIcons } from './section-icons';
   import { getTexts } from './texts';
 
-  let { current }: { current: Section } = $props();
+  interface Props {
+    current: Section;
+    /** The user chooses the part that is open already, so the address stays the same. */
+    onstay: () => void;
+  }
+
+  let { current, onstay }: Props = $props();
 
   const texts = $derived(getTexts().sections);
 </script>
@@ -18,6 +24,7 @@
           href="#{section}"
           title={texts[section].name}
           aria-current={section === current ? 'page' : undefined}
+          onclick={section === current ? onstay : undefined}
         >
           <Icon name={sectionIcons[section]} />
           <span class="visually-hidden-when-narrow">{texts[section].name}</span>

@@ -37,6 +37,7 @@ const sizeWarningFrom = limits.fileBytes * 0.9;
 /** The document that the user works on, with its history and whether it is in a file. */
 export class OpenDocument {
   #current = $state.raw<Version>();
+  #revision = $state(0);
   #past = $state.raw<readonly Version[]>([]);
   #future = $state.raw<readonly Version[]>([]);
   /** The version that can be left without losing work. */
@@ -53,6 +54,11 @@ export class OpenDocument {
 
   get map(): SkillsMap | undefined {
     return this.#current?.map;
+  }
+
+  /** Another number after every change of the map, also by undo and redo. */
+  get revision(): number {
+    return this.#revision;
   }
 
   get status(): DocumentStatus | undefined {
@@ -82,6 +88,7 @@ export class OpenDocument {
   /** Opens another document and forgets the history. Does not ask anything. */
   replace(map: SkillsMap, status: DocumentStatus): void {
     this.#current = { map, size: measureSkillsMap(map) };
+    this.#revision += 1;
     this.#past = [];
     this.#future = [];
     this.#safeVersion = status === 'unsaved' ? undefined : { map, status };
@@ -110,6 +117,7 @@ export class OpenDocument {
       return { ok: false, error: { code: 'document-too-large' } };
     }
 
+    this.#revision += 1;
     const isSameStep = field !== undefined && field === this.#typingIn;
     const start = isSameStep ? this.#past.at(-1) : undefined;
     if (start && hasSameContent(map, start.map)) {
@@ -148,8 +156,12 @@ export class OpenDocument {
     return this.#refusedText?.field === field ? this.#refusedText : undefined;
   }
 
-  /** Call this when the focus leaves a text field, and when the field disappears. */
-  endTyping(): void {
+  /**
+   * Call this when the focus leaves a text field, and when the field disappears. Does nothing when
+   * the user types in another field by now.
+   */
+  endTyping(field: string): void {
+    if (field !== this.#typingIn && field !== this.#refusedText?.field) return;
     this.#dropRefusedText();
     this.#typingIn = undefined;
   }
@@ -188,6 +200,7 @@ export class OpenDocument {
 
   #moveTo(version: Version): void {
     this.#current = version;
+    this.#revision += 1;
     this.#typingIn = undefined;
     this.#onChange('changed');
   }

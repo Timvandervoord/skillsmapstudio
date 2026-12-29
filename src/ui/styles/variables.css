@@ -55,6 +55,7 @@
   --menu-width: 264px;
   --start-width: 30rem;
   --dialog-width: 32rem;
+  --panel-width: 40rem;
   --text-width: 40rem;
   --text-width-short: 26rem;
   --text-width-notice: 60rem;
@@ -75,6 +76,10 @@
   --dock-padding: 6px;
   --island-height: calc(var(--control-size) + 2 * var(--island-padding));
   --dock-height: calc(var(--dock-control-size) + 2 * var(--dock-padding));
+  /* What remains between the islands and the dock */
+  --panel-height: calc(
+    100dvh - var(--island-height) - var(--dock-height) - 4 * var(--page-margin-block)
+  );
 
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 2px;

@@ -42,6 +42,16 @@ it('is closed until a skill opens, always to read', () => {
   expect(look()).toEqual(['Selling', false]);
 });
 
+it('tells the interface every time that a skill opens, also when it is the same', () => {
+  const { panel } = session;
+  panel.open(ids.baking);
+  const first = panel.opening;
+  panel.startEditing();
+  expect(panel.opening).toBe(first);
+  panel.open(ids.baking);
+  expect(panel.opening).not.toBe(first);
+});
+
 it('cannot edit when it is closed', () => {
   session.panel.startEditing();
   expect(look()).toEqual(closed);

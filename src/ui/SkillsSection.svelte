@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { tick } from 'svelte';
-  import type { Id, Skill } from '../core/schema';
+  import { tick, untrack } from 'svelte';
+  import type { Skill } from '../core/schema';
   import { addSkill, moveSkill } from '../core/skill-operations';
   import { createId } from '../core/skills-map';
   import type { Session } from '../state/session.svelte';
-  import { findSkillAfterRemoval } from '../state/skill-list';
-  import { describeRefusal, type Refusal as RefusalReason } from './describe-refusal';
+  import { describeRefusal } from './describe-refusal';
   import { describeSkillChange, type SkillChange } from './describe-skill-change';
   import { keepHistoryKeys } from './draft-keys';
+  import { Feedback } from './feedback.svelte';
+  import { focusAfterSkill } from './focus';
   import Icon from './Icon.svelte';
   import Refusal from './Refusal.svelte';
   import { sectionIcons } from './section-icons';
@@ -18,44 +19,17 @@
   let { session }: { session: Session } = $props();
 
   const texts = $derived(getTexts().skillList);
-  const map = $derived(session.document.map);
-  const skills = $derived(map?.skills ?? []);
+  const skills = $derived(session.document.map?.skills ?? []);
 
-  /** What just happened here. Disappears with the next change of the document, whatever makes it. */
-  let latest = $derived.by<{
-    change?: SkillChange;
-    refusal?: { skillId?: Id; reason: RefusalReason };
-  }>(() => {
-    void map;
-    return {};
-  });
-
-  /** The skill that could not be removed. Disappears when the other action is done. */
-  let waitingSkillId = $derived.by<Id | undefined>(() => {
-    void map;
-    void session.conversation.isBusy;
-    return undefined;
-  });
-
-  function findRefusal(skillId: Id): RefusalReason | undefined {
-    if (waitingSkillId === skillId) return { code: 'busy' };
-    return latest.refusal?.skillId === skillId ? latest.refusal.reason : undefined;
-  }
-
-  function clear(): void {
-    latest = {};
-    waitingSkillId = undefined;
-  }
+  const feedback = untrack(() => new Feedback<SkillChange>(session));
 
   let newName = $state('');
   let nameField: HTMLInputElement;
-  const nameId = $props.id();
-  const refusalId = `${nameId}-refusal`;
-
+  const nameId = 'new-skill';
+  const refusalId = $props.id();
   const addRefusal = $derived.by(() => {
-    const { refusal } = latest;
-    if (!refusal || refusal.skillId !== undefined) return undefined;
-    return describeRefusal(refusal.reason, 'skill', getTexts());
+    const refusal = feedback.findRefusal(nameId);
+    return refusal && describeRefusal(refusal, 'skill', getTexts());
   });
 
   async function add(event: SubmitEvent): Promise<void> {
@@ -66,9 +40,9 @@
     if (result.ok) {
       newName = '';
       const count = skills.length;
-      latest = { change: { code: 'added', name, position: count - 1, count } };
+      feedback.tell({ code: 'added', name, position: count - 1, count });
     } else {
-      latest = { refusal: { reason: result.error } };
+      feedback.refuse(nameId, result.error);
     }
     nameField.focus();
     await tick();
@@ -84,32 +58,29 @@
   async function move({ id, name }: Skill, position: number, button: HTMLElement): Promise<void> {
     const result = session.document.change((current) => moveSkill(current, id, position));
     if (!result.ok) {
-      latest = { refusal: { skillId: id, reason: result.error } };
+      feedback.refuse(id, result.error);
       return;
     }
-    latest = { change: { code: 'moved', name, position, count: skills.length } };
+    feedback.tell({ code: 'moved', name, position, count: skills.length });
     // Moving an element in the page can take away its focus.
     await tick();
     button.focus();
   }
 
   async function remove({ id, name }: Skill, position: number): Promise<void> {
-    clear();
+    feedback.clear();
     const result = await session.removal.removeSkill(id);
-    if (result === 'busy' && session.conversation.isBusy) waitingSkillId = id;
+    if (result === 'busy') feedback.refuse(id, { code: 'busy' });
     if (result !== 'removed') return;
-    latest = { change: { code: 'removed', name, count: skills.length } };
-    const next = findSkillAfterRemoval(skills, position);
+    feedback.tell({ code: 'removed', name, count: skills.length });
     // First the window with the question closes, and that also moves the focus.
-    await tick();
-    const target = next ? document.getElementById(`skill-${next.id}`) : nameField;
-    target?.focus();
+    await focusAfterSkill(skills, position);
   }
 </script>
 
 <!-- Always there, because screen readers only announce what changes in an existing element. -->
 <p class="visually-hidden" role="status">
-  {latest.change ? describeSkillChange(latest.change, texts) : ''}
+  {feedback.change ? describeSkillChange(feedback.change, texts) : ''}
 </p>
 
 {#if skills.length > 0}
@@ -120,8 +91,8 @@
         {skill}
         {position}
         count={skills.length}
-        refusal={findRefusal(skill.id)}
-        onstart={clear}
+        refusal={feedback.findRefusal(skill.id)}
+        onstart={() => feedback.clear()}
         onmove={(newPosition, button) => void move(skill, newPosition, button)}
         onremove={() => void remove(skill, position)}
       />
@@ -146,7 +117,7 @@
       autocomplete="off"
       aria-invalid={addRefusal ? 'true' : undefined}
       aria-describedby={refusalId}
-      oninput={() => (latest = {})}
+      oninput={() => feedback.clear()}
       onkeydown={handleKey}
     />
     <button

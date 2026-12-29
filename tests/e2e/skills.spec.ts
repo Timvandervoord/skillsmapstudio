@@ -2,8 +2,18 @@ import { expect, test, type Page } from '@playwright/test';
 import { bakery, ids } from '../../src/core/fixtures/bakery';
 import { createScale } from '../../src/core/fixtures/scale';
 import { limits } from '../../src/core/limits';
-import type { SkillsMap } from '../../src/core/schema';
-import { downloadRoute, expectAccessible, pickerRoute, startMapping } from './helpers';
+import {
+  downloadRoute,
+  expectAccessible,
+  expectSameContent,
+  measureOverflow,
+  openFile,
+  pickerRoute,
+  saveFile,
+  skillNames as names,
+  startMapping,
+  tabTo,
+} from './helpers';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -17,9 +27,6 @@ const title = (page: Page) => page.getByRole('textbox', { name: 'Title of the ma
 const newSkill = (page: Page) => page.getByRole('textbox', { name: 'New skill', exact: true });
 const nameField = (page: Page) => page.getByRole('textbox', { name: 'Name of the skill' });
 const question = (page: Page) => page.getByRole('dialog', { name: 'Remove this skill?' });
-/** The buttons with the names. The other buttons in the list only have an icon. */
-const names = (page: Page) =>
-  page.getByRole('main').getByRole('listitem').getByRole('button').filter({ hasText: /\S/ });
 /** What screen readers announce after a change in the list. */
 const announcement = (page: Page) => page.getByRole('main').getByRole('status');
 
@@ -30,41 +37,6 @@ async function addSkills(page: Page, ...skills: string[]): Promise<void> {
     await page.keyboard.press('Enter');
     await expect(newSkill(page)).toHaveValue('');
   }
-}
-
-/** Opens a file from the start window, in the language of the browser. */
-async function openFile(page: Page, map: SkillsMap): Promise<void> {
-  await downloadRoute.prepare(page);
-  await page.goto('./');
-  await downloadRoute.open(page, JSON.stringify(map), () =>
-    page.getByRole('button', { name: /^(Bestand openen|Open a file)$/ }).click(),
-  );
-  await expect(names(page)).toHaveText(map.skills.map(({ name }) => name));
-}
-
-/** Saves with the keyboard and gives the content of the file. */
-async function saveFile(page: Page): Promise<string> {
-  return (await downloadRoute.save(page, () => page.keyboard.press('ControlOrMeta+s'))).text;
-}
-
-/** Checks that nothing in the file differs, except for the time of the last change. */
-function expectSameContent(text: string, map: SkillsMap): void {
-  expect(JSON.parse(text)).toEqual({ ...map, updatedAt: expect.any(String) });
-}
-
-function measureOverflow(page: Page): Promise<number> {
-  return page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-}
-
-/** Presses Tab until something has the focus, as someone without a mouse does. */
-async function tabTo(page: Page, target: ReturnType<typeof button>, key = 'Tab'): Promise<void> {
-  for (let step = 0; step < 40; step += 1) {
-    if (await target.evaluate((element) => element === document.activeElement)) return;
-    await page.keyboard.press(key);
-  }
-  throw new Error('The Tab key does not reach this element');
 }
 
 test('adds, renames, moves and removes skills with only the keyboard', async ({ page }) => {

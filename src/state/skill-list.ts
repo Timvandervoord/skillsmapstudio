@@ -1,5 +1,3 @@
-import type { Skill } from '../core/schema';
-
 /** Gives the position after moving one step, or nothing at the end of the list. */
 export function findNewPosition(
   position: number,
@@ -11,14 +9,15 @@ export function findNewPosition(
 }
 
 /**
- * Finds where the user continues after removing a skill: the next one, or else the previous one.
+ * Finds where the user continues after removing something from a list: the next one, or else the
+ * previous one.
  *
- * @param remaining the skills without the removed one
- * @param position where the removed skill was
+ * @param remaining the list without what was removed
+ * @param position where that was
  */
-export function findSkillAfterRemoval(
-  remaining: readonly Skill[],
+export function findAfterRemoval<Item>(
+  remaining: readonly Item[],
   position: number,
-): Skill | undefined {
+): Item | undefined {
   return remaining[position] ?? remaining.at(-1);
 }
