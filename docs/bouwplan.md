@@ -94,8 +94,8 @@ Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 - In `core`: tellen hoeveel inschattingen er meegaan bij het verwijderen van een rol.
 - Tussen 640 en 1280 px bedekt het specificatiepaneel een deel van een blijvende melding, zoals over automatisch bewaren.
   Zorg dat die leesbaar blijft.
-- Voorleggen aan Tim: uitleg bij het toevoegen van een niveau onder bestaande niveaus, omdat alle rangen dan opschuiven, en
-  vooraf melden dat leeruitkomsten door verplaatsen of verwijderen op het laagste niveau komen.
+- Uitleg bij het toevoegen van een niveau onder bestaande niveaus, omdat alle rangen dan opschuiven, en vooraf melden hoeveel
+  leeruitkomsten door verplaatsen of verwijderen op het laagste niveau komen. Akkoord van Tim op 2026-12-29.
 
 **Klaar als:**
 - E2e: niveau hernoemen, toevoegen, verplaatsen en een gebruikt niveau verwijderen met vervanging.

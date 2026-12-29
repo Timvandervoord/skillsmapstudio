@@ -139,9 +139,11 @@ De teksten volgen bij het aanmaken de taal van de interface. Daarna zijn ze van 
 
 - **Hernoemen:** heeft geen verder effect.
 - **Toevoegen:** kan op elke plek. Bestaande inschattingen houden hun niveau; gaps kunnen een stap groeien.
+  Komt het niveau onder bestaande niveaus, dan legt de app dat vooraf uit, zonder bevestiging [T].
 - **Verplaatsen:** toont vooraf hoeveel inschattingen en leeruitkomsten een andere rang krijgen.
 - **Verwijderen:** is het niveau in gebruik, dan kiest de gebruiker eerst een vervangend niveau. Alle
   inschattingen en leeruitkomsten gaan daarheen, in één stap die ongedaan te maken is.
+- Verplaatsen en verwijderen melden vooraf hoeveel leeruitkomsten op het laagste niveau terechtkomen [T].
 - Er blijven altijd minimaal 2 en maximaal 11 niveaus.
 
 ## 5. Rekenregels
@@ -222,8 +224,8 @@ Klachten aannemen, oplossen en ervan leren.
 ```
 
 De specificatie opent om te bewerken [T]; Klaar toont haar om te lezen en Bewerken maakt de velden weer invulbaar.
-Bij elke regel staat de zin als voorbeeld. Alles behalve de skillnaam is optioneel. Type heet in het Nederlands R/V/K (verantwoordelijkheid, vaardigheid,
-kennis) en in het Engels R/S/K (responsibility, skill, knowledge).
+Bij elke regel staat de zin als voorbeeld. Alles behalve de skillnaam is optioneel. Type heet in het Nederlands R/V/K
+(verantwoordelijkheid, vaardigheid, kennis) en in het Engels R/S/K (responsibility, skill, knowledge).
 
 **Mapping:** de matrix, met skills als rijen en rollen als kolommen.
 
