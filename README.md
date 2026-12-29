@@ -6,7 +6,7 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 ## Status
 
-SkillsMapStudio is in development. You can describe skills, set up levels and roles, choose the current and desired level of each role for each skill, see the skills profile of a role, and see the skills gaps in a table and a radar chart. Reports are not there yet.
+SkillsMapStudio is in development. You can describe skills, set up levels and roles, choose the current and desired level of each role for each skill, see the skills profile of a role, see the skills gaps in a table and a radar chart, and print both as a report.
 
 What you can do now, in Dutch or English:
 
@@ -20,13 +20,13 @@ What you can do now, in Dutch or English:
 - see the skills profile of a role: its current or desired level for each skill, the learning outcomes up to that level, and a radar chart
 - compare the current with the desired level of a role, or a role with another role, and see the gap for each skill, the total gap and the missing learning outcomes
 - see the comparison in a radar chart and download it as a PNG or SVG image
+- print a skills profile or a gap report, or save it as a PDF with the print window of the browser
 - save the mapping as a file, open it again and make a copy
 - undo and redo up to 50 steps
 - close or reload the page and go on where you left off, because the browser keeps your work automatically
 
 What does not work yet:
 
-- printing and reports; the **Export** button at the top is still disabled, but the buttons for PNG and SVG below the radar chart work
 - the example and the manual; their buttons are visible but disabled
 
 ## Reading the gap analysis
@@ -35,6 +35,12 @@ What does not work yet:
 - **Higher than needed is not a gap.** It counts as 0 and does not make up for a gap in another skill.
 - **The radar chart needs at least 3 skills.** With fewer, you still get the table.
 - **You can leave skills out of the radar chart.** The table and the total gap are always about all skills.
+
+## Printing and exporting
+
+- **Export**, at the top, has everything together: the skills profile, the gap report, and the radar chart of the gap analysis as PNG or SVG. It uses what you chose under **Skills profile** and **Gap analysis**, and shows those choices.
+- **The print button of the browser** prints the same report when **Skills profile** or **Gap analysis** is open. Elsewhere it prints what is on the sheet, where a table with many roles can be too wide for the paper.
+- **A report is always complete.** It has every skill, also when you folded one on the screen, and says which ones are not rated.
 
 ## Where your work is
 

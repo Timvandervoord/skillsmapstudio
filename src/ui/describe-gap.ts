@@ -1,4 +1,4 @@
-import type { GapAnalysis } from '../core/gap-analysis';
+import type { GapAnalysis, GapSide } from '../core/gap-analysis';
 import type { GapEnd } from '../state/gap-choices.svelte';
 import type { RatingSide } from '../core/role-operations';
 import type { Id, Role } from '../core/schema';
@@ -61,6 +61,18 @@ export function describeSide(
   { sides }: Pick<Texts['matrix'], 'sides'>,
 ): string {
   return `${roleName}, ${sides[side].toLowerCase()}`;
+}
+
+/** Names both sides of the comparison, each in full, for a place without the choices themselves. */
+export function describeComparison(
+  roles: readonly Role[],
+  sides: Record<GapEnd, GapSide>,
+  { gapAnalysis, matrix }: Pick<Texts, 'gapAnalysis' | 'matrix'>,
+): string[] {
+  const roleNames = nameRoles(roles);
+  const describe = (end: GapEnd) =>
+    `${gapAnalysis[end]}: ${describeSide(roleNames.get(sides[end].roleId) ?? '', sides[end].side, matrix)}.`;
+  return [describe('from'), describe('to')];
 }
 
 /** Names one side without its role, such as "From, current". */

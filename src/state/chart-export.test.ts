@@ -1,5 +1,6 @@
 import { beforeEach, expect, it } from 'vitest';
 import { bakery } from '../core/fixtures/bakery';
+import { workshop } from '../core/fixtures/workshop';
 import { updateMapping } from '../core/mapping-operations';
 import type { ImageResult } from '../platform/image-store';
 import type { ChartExport } from './chart-export.svelte';
@@ -66,4 +67,32 @@ it('tells what went wrong until the next try or change', async () => {
   await fail();
   session.document.change((map) => updateMapping(map, { title: 'Shop' }));
   expect(chartExport.error).toBeUndefined();
+});
+
+it('opens a window when an image from the menu does not work, because that closes', async () => {
+  platform.images.save.mockResolvedValueOnce({ status: 'failed', error: 'write-failed' });
+  await chartExport.saveFromMenu(chart, 'svg');
+  expect(session.conversation.notice).toEqual({ code: 'image-failed', error: 'write-failed' });
+  expect(chartExport.error).toBeUndefined();
+  session.conversation.dismissNotice();
+  await chartExport.saveFromMenu(chart, 'png');
+  expect(session.conversation.notice).toBeUndefined();
+  expect(platform.images.save.mock.calls).toEqual([
+    ['Bakery.svg', chart, 'svg'],
+    ['Bakery.png', chart, 'png'],
+  ]);
+});
+
+it('tells why there is no chart', () => {
+  session.document.replace(workshop, 'saved');
+  expect(chartExport.obstacle).toBeUndefined();
+  session.gapChoices.chooseKind('from', 'desired');
+  expect(chartExport.obstacle).toBe('same-side');
+  session.gapChoices.chooseKind('from', 'current');
+  session.chartChoices.hideAll();
+  expect(chartExport.obstacle).toBe('too-many-hidden');
+  session.document.replace({ ...workshop, skills: workshop.skills.slice(0, 2) }, 'saved');
+  expect(chartExport.obstacle).toBe('too-few-skills');
+  session.document.replace({ ...workshop, roles: [] }, 'saved');
+  expect(chartExport.obstacle).toBe('roles');
 });

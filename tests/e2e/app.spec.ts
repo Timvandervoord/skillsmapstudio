@@ -91,12 +91,13 @@ test('disables what comes later, and what needs a mapping when there is none', a
   const button = (name: string) => page.getByRole('button', { name, exact: true });
   await menuButton(page).click();
   for (const name of ['New', 'Open']) await expect(button(name)).toBeEnabled();
-  const never = ['Undo', 'Redo', 'Export', 'Help', 'Example', 'Manual'];
-  for (const name of ['Save', 'Make a copy', ...never]) await expect(button(name)).toBeDisabled();
+  const never = ['Undo', 'Redo', 'Help', 'Example', 'Manual'];
+  const needMapping = ['Save', 'Make a copy', 'Export'];
+  for (const name of [...needMapping, ...never]) await expect(button(name)).toBeDisabled();
 
   await button('New').click();
   await menuButton(page).click();
-  for (const name of ['Save', 'Make a copy']) await expect(button(name)).toBeEnabled();
+  for (const name of needMapping) await expect(button(name)).toBeEnabled();
   for (const name of never) await expect(button(name)).toBeDisabled();
 });
 

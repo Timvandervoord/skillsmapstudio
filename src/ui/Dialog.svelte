@@ -142,6 +142,12 @@
     margin-top: var(--space-6);
   }
 
+  @media print {
+    dialog {
+      display: none;
+    }
+  }
+
   @media (width < 48rem) {
     dialog {
       padding: var(--space-4);

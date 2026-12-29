@@ -22,6 +22,7 @@
 
 <ResultSection
   {session}
+  report="profile"
   icon={sectionIcons.profile}
   intro={texts.intro}
   needs={map ? listProfileNeeds(map) : []}

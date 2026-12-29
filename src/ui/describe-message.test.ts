@@ -8,7 +8,7 @@ import { describeNotice, describeQuestion } from './describe-message';
 type UnreadableDocument = Extract<Question, { code: 'unreadable-document' }>;
 
 describe.each(languages)('in %s', (language) => {
-  const { dialogs, places } = translations[language];
+  const { dialogs, places, radarChart } = translations[language];
 
   it.each<Question>([
     { code: 'unsaved-work', nextStep: 'replace', answer: vi.fn() },
@@ -83,13 +83,23 @@ describe.each(languages)('in %s', (language) => {
     const error = { code: 'blank-name' as const, path: ['skills', 1, 'name'] };
     const dismiss = vi.fn();
     const describeFailure = (hasDocument: boolean) =>
-      describeNotice({ code: 'open-failed', error }, hasDocument, dismiss, { dialogs, places });
+      describeNotice({ code: 'open-failed', error }, hasDocument, dismiss, translations[language]);
     const { causes, place, work } = dialogs.openFailed;
     const where = `${place} skill 2, ${places.fields.name}.`;
 
     expect(describeFailure(true).paragraphs).toEqual([causes['blank-name'], where, work]);
     expect(describeFailure(false).paragraphs).toEqual([causes['blank-name'], where]);
     describeFailure(true).cancel?.run();
+    expect(dismiss).toHaveBeenCalledOnce();
+  });
+
+  it.each(['image-failed', 'write-failed'] as const)('tells about an image: %s', (error) => {
+    const dismiss = vi.fn();
+    const notice = { code: 'image-failed', error } as const;
+    const content = describeNotice(notice, true, dismiss, translations[language]);
+    expect(content.heading).toBe(dialogs.imageFailed);
+    expect(content.paragraphs).toEqual([radarChart.failures[error]]);
+    content.cancel?.run();
     expect(dismiss).toHaveBeenCalledOnce();
   });
 });

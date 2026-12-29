@@ -208,6 +208,13 @@
     box-shadow: var(--shadow-panel);
   }
 
+  /* The placeholder only invites to write something. An empty title keeps its replacement. */
+  @media print {
+    .description:has(:placeholder-shown) {
+      display: none;
+    }
+  }
+
   /* Large enough for a finger, without covering the other field */
   @media (width < 48rem), (pointer: coarse) {
     .title {

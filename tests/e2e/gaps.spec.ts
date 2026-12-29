@@ -580,6 +580,7 @@ test('works with only the keyboard', async ({ page }) => {
     choice(page, 'To', 'Role'),
     choice(page, 'To', 'Rating'),
     page.getByRole('link', { name: chooseLevels, exact: true }),
+    button(page, 'Print'),
     button(page, 'Download PNG'),
     button(page, 'Download SVG'),
     button(page, 'Skills in the radar chart'),

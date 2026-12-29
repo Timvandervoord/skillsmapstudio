@@ -10,6 +10,9 @@
 
   const texts = $derived(getTexts().specification);
   const columns = $derived(findFilledColumns(rows));
+
+  /** About half a page. On paper, a row that is longer may break, or it could leave a page empty. */
+  const longSentence = 500;
 </script>
 
 <table style:--column-count={columns.length}>
@@ -28,7 +31,7 @@
 </table>
 
 {#snippet body(row: OutcomeRow)}
-  <tbody>
+  <tbody class={{ long: formatRow(row).length > longSentence }}>
     <tr>
       <td rowspan="2" class="type">
         <span aria-hidden="true" title={texts.types[row.type].name}>
@@ -82,11 +85,12 @@
   }
 
   /* Room for whole words. Only a word that is too long for an equal share of the width can break, so
-     that the table always fits. The rem is for the type and the space around the table. */
+     that the table always fits. The rem is for the type and the space around the table.
+     On paper there is no container to measure, so there the report gives the width. */
   td {
     min-width: min(
       var(--word-length, 0) * 1.1ch + var(--space-2),
-      (100cqi - 5rem) / max(var(--column-count), 1)
+      (var(--row-table-width, 100cqi) - 5rem) / max(var(--column-count), 1)
     );
   }
 
@@ -101,6 +105,23 @@
 
   .label {
     display: none;
+  }
+
+  /* The headers come back on every page. What belongs to one row stays together. */
+  @media print {
+    thead {
+      display: table-header-group;
+      break-inside: avoid;
+    }
+
+    tbody {
+      break-inside: avoid;
+    }
+
+    .long,
+    .long tr {
+      break-inside: auto;
+    }
   }
 
   @container (width < 36rem) {

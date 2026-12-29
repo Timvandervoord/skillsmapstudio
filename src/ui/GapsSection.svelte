@@ -27,6 +27,7 @@
 
 <ResultSection
   {session}
+  report="gaps"
   icon={sectionIcons.gaps}
   intro={texts.intro}
   needs={map ? listGapNeeds(map) : []}

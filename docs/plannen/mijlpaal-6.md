@@ -29,8 +29,12 @@ gelden hier ook.
 - Bij het profiel zijn er geen knoppen voor PNG en SVG: hoofdstuk 6 noemt daar alleen Afdrukken.
 
 **Afdrukken**
-- Een rapport is een eigen component, los van het scherm. Het ontstaat bij het event `beforeprint` en verdwijnt bij `afterprint`,
-  zodat een grote mapping niet dubbel in de pagina staat. Bij het afdrukken is alleen het rapport zichtbaar.
+- Een rapport is een eigen component, los van het scherm. Het bestaat alleen rond het afdrukken, zodat een grote mapping niet
+  dubbel in de pagina staat. Bij het afdrukken is alleen het rapport zichtbaar.
+- Bij afdrukken met de browser ontstaat het rapport bij het event `beforeprint`. Via de knop en het menu ontstaat het vlak vóór
+  `window.print()`: Chromium pauzeert de pagina daarna, en dan kan Svelte geen nieuwe onderdelen meer maken.
+- Keert `window.print()` terug voordat de browser afdrukt, zoals Safari op een iPad doet, dan blijft het rapport klaarstaan tot de
+  gebruiker weer iets in de app doet.
 - Afdrukken met de browser (Ctrl+P of Cmd+P) geeft bij Skillsprofiel en Gapanalyse hetzelfde rapport als de knop. Op andere
   onderdelen geeft het de inhoud van het werkblad zonder eilanden, dock en meldingen.
 - Is er niets te rapporteren, zoals zonder rollen of met twee gelijke kanten, dan zijn de knop en de menuregel niet beschikbaar
@@ -40,6 +44,8 @@ gelden hier ook.
 - De paginatitel is tijdens het afdrukken de naam van het rapport, omdat browsers die als bestandsnaam voorstellen.
 - Een leeruitkomst breekt niet af, behalve als hij langer is dan een pagina. Dan herhaalt de kop van de tabel.
 - Een kop staat nooit alleen onderaan een pagina.
+- Een matrix met veel rollen past niet op papier als je het onderdeel Mapping met de browser afdrukt. Hoofdstuk 9 vraagt alleen om
+  de twee rapporten.
 
 **Menu Exporteren**
 - Afdrukken en afbeeldingen gebruiken de keuzes van de schermen. Het menu toont welke rol en soort dat zijn.

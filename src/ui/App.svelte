@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { flushSync, tick } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
   import { createAutosaveStore } from '../platform/autosave-store';
   import { createFileStore } from '../platform/create-file-store';
   import { createImageStore } from '../platform/image-store';
+  import { printPage } from '../platform/print-page';
   import { claimTabSlot } from '../platform/tab-slot';
   import { watchPage } from '../state/page-events';
   import { listFromHigh } from '../state/level-list';
@@ -13,6 +14,7 @@
   import Broken from './Broken.svelte';
   import Dialog from './Dialog.svelte';
   import Dock from './Dock.svelte';
+  import { describeReport } from './describe-report';
   import { createDocumentTexts } from './document-texts';
   import {
     createFocusKeeper,
@@ -21,9 +23,11 @@
     focusAfterSkill,
     focusFirst,
   } from './focus';
+  import GapReport from './GapReport.svelte';
   import Logo from './Logo.svelte';
   import Menu from './Menu.svelte';
   import Notices from './Notices.svelte';
+  import ProfileReport from './ProfileReport.svelte';
   import { findShortcut } from './shortcuts';
   import Specification from './Specification.svelte';
   import Start from './Start.svelte';
@@ -36,6 +40,7 @@
       files: createFileStore(),
       autosaves: createAutosaveStore(),
       images: createImageStore(),
+      printPage,
       claimTabSlot,
     },
     () => createDocumentTexts(getTexts()),
@@ -48,7 +53,12 @@
   const section = $derived(findSection(hash));
   const map = $derived(session.document.map);
 
-  const { panel } = session;
+  const { panel, printing } = session;
+  const pageTitle = $derived.by(() => {
+    if (!map) return 'SkillsMapStudio';
+    if (printing.report) return describeReport(printing.report, map.title, getTexts());
+    return `${getTexts().sections[section].name} – SkillsMapStudio`;
+  });
   const hasRoomForPanel = new MediaQuery('(width >= 80rem)');
   /** Whether the panel lies on top of the sheet, so that nobody can use the sheet. */
   const isCovered = $derived(panel.skill !== undefined && !hasRoomForPanel.current);
@@ -81,6 +91,7 @@
 
   function showSection(): void {
     hash = location.hash;
+    printing.forget();
     uncoverSheet();
   }
 
@@ -109,13 +120,21 @@
   }
 </script>
 
-<svelte:window onhashchange={showSection} onkeydown={handleShortcut} />
+<!-- The browser prints what is in the page as soon as these events are over, so they cannot wait. -->
+<svelte:window
+  onhashchange={showSection}
+  onkeydown={handleShortcut}
+  onkeydowncapture={() => printing.forget()}
+  onpointerdowncapture={() => printing.forget()}
+  onbeforeprint={() => flushSync(() => printing.start(section))}
+  onafterprint={() => flushSync(() => printing.finish())}
+/>
 
 <svelte:head>
-  <title>{map ? `${getTexts().sections[section].name} – ` : ''}SkillsMapStudio</title>
+  <title>{pageTitle}</title>
 </svelte:head>
 
-<div bind:this={app} class={['app', { 'has-panel': panel.skill }]}>
+<div bind:this={app} class={['app', { 'has-panel': panel.skill, 'has-report': printing.report }]}>
   <header>
     <div class="brand island">
       <Menu {session} />
@@ -153,6 +172,19 @@
     <main class="loading">{getTexts().start.loading}</main>
   {/if}
 </div>
+
+{#if map && printing.report}
+  <svelte:boundary>
+    {#if printing.report === 'profile'}
+      <ProfileReport {session} {map} />
+    {:else}
+      <GapReport {session} {map} />
+    {/if}
+    {#snippet failed()}
+      <Broken />
+    {/snippet}
+  </svelte:boundary>
+{/if}
 
 <Dialog conversation={session.conversation} hasDocument={map !== undefined} />
 
@@ -272,6 +304,25 @@
     (width < calc(9rem + 152px)) {
     .has-panel > .part {
       display: none;
+    }
+  }
+
+  /* Only the sheet, or only the report when there is one */
+  @media print {
+    .app {
+      display: block;
+      min-height: 0;
+    }
+
+    .app.has-report,
+    .app > :global(:not(main, .part)) {
+      display: none;
+    }
+
+    /* Also when the panel covers it on the screen */
+    .has-panel > .part {
+      display: contents;
+      visibility: visible;
     }
   }
 </style>

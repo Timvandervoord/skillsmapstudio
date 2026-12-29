@@ -30,7 +30,7 @@
 {/if}
 {#if outcomesWithoutLevel.length > 0}
   <h5>{getTexts().gapAnalysis.withoutLevel}</h5>
-  <p class="secondary">{whyWithoutLevel}</p>
+  <p class="secondary reason">{whyWithoutLevel}</p>
   <ul>
     {#each outcomesWithoutLevel as outcome (outcome.id)}
       {@render item(outcome)}
@@ -79,5 +79,23 @@
   .secondary {
     color: var(--color-text-secondary);
     font-size: var(--font-size-small);
+  }
+
+  @media print {
+    /* A container cannot continue on the next page */
+    ul {
+      container-type: normal;
+    }
+
+    /* Only one that is longer than a page still breaks */
+    li {
+      break-inside: avoid;
+    }
+
+    h5,
+    .reason,
+    li > p:not(:last-child) {
+      break-after: avoid;
+    }
   }
 </style>

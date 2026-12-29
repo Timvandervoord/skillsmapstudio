@@ -63,6 +63,21 @@ export const en = {
     export: 'Export',
     help: 'Help',
   },
+  exportMenu: {
+    profile: 'Print skills profile',
+    gaps: 'Print gap report',
+    png: 'Radar chart as PNG',
+    svg: 'Radar chart as SVG',
+    /** Why something in the menu is not available. */
+    obstacles: {
+      skills: 'There are no skills yet.',
+      roles: 'There are no roles yet.',
+      ratings: 'Nothing is rated yet.',
+      'same-side': 'From and To are the same.',
+      'too-few-skills': 'This needs at least 3 skills.',
+      'too-many-hidden': 'Choose at least 3 skills for the radar chart.',
+    },
+  },
   start: {
     loading: 'Starting…',
     intro: 'Map which skills are needed and which are already there.',
@@ -229,6 +244,16 @@ export const en = {
     noGaps: 'No rated skill has a gap, so no learning outcomes are missing.',
     missingUnknown:
       'Which learning outcomes are missing only shows once a skill is rated on both sides.',
+  },
+  /** On paper. The first two also name the file. */
+  reports: {
+    profile: 'Skills profile',
+    gaps: 'Gap report',
+    print: 'Print',
+    date: 'Date',
+    tooFewSkills: 'There is no radar chart, because it needs at least 3 skills.',
+    tooManyHidden:
+      'There is no radar chart, because fewer than 3 skills are chosen for it. It needs at least 3.',
   },
   levelList: {
     intro: 'A level tells how well someone masters a skill, from low (0) to high.',
@@ -503,6 +528,7 @@ export const en = {
           'The file has a rating for a skill that is not in it. Choose an earlier version of this file.',
       },
     },
+    imageFailed: 'The image was not downloaded',
     copyTooLarge: {
       heading: 'The copy was not made',
       body: `The copy would be larger than ${maximumSize}, because its title is longer. Your mapping is still in the app and has not changed. Shorten or remove something and try again.`,

@@ -9,7 +9,7 @@ export type ImageErrorCode = 'image-failed' | 'write-failed';
 /** Done as soon as the download starts. */
 export type ImageResult = { status: 'done' } | Failed<ImageErrorCode>;
 
-/** Saves a chart on the page as an image. Nothing here throws. */
+/** Saves a chart as an image, whether or not it is on the page. Nothing here throws. */
 export interface ImageStore {
   /**
    * @param chart has a `width` and `height` in pixels, and does not depend on the style of the page.

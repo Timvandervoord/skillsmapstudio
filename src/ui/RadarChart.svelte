@@ -19,14 +19,16 @@
     layout: ChartLayout;
     title: string;
     description: string;
-    element?: SVGSVGElement | undefined;
+    /** For the ids in the image, which by default differ from everything else on the page. */
+    idPrefix?: string;
   }
 
-  let { layout, title, description, element = $bindable() }: Props = $props();
+  let { layout, title, description, idPrefix }: Props = $props();
 
   const { width, height, centre, chart, examples, markerScale } = $derived(layout);
   const tints = $derived(listLevelTints(chart.rings.length));
-  const id = $props.id();
+  const ownId = $props.id();
+  const id = $derived(idPrefix ?? ownId);
 
   const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -36,7 +38,6 @@
 </script>
 
 <svg
-  bind:this={element}
   xmlns="http://www.w3.org/2000/svg"
   width={round(width)}
   height={round(height)}

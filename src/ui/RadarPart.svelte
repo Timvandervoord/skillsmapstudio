@@ -27,7 +27,6 @@
     describeSelection(content.skills.length, session.document.map?.skills.length ?? 0, getTexts()),
   );
 
-  let element = $state<SVGSVGElement>();
   let boxWidth = $state(0);
   let chartWidth = $state(0);
   // Only when the chart does not fit, there is something to do here: scroll with the arrow keys.
@@ -50,11 +49,11 @@
     {...scrolling}
   >
     <div class="chart" bind:offsetWidth={chartWidth}>
-      <RadarChart layout={result.layout} title={content.title} {description} bind:element />
+      <RadarChart layout={result.layout} title={content.title} {description} />
     </div>
   </div>
   {#if withDownloads}
-    <ChartDownloads {session} chart={element} />
+    <ChartDownloads {session} {chart} />
   {/if}
 {:else}
   <p class="secondary">

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Session } from '../state/session.svelte';
+  import ExportMenu from './ExportMenu.svelte';
   import Icon from './Icon.svelte';
   import { ignoreHeldEnter, onFirstClick } from './single-press';
   import { getTexts } from './texts';
@@ -69,9 +70,7 @@
     </span>
     <span class="visually-hidden-when-narrow">{texts.save}</span>
   </button>
-  <button class="control" type="button" title={texts.export} disabled>
-    <Icon name="box-arrow-up" /><span class="visually-hidden-when-narrow">{texts.export}</span>
-  </button>
+  <ExportMenu {session} />
   <button class="control" type="button" title={texts.help} disabled>
     <Icon name="question-circle" /><span class="visually-hidden-when-narrow">{texts.help}</span>
   </button>

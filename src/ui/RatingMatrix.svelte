@@ -336,6 +336,24 @@
     scroll-margin-block-start: var(--matrix-header-height);
   }
 
+  /* Paper does not scroll. The browser makes a wide matrix a little smaller, but with many roles it
+     still does not fit. */
+  @media print {
+    .matrix {
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+    }
+
+    thead {
+      position: static;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+    }
+  }
+
   /* Always in view, and never next to a cell where it would be cut off */
   .refusal {
     position: sticky;

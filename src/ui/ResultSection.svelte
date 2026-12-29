@@ -5,12 +5,17 @@
 <script lang="ts" generics="Need extends GapNeed">
   import type { Snippet } from 'svelte';
   import type { GapNeed } from '../state/gap-needs';
+  import type { Report } from '../state/report-printing.svelte';
   import type { Session } from '../state/session.svelte';
   import { keepFocus } from './focus';
   import Icon, { type IconName } from './Icon.svelte';
+  import { ignoreHeldEnter, onFirstClick } from './single-press';
+  import { getTexts } from './texts';
 
   interface Props {
     session: Session;
+    /** What the button prints. */
+    report: Report;
     icon: IconName;
     intro: string;
     needs: readonly Need[];
@@ -20,7 +25,9 @@
     children: Snippet;
   }
 
-  let { session, icon, intro, needs, needTexts, choices, summary, children }: Props = $props();
+  let { session, report, icon, intro, needs, needTexts, choices, summary, children }: Props =
+    $props();
+  const id = $props.id();
 
   const needPlaces = { skills: '#skills', roles: '#mapping', ratings: '#mapping' };
   const canShow = $derived(needs.length === 0);
@@ -42,13 +49,26 @@
   {/if}
 
   <!-- Always there, because screen readers only announce what changes in an existing element -->
-  <div class="summary" role="status">
+  <div id="{id}-summary" class="summary" role="status">
     {#if canShow}
       {@render summary()}
     {/if}
   </div>
 
   {#if canShow}
+    <div>
+      <!-- When there is nothing to print, the summary tells why -->
+      <button
+        class="button"
+        type="button"
+        disabled={session.printing.findObstacle(report) !== undefined}
+        aria-describedby="{id}-summary"
+        onkeydown={ignoreHeldEnter}
+        onclick={onFirstClick(() => session.printing.print(report))}
+      >
+        {getTexts().reports.print}
+      </button>
+    </div>
     {@render children()}
   {:else}
     <div class="empty">

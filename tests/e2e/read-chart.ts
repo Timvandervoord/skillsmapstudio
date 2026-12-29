@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 const colors = { from: '#6f42c1', to: '#0d6efd' };
 
@@ -19,8 +19,8 @@ export interface DrawnSide {
 }
 
 /** Reads what is drawn, without the legend, from the attributes of the image itself. */
-export async function readChart(page: Page) {
-  const chart = page.getByRole('main').getByRole('img');
+export async function readChart(page: Page, area: Locator = page.getByRole('main')) {
+  const chart = area.getByRole('img');
   const shapes = await chart.evaluate((svg) => {
     if (!(svg instanceof SVGSVGElement)) throw new Error('The chart is not an SVG');
     const origin = svg.getScreenCTM()?.inverse();

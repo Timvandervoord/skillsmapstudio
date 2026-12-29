@@ -5,6 +5,7 @@ import type { Id } from '../core/schema';
 import type { SkillContent } from '../core/skill-operations';
 import type { DocumentPath, ParseErrorCode, ParseWarning } from '../core/skills-map-file';
 import type { OpenErrorCode, SaveErrorCode } from '../platform/file-store';
+import type { ImageErrorCode } from '../platform/image-store';
 
 /** A level that can take the place of another one. */
 export interface Replacement extends RankedLevel {
@@ -120,7 +121,8 @@ export type Notice =
       /** The path is empty when it is not about one place in the document. */
       error: { code: OpenErrorCode | ParseErrorCode; path: DocumentPath };
     }
-  | { code: 'copy-too-large' };
+  | { code: 'copy-too-large' }
+  | { code: 'image-failed'; error: ImageErrorCode };
 
 /** What the app asks and tells the user, for one action at a time. */
 export class Conversation {

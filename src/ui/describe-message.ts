@@ -247,12 +247,16 @@ export function describeNotice(
   notice: Notice,
   hasDocument: boolean,
   dismiss: () => void,
-  { dialogs, places }: Pick<Texts, 'dialogs' | 'places'>,
+  { dialogs, places, radarChart }: Pick<Texts, 'dialogs' | 'places' | 'radarChart'>,
 ): MessageContent {
   const close = { label: dialogs.close, run: dismiss };
   if (notice.code === 'copy-too-large') {
     const { heading, body } = dialogs.copyTooLarge;
     return { heading, paragraphs: [body], actions: [], cancel: close };
+  }
+  if (notice.code === 'image-failed') {
+    const paragraphs = [radarChart.failures[notice.error]];
+    return { heading: dialogs.imageFailed, paragraphs, actions: [], cancel: close };
   }
   const { heading, causes, place, work } = dialogs.openFailed;
   const where = describePlace(notice.error.path, places);

@@ -203,6 +203,34 @@ ul {
   border-color: var(--color-error);
 }
 
+@page {
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .sheet {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sheet li {
+    break-inside: avoid;
+  }
+
+  /* What only works on a screen. A name stays, also when it is a button or part of a heading. */
+  .sheet :is(form, .button, .control:not(.item-name, h3 > *), h3 > .control > svg) {
+    display: none;
+  }
+}
+
 /* The browser replaces the colour of text here, but not a colour that is set on an icon */
 @media (forced-colors: active) {
   .control[aria-disabled='true'] {

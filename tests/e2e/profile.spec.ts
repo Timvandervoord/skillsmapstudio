@@ -520,6 +520,7 @@ test('works with only the keyboard', async ({ page }) => {
   for (const field of [
     choice(page, 'Rating'),
     page.getByRole('link', { name: 'Choose levels under Mapping' }),
+    button(page, 'Print'),
     chooser(page),
     fold(page, 'Handling complaints'),
     button(page, 'Handling complaints'),

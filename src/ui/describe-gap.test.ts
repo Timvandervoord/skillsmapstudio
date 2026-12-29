@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { bakery, testId } from '../core/fixtures/bakery';
+import { bakery, ids, testId } from '../core/fixtures/bakery';
 import { createScale, roleA, type SkillPlan } from '../core/fixtures/scale';
 import { analyseGap } from '../core/gap-analysis';
 import { translations } from '../i18n/index';
 import {
+  describeComparison,
   describeEnd,
   describeNoGaps,
   describeSide,
@@ -115,4 +116,13 @@ it.each([
   const texts = translations[language];
   expect(describeEnd('from', 'current', texts)).toBe(from);
   expect(describeEnd('to', 'desired', texts)).toBe(to);
+});
+
+it.each([
+  ['nl', ['Van: Baker, huidig.', 'Naar: Seller, gewenst.']],
+  ['en', ['From: Baker, current.', 'To: Seller, desired.']],
+] as const)('names both sides of a comparison in %s', (language, names) => {
+  const from = { roleId: ids.baker, side: 'current' } as const;
+  const to = { roleId: ids.seller, side: 'desired' } as const;
+  expect(describeComparison(bakery.roles, { from, to }, translations[language])).toEqual(names);
 });

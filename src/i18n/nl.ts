@@ -30,6 +30,20 @@ export const nl: Texts = {
     export: 'Exporteren',
     help: 'Hulp',
   },
+  exportMenu: {
+    profile: 'Skillsprofiel afdrukken',
+    gaps: 'Gaprapport afdrukken',
+    png: 'Spinnenweb als PNG',
+    svg: 'Spinnenweb als SVG',
+    obstacles: {
+      skills: 'Er zijn nog geen skills.',
+      roles: 'Er zijn nog geen rollen.',
+      ratings: 'Er is nog niets ingeschat.',
+      'same-side': 'Van en Naar zijn gelijk.',
+      'too-few-skills': 'Hiervoor zijn minstens 3 skills nodig.',
+      'too-many-hidden': 'Kies minstens 3 skills voor het spinnenweb.',
+    },
+  },
   start: {
     loading: 'Bezig met starten…',
     intro: 'Breng in kaart welke skills nodig zijn en welke er al zijn.',
@@ -201,6 +215,15 @@ export const nl: Texts = {
     noGaps: 'Geen enkele ingeschatte skill heeft een gap. Er ontbreken dus geen leeruitkomsten.',
     missingUnknown:
       'Welke leeruitkomsten ontbreken, is pas te zien als een skill aan beide kanten is ingeschat.',
+  },
+  reports: {
+    profile: 'Skillsprofiel',
+    gaps: 'Gaprapport',
+    print: 'Afdrukken',
+    date: 'Datum',
+    tooFewSkills: 'Er is geen spinnenweb, want daarvoor zijn minstens 3 skills nodig.',
+    tooManyHidden:
+      'Er is geen spinnenweb, want er zijn minder dan 3 skills voor gekozen. Er zijn er minstens 3 nodig.',
   },
   levelList: {
     intro: 'Een niveau zegt hoe goed iemand een skill beheerst, van laag (0) naar hoog.',
@@ -467,6 +490,7 @@ export const nl: Texts = {
           'Het bestand heeft een inschatting voor een skill die er niet in staat. Kies een eerdere versie van dit bestand.',
       },
     },
+    imageFailed: 'De afbeelding is niet gedownload',
     copyTooLarge: {
       heading: 'De kopie is niet gemaakt',
       body: `De kopie zou groter worden dan ${maximumSize}, omdat de titel langer wordt. Je mapping staat nog in de app en is niet veranderd. Kort iets in of verwijder iets en probeer het opnieuw.`,

@@ -16,6 +16,7 @@ import { LevelChanges } from './level-changes';
 import { OpenDocument } from './open-document.svelte';
 import { ProfileChoices } from './profile-choices.svelte';
 import type { RatingView } from './rating-view';
+import { ReportPrinting } from './report-printing.svelte';
 import { RoleRemoval } from './role-removal';
 import { SkillRemoval } from './skill-removal';
 import { SpecificationPanel } from './specification-panel.svelte';
@@ -25,6 +26,7 @@ export interface Platform {
   files: FileStore;
   autosaves: AutosaveStore;
   images: ImageStore;
+  printPage: () => void;
   claimTabSlot: () => Promise<TabSlot>;
 }
 
@@ -42,6 +44,7 @@ export class Session {
   readonly gapChoices: GapChoices;
   readonly profileChoices: ProfileChoices;
   readonly chartExport: ChartExport;
+  readonly printing: ReportPrinting;
   /** What the matrix shows. Here, so that it stays while the user visits another part of the app. */
   ratingView = $state<RatingView>('both');
   #isReady = $state(false);
@@ -53,6 +56,7 @@ export class Session {
     this.#getTexts = getTexts;
     this.autosave = new Autosave(platform.autosaves, () => this.#createAutosave());
     this.document = new OpenDocument((change) => {
+      this.printing.forget();
       this.panel.follow(change);
       this.gapChoices.follow(change);
       this.profileChoices.follow(change);
@@ -66,7 +70,8 @@ export class Session {
     this.chartChoices = new ChartChoices(this.document);
     this.gapChoices = new GapChoices(this.document, this.chartChoices);
     this.profileChoices = new ProfileChoices(this.document, this.chartChoices);
-    this.chartExport = new ChartExport(this.document, platform.images, getTexts);
+    this.chartExport = new ChartExport(this, platform.images, getTexts);
+    this.printing = new ReportPrinting(this.document, this.gapChoices, platform.printPage);
     this.removal = new SkillRemoval(this.document, this.conversation);
     this.roleRemoval = new RoleRemoval(this.document, this.conversation);
     this.levelChanges = new LevelChanges(this.document, this.conversation);
