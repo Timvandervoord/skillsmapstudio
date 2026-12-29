@@ -18,10 +18,12 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes over na
 **Niveaus**
 - De lijst staat van hoog naar laag, met bij elk niveau het nummer. Omhoog betekent een hogere rang.
 - Toevoegen gaat met een naamveld en een keuzelijst voor de plek; standaard bovenaan. Elke plek is te kiezen, ook onderaan.
-- Komt het nieuwe niveau onder bestaande niveaus, dan staat bij de keuzelijst meteen hoeveel niveaus een hoger nummer krijgen,
-  dat inschattingen hun niveau houden, en dat gaps een stap kunnen groeien. Bij de plek onderaan ook dat het nieuwe niveau het
-  laagste wordt.
-- Verplaatsen vraagt om bevestiging als er inschattingen of leeruitkomsten een andere rang krijgen, en noemt de aantallen.
+- Komt het nieuwe niveau onder bestaande niveaus, dan staat bij de keuzelijst meteen hoeveel niveaus een hoger nummer krijgen.
+  Bij de plek onderaan ook dat het nieuwe niveau het laagste wordt. Zijn er inschattingen, dan staat erbij dat die hun niveau
+  houden en dat gaps een stap groeien als het nieuwe niveau tussen het huidige en het gewenste niveau komt. Onderaan toevoegen
+  verandert geen gap, omdat alles dan evenveel opschuift.
+- Verplaatsen vraagt om bevestiging als er inschattingen of leeruitkomsten een andere rang krijgen. Het venster noemt per
+  niveau het oude en nieuwe nummer, en de aantallen.
 - Verwijderen vraagt om bevestiging als het niveau in gebruik is, met een keuzelijst voor het vervangende niveau. Er is vooraf
   niets gekozen; zonder keuze legt het venster uit dat er een nodig is.
 - Verwijderen vraagt ook om bevestiging als het niveau niet in gebruik is, maar er wel leeruitkomsten op het laagste niveau
@@ -29,6 +31,11 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes over na
 - "Terechtkomen op het laagste niveau" telt alleen leeruitkomsten die daar nu nog niet staan. In het venster voor verwijderen
   volgt het aantal het gekozen vervangende niveau. De melding zegt wat het gevolg is: ze verschijnen nooit als ontbrekend in de gapanalyse.
 - Bij 11 niveaus blijft Toevoegen bereikbaar en bij 2 niveaus Verwijderen; beide leggen uit waarom het niet kan.
+
+- Kenmerken en typering mogen meer regels hebben. Zonder steun voor meegroeiende velden zijn ze groter te slepen.
+- Twee niveaus mogen dezelfde naam hebben, net als skills.
+- Na een geweigerde, te lange tekst kan de eerste klik op een knop verloren gaan, omdat het veld dan krimpt. Dat is geaccepteerd:
+  er gebeurt niets verkeerds en opnieuw klikken werkt.
 
 **Rollen**
 - Rollen beheer je in het onderdeel Mapping, in een uitklapbaar deel boven de matrix. Dat staat open als er nog geen rollen zijn.
