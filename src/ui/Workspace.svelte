@@ -2,6 +2,7 @@
   import { hasContentFor, type Section } from '../state/section';
   import type { Session } from '../state/session.svelte';
   import Icon from './Icon.svelte';
+  import LevelsSection from './LevelsSection.svelte';
   import MappingField from './MappingField.svelte';
   import { sectionIcons } from './section-icons';
   import SkillsSection from './SkillsSection.svelte';
@@ -22,6 +23,8 @@
     <h2>{texts.sections[section].name}</h2>
     {#if section === 'skills'}
       <SkillsSection {session} />
+    {:else if section === 'levels'}
+      <LevelsSection {session} />
     {:else}
       <div class="empty">
         <Icon name={sectionIcons[section]} large />

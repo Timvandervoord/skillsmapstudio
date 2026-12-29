@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { bakery, ids, testId } from '../core/fixtures/bakery';
+import { createScale } from '../core/fixtures/scale';
 import { languages } from '../core/language';
+import { addLevel, updateLevel } from '../core/level-operations';
 import { limits } from '../core/limits';
 import type { OperationResult } from '../core/operation';
 import {
@@ -27,6 +29,15 @@ describe.each(languages)('in %s', (language) => {
   const long = 'x'.repeat(limits.textLength + 1);
   it.each<[string, RefusedItem, number, OperationResult]>([
     ['name', 'skill', limits.nameLength, updateSkill(bakery, ids.baking, { name: long })],
+    ['name', 'level', limits.nameLength, updateLevel(bakery, ids.some, { name: long })],
+    ...(['taskDescription', 'personDescription'] as const).map<
+      [string, RefusedItem, number, OperationResult]
+    >((field) => [
+      field,
+      'level',
+      limits.textLength,
+      updateLevel(bakery, ids.some, { [field]: long }),
+    ]),
     ['title', 'outcome', limits.nameLength, updateOutcome(bakery, ids.bread, { title: long })],
     [
       'description',
@@ -76,6 +87,10 @@ describe.each(languages)('in %s', (language) => {
     const rows = withOutcome({ rows: fill(row, limits.rowsPerOutcome) });
     const refusedRow = refuse(addRow(rows, outcome.id, { id: ids.unused, type: 'skill' }));
     expect(describeIt(refusedRow, 'row')).toContain(`${limits.rowsPerOutcome} ${items.rows}`);
+
+    const levels = createScale(limits.levels, []);
+    const refusedLevel = refuse(addLevel(levels, { id: ids.unused, name: 'New' }, 0));
+    expect(describeIt(refusedLevel, 'level')).toContain(`${limits.levels} ${items.levels}`);
   });
 
   it('has its own words for every other reason', () => {

@@ -359,6 +359,36 @@ for (const hasTouch of [false, true]) {
   });
 }
 
+test('keeps the focus on a button when undo moves its skill', async ({ page }) => {
+  await startMapping(page);
+  await addSkills(page, 'Baking', 'Selling', 'Cleaning');
+  for (const [name, order] of [
+    ['Move up: Selling', ['Selling', 'Baking', 'Cleaning']],
+    ['Move down: Baking', ['Selling', 'Baking', 'Cleaning']],
+  ] as const) {
+    await button(page, name).focus();
+    await page.keyboard.press('Enter');
+    await expect(names(page)).toHaveText(order);
+    await page.keyboard.press('ControlOrMeta+z');
+    await expect(names(page)).toHaveText(['Baking', 'Selling', 'Cleaning']);
+    await expect(button(page, name)).toBeFocused();
+  }
+});
+
+test('gives the focus to the skill when undo moves it and closes its name field', async ({
+  page,
+}) => {
+  await startMapping(page);
+  await addSkills(page, 'Baking', 'Selling', 'Cleaning');
+  await button(page, 'Move up: Selling').click();
+  await button(page, 'Rename: Selling').click();
+  await expect(nameField(page)).toBeFocused();
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(names(page)).toHaveText(['Baking', 'Selling', 'Cleaning']);
+  await expect(nameField(page)).toBeHidden();
+  await expect(button(page, 'Selling')).toBeFocused();
+});
+
 test('forgets an emptied name when the browser goes to another part', async ({ page }) => {
   await startMapping(page);
   await page.getByRole('navigation').getByRole('link', { name: 'Skills', exact: true }).click();
@@ -417,7 +447,7 @@ test('explains that removing has to wait, until the other action is done', async
         new Promise((resolve) => addEventListener('answer', () => resolve('prompt'))),
     });
   });
-  const reason = page.getByText('Nothing was removed, because another action is still running');
+  const reason = page.getByText('Nothing was changed, because another action is still running');
   const save = button(page, 'Save');
   await save.click();
   await button(page, 'Remove: Baking').click();

@@ -125,14 +125,19 @@ export function describeQuestion(question: Question, texts: Texts['dialogs']): M
       };
     }
     case 'move-level': {
-      const { heading, moving, affects, effect, move } = texts.moveLevel;
+      const { heading, goes, to, used, keeps, gaps, move } = texts.moveLevel;
       const { onLowest, undo } = texts.changeLevel;
-      const { name, rankChanges, newOnLowest } = question;
-      const affected = joinWords(listUse(rankChanges, texts.counts), texts.and);
+      const { moves, use, newOnLowest } = question;
+      const effect = [
+        `${used} ${joinWords(listUse(use, texts.counts), texts.and)}.`,
+        use.ratings + use.outcomes === 1 ? keeps.one : keeps.other,
+        // Without a rating there is no gap that can change.
+        ...(use.ratings > 0 ? [gaps] : []),
+      ].join(' ');
       return {
         heading,
         paragraphs: [
-          `${moving} “${name}” ${affects} ${affected}.`,
+          ...moves.map((level) => `“${level.name}” ${goes} ${level.from} ${to} ${level.to}.`),
           effect,
           ...(newOnLowest > 0 ? [count(newOnLowest, onLowest)] : []),
           undo,
@@ -170,7 +175,7 @@ function listUse({ ratings, outcomes }: UseCount, counts: Texts['dialogs']['coun
 }
 
 function describeReplacing(
-  { name, use, replacements, answer }: Extract<Question, { code: 'replace-level' }>,
+  { name, isLowest, use, replacements, answer }: Extract<Question, { code: 'replace-level' }>,
   texts: Texts['dialogs'],
 ): MessageContent {
   const words = texts.removeLevel;
@@ -180,6 +185,7 @@ function describeReplacing(
     heading: words.heading,
     paragraphs: [
       `“${name}” ${words.used} ${joinWords(listUse(use, texts.counts), texts.and)}.`,
+      ...(isLowest ? [words.nextLowest] : []),
       words.replace,
       undo,
     ],

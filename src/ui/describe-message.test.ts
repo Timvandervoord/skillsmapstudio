@@ -33,8 +33,8 @@ describe.each(languages)('in %s', (language) => {
     },
     {
       code: 'move-level',
-      name: 'Some',
-      rankChanges: { ratings: 1, outcomes: 0 },
+      moves: [{ name: 'Some', from: 0, to: 1 }],
+      use: { ratings: 1, outcomes: 0 },
       newOnLowest: 0,
       answer: vi.fn(),
     },
@@ -42,6 +42,7 @@ describe.each(languages)('in %s', (language) => {
     {
       code: 'replace-level',
       name: 'Some',
+      isLowest: false,
       use: { ratings: 1, outcomes: 0 },
       replacements: [],
       answer: vi.fn(),
@@ -202,26 +203,74 @@ describe('changing levels', () => {
     describeQuestion(
       {
         code: 'move-level',
-        name: 'Some',
-        rankChanges: { ratings, outcomes },
+        moves: [
+          { name: 'Some', from: 1, to: 0 },
+          { name: 'None', from: 0, to: 1 },
+        ],
+        use: { ratings, outcomes },
         newOnLowest: low,
         answer: vi.fn(),
       },
       translations[language].dialogs,
     ).paragraphs;
 
-  it('tells what gets another number by moving', () => {
-    expect(describeMove('nl', 3, 1, 1)[0]).toBe(
-      'Het verplaatsen van “Some” heeft gevolgen voor 3 inschattingen en 1 leeruitkomst.',
-    );
-    expect(describeMove('en', 1, 0, 0)[0]).toBe('Moving “Some” affects 1 rating.');
+  it.each([
+    ['nl', '“Some” gaat van 1 naar 0.', '“None” gaat van 0 naar 1.'],
+    ['en', '“Some” goes from 1 to 0.', '“None” goes from 0 to 1.'],
+  ] as const)('tells in %s which number every level gets', (language, first, second) => {
+    expect(describeMove(language, 3, 1, 1).slice(0, 2)).toEqual([first, second]);
   });
+
+  it.each([
+    [
+      'nl',
+      3,
+      2,
+      'Deze niveaus zijn gekozen bij 3 inschattingen en 2 leeruitkomsten. Die houden hun niveau, maar krijgen een ander nummer. Daardoor kunnen gaps veranderen.',
+    ],
+    [
+      'nl',
+      1,
+      0,
+      'Deze niveaus zijn gekozen bij 1 inschatting. Die houdt hetzelfde niveau, maar krijgt een ander nummer. Daardoor kunnen gaps veranderen.',
+    ],
+    // Without ratings there are no gaps that can change.
+    [
+      'nl',
+      0,
+      1,
+      'Deze niveaus zijn gekozen bij 1 leeruitkomst. Die houdt hetzelfde niveau, maar krijgt een ander nummer.',
+    ],
+    [
+      'en',
+      3,
+      2,
+      'These levels are used by 3 ratings and 2 learning outcomes. Those keep their level, but get another number. This can change gaps.',
+    ],
+    [
+      'en',
+      1,
+      0,
+      'These levels are used by 1 rating. It keeps its level, but gets another number. This can change gaps.',
+    ],
+    [
+      'en',
+      0,
+      2,
+      'These levels are used by 2 learning outcomes. Those keep their level, but get another number.',
+    ],
+  ] as const)(
+    'tells in %s what changes for %i ratings and %i outcomes',
+    (language, ratings, outcomes, text) => {
+      expect(describeMove(language, ratings, outcomes, 0)[2]).toBe(text);
+    },
+  );
 
   it.each(languages)('mentions the lowest level in %s only when that matters', (language) => {
     const { undo } = translations[language].actions;
     expect(describeMove(language, 1, 1, 1)).toContain(lowest[language].one);
     expect(describeMove(language, 1, 2, 2)).toContain(lowest[language].two);
-    expect(describeMove(language, 1, 2, 0)).toHaveLength(3);
+    expect(describeMove(language, 1, 2, 0)).toHaveLength(4);
     expect(describeMove(language, 1, 2, 0).at(-1)).toContain(undo);
   });
 
@@ -242,11 +291,13 @@ describe('changing levels', () => {
     language: 'nl' | 'en',
     newOnLowest: [number, number],
     answer: Extract<Question, { code: 'replace-level' }>['answer'] = vi.fn(),
+    isLowest = false,
   ) =>
     describeQuestion(
       {
         code: 'replace-level',
         name: 'Some',
+        isLowest,
         use: { ratings: 3, outcomes: 1 },
         replacements: bakery.levels.flatMap((level, rank) =>
           level.id === ids.some
@@ -281,6 +332,14 @@ describe('changing levels', () => {
     expect(choice?.describe('')).toBeUndefined();
     expect(choice?.describe(ids.none)).toBe(lowest[language].two);
     expect(choice?.describe(ids.all)).toBe(noneOnLowest);
+  });
+
+  it.each([
+    ['nl', 'Zonder dit niveau wordt het niveau erboven het laagste.'],
+    ['en', 'Without this level, the level above it becomes the lowest.'],
+  ] as const)('tells in %s which level becomes the lowest, if that changes', (language, text) => {
+    expect(describeReplacing(language, [1, 1], vi.fn(), true).paragraphs).toContain(text);
+    expect(describeReplacing(language, [1, 1], vi.fn(), false).paragraphs).not.toContain(text);
   });
 
   it('says nothing about the lowest level when no replacement matters for it', () => {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { bakery, deepFreeze, ids, open } from '../core/fixtures/bakery';
+import { createScale, levelId } from '../core/fixtures/scale';
 import { addLevel, moveLevel, removeLevel } from '../core/level-operations';
 import type { OperationResult } from '../core/operation';
 import { setRating } from '../core/role-operations';
@@ -51,8 +52,11 @@ describe('moving', () => {
     const moving = changes.moveLevel(ids.none, 1);
     const question = await findQuestion(conversation, 'move-level');
     expect(question).toMatchObject({
-      name: 'None',
-      rankChanges: { ratings: 4, outcomes: 2 },
+      moves: [
+        { name: 'None', from: 0, to: 1 },
+        { name: 'Some', from: 1, to: 0 },
+      ],
+      use: { ratings: 4, outcomes: 2 },
       newOnLowest: 2,
     });
     expect(document.map).toBe(withExtra);
@@ -66,12 +70,43 @@ describe('moving', () => {
   it('asks also when nothing ends up on the lowest level', async () => {
     const moving = changes.moveLevel(ids.all, 2);
     const question = await findQuestion(conversation, 'move-level');
-    expect(question).toMatchObject({ rankChanges: { ratings: 1, outcomes: 1 }, newOnLowest: 0 });
+    expect(question).toMatchObject({ use: { ratings: 1, outcomes: 1 }, newOnLowest: 0 });
     question.answer('cancel');
     expect(await moving).toBe('kept');
     expect(document.map).toBe(withExtra);
     expect(document.canUndo).toBe(false);
   });
+
+  it.each([
+    [
+      ids.none,
+      2,
+      [
+        ['None', 0, 2],
+        ['Some', 1, 0],
+        ['Extra', 2, 1],
+      ],
+    ],
+    [
+      ids.all,
+      0,
+      [
+        ['All', 3, 0],
+        ['None', 0, 1],
+        ['Some', 1, 2],
+        ['Extra', 2, 3],
+      ],
+    ],
+  ])(
+    'lists every level with another rank, first the one that moves: %s',
+    async (id, to, expected) => {
+      const moving = changes.moveLevel(id, to);
+      const question = await findQuestion(conversation, 'move-level');
+      expect(question.moves.map((move) => [move.name, move.from, move.to])).toEqual(expected);
+      question.answer('cancel');
+      await moving;
+    },
+  );
 
   it('does nothing when the level is there already', async () => {
     expect(await changes.moveLevel(ids.none, 0)).toBe('kept');
@@ -107,6 +142,7 @@ describe('removing', () => {
     const [none, , extra, all] = withExtra.levels;
     expect(question).toMatchObject({
       name: 'Some',
+      isLowest: false,
       use: { ratings: 3, outcomes: 2 },
       replacements: [
         { level: none, rank: 0, newOnLowest: 2 },
@@ -131,6 +167,23 @@ describe('removing', () => {
     question.answer('cancel');
     expect(await removing).toBe('kept');
     expect(document.map).toBe(withExtra);
+  });
+
+  it('tells that the level above it becomes the lowest, also with a replacement above that', async () => {
+    // Nothing goes to the level above it, and still the learning outcome there ends up lowest.
+    const scale = createScale(3, [{ current: 0, desired: null, outcomes: [['Bakes', 1]] }]);
+    document.replace(scale, 'saved');
+    const removing = changes.removeLevel(levelId(0));
+    const question = await findQuestion(conversation, 'replace-level');
+    expect(question).toMatchObject({ isLowest: true, use: { ratings: 1, outcomes: 0 } });
+    expect(question.replacements).toMatchObject([
+      { rank: 1, newOnLowest: 1 },
+      { rank: 2, newOnLowest: 1 },
+    ]);
+    question.answer({ replacementId: levelId(2) });
+    expect(await removing).toBe('changed');
+    expect(listLevelIds()).toEqual([levelId(1), levelId(2)]);
+    expectOneStep(scale);
   });
 
   it('asks without a replacement when only the lowest level becomes another one', async () => {

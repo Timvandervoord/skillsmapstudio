@@ -12,6 +12,13 @@ export interface Replacement extends RankedLevel {
   newOnLowest: number;
 }
 
+/** A level that gets another rank. */
+export interface LevelMove {
+  name: string;
+  from: number;
+  to: number;
+}
+
 /** `answer` continues the action that asked. The answer has to follow a click or key press. */
 export type Question =
   /**
@@ -67,8 +74,10 @@ export type Question =
   /** Ratings or learning outcomes get another rank, because their level or one that makes room moves. */
   | {
       code: 'move-level';
-      name: string;
-      rankChanges: UseCount;
+      /** Every level that gets another rank, first the one that the user moves. */
+      moves: readonly LevelMove[];
+      /** What has one of these levels. */
+      use: UseCount;
       /** How many learning outcomes end up on the lowest level and were not there yet. */
       newOnLowest: number;
       answer: (choice: 'move' | 'cancel') => void;
@@ -84,6 +93,8 @@ export type Question =
   | {
       code: 'replace-level';
       name: string;
+      /** Whether the level above it becomes the lowest. */
+      isLowest: boolean;
       use: UseCount;
       /** From low to high, with the rank that they have now. */
       replacements: readonly Replacement[];

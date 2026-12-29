@@ -16,17 +16,22 @@
     value: string;
     /** What the text belongs to. */
     item: RefusedItem;
-    multiline?: boolean;
+    /**
+     * - `one`: no line ends, although a long text wraps.
+     * - `growing`: starts with the height of one line.
+     * - `several`: always has room for more.
+     */
+    lines?: 'one' | 'growing' | 'several';
     change: (map: SkillsMap, text: string) => OperationResult;
   }
 
-  let { document, id, label, value, item, multiline = false, change }: Props = $props();
+  let { document, id, label, value, item, lines = 'one', change }: Props = $props();
 
   const refused = $derived(document.findRefusedText(id));
 
   function handleInput({ currentTarget }: { currentTarget: HTMLTextAreaElement }): void {
     // A pasted text can have more lines.
-    const text = multiline ? currentTarget.value : currentTarget.value.replaceAll('\n', ' ');
+    const text = lines === 'one' ? currentTarget.value.replaceAll('\n', ' ') : currentTarget.value;
     if (text !== currentTarget.value) {
       const { selectionStart, selectionEnd } = currentTarget;
       currentTarget.value = text;
@@ -37,7 +42,7 @@
 
   function preventNewLine(event: KeyboardEvent): void {
     // Enter also accepts a suggestion while someone writes with an input method.
-    if (!multiline && event.key === 'Enter' && !event.isComposing) event.preventDefault();
+    if (lines === 'one' && event.key === 'Enter' && !event.isComposing) event.preventDefault();
   }
 
   function leave({ currentTarget }: { currentTarget: HTMLTextAreaElement }): void {
@@ -59,8 +64,8 @@
   <!-- Never an input, because that would leave out the line ends of a text from a file. -->
   <textarea
     {id}
-    class={['text-field', { multiline }]}
-    rows={multiline ? 3 : 1}
+    class={['text-field', lines]}
+    rows={lines === 'several' ? 3 : 1}
     value={refused?.text ?? value}
     aria-invalid={refused ? 'true' : undefined}
     aria-describedby="{id}-refusal"
@@ -85,11 +90,20 @@
     display: block;
     /* Grows along with the text, in browsers that can do that */
     field-sizing: content;
+    /* One line stands in the middle, also where a finger needs a higher field */
+    padding-block: max(var(--space-1), (var(--control-size) - 1lh) / 2 - 1px);
     resize: none;
   }
 
-  .multiline {
+  .several {
     min-height: calc(3lh + var(--space-4));
     resize: vertical;
+  }
+
+  @supports not (field-sizing: content) {
+    .growing {
+      min-height: calc(3lh + var(--space-4));
+      resize: vertical;
+    }
   }
 </style>

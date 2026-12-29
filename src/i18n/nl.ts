@@ -68,6 +68,36 @@ export const nl: Texts = {
     of: 'van',
     removed: 'is verwijderd. Aantal skills:',
   },
+  levelList: {
+    intro: 'Een niveau zegt hoe goed iemand een skill beheerst, van laag (0) naar hoog.',
+    level: 'Niveau',
+    name: 'Naam',
+    taskDescription: 'Kenmerken taak of handeling',
+    personDescription: 'Typering persoon',
+    moveUp: 'Omhoog',
+    moveDown: 'Omlaag',
+    remove: 'Verwijderen',
+    newName: 'Nieuw niveau',
+    place: 'Plek',
+    add: 'Toevoegen',
+    newPlace: {
+      top: 'Bovenaan, boven',
+      between: 'Tussen',
+      and: 'en',
+      bottom: 'Onderaan, onder',
+      lowest: 'Het nieuwe niveau wordt het laagste.',
+      higherNumber: {
+        one: 'niveau krijgt een hoger nummer.',
+        other: 'niveaus krijgen een hoger nummer.',
+      },
+      effect:
+        'Inschattingen houden hun niveau. Gaps groeien een stap als het nieuwe niveau tussen het huidige en het gewenste niveau komt.',
+    },
+    added: 'is toegevoegd met nummer',
+    moved: 'heeft nu nummer',
+    removed: 'is verwijderd.',
+    count: 'Aantal niveaus:',
+  },
   specification: {
     label: 'Specificatie',
     edit: 'Bewerken',
@@ -117,6 +147,7 @@ export const nl: Texts = {
     nameTooLong: `Dit is te lang. Een naam of titel mag maximaal ${limits.nameLength} tekens hebben.`,
     textTooLong: `Dit is te lang. Deze tekst mag maximaal ${limits.textLength} tekens hebben.`,
     tooMany: {
+      level: `Een mapping mag maximaal ${limits.levels} niveaus hebben. Verwijder er eerst een om een ander toe te voegen.`,
       skill: `Een mapping mag maximaal ${limits.skills} skills hebben. Verwijder er eerst een om een andere toe te voegen.`,
       outcome: `Een skill mag maximaal ${limits.outcomesPerSkill} leeruitkomsten hebben. Verwijder er eerst een om een andere toe te voegen.`,
       row: `Een leeruitkomst mag maximaal ${limits.rowsPerOutcome} regels hebben. Verwijder er eerst een om een andere toe te voegen.`,
@@ -128,7 +159,7 @@ export const nl: Texts = {
     lowestLevel:
       'Een leeruitkomst op het laagste niveau kan nooit ontbreken. Kies daarom een hoger niveau.',
     levelInUse: 'Dit niveau is in gebruik. Kies eerst een niveau dat ervoor in de plaats komt.',
-    busy: 'Er is niets verwijderd, omdat er nog een andere actie loopt, zoals opslaan. Probeer het zo opnieuw.',
+    busy: 'Er is niets veranderd, omdat er nog een andere actie loopt, zoals opslaan. Probeer het zo opnieuw.',
   },
   broken: {
     heading: 'Dit onderdeel kan niet worden getoond',
@@ -225,16 +256,21 @@ export const nl: Texts = {
     },
     moveLevel: {
       heading: 'Wil je dit niveau verplaatsen?',
-      moving: 'Het verplaatsen van',
-      affects: 'heeft gevolgen voor',
-      effect:
-        'Het niveau dat daar is gekozen, blijft hetzelfde maar krijgt een ander nummer. Daardoor kunnen gaps veranderen.',
+      goes: 'gaat van',
+      to: 'naar',
+      used: 'Deze niveaus zijn gekozen bij',
+      keeps: {
+        one: 'Die houdt hetzelfde niveau, maar krijgt een ander nummer.',
+        other: 'Die houden hun niveau, maar krijgen een ander nummer.',
+      },
+      gaps: 'Daardoor kunnen gaps veranderen.',
       move: 'Verplaatsen',
     },
     removeLevel: {
       heading: 'Wil je dit niveau verwijderen?',
       unused: 'is niet in gebruik, maar zonder dit niveau wordt het niveau erboven het laagste.',
       used: 'is in gebruik bij',
+      nextLowest: 'Zonder dit niveau wordt het niveau erboven het laagste.',
       replace: 'Kies het niveau dat ervoor in de plaats komt. Alles gaat daarheen.',
       replacement: 'Vervangend niveau',
       choose: 'Kies een niveau',
@@ -391,8 +427,6 @@ export const nl: Texts = {
     },
     levels: {
       name: 'Niveaus',
-      empty: 'Nog geen niveaus. Hier komen de niveaus te staan, van hoog naar laag.',
-      kept: 'De niveaus staan in deze mapping en blijven erin als je opslaat.',
     },
   },
 };

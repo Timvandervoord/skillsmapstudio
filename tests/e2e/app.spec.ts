@@ -400,8 +400,9 @@ for (const { locale, language, sections } of languages) {
         await menuButton(page).click();
         await expect(languageButton(page, 'EN')).toBeVisible();
         const targets = await page.getByRole('button').or(page.getByRole('link')).all();
-        // The menu button, 5 actions, 5 sections, and 7 items and 2 languages in the menu
-        expect(targets).toHaveLength(20);
+        // The menu button, 5 actions, 5 sections, and 7 items and 2 languages in the menu. The last
+        // section has a button to add a level, and 3 buttons for each of the 6 standard levels.
+        expect(targets).toHaveLength(20 + 1 + 3 * 6);
         for (const link of await dock(page).getByRole('link').all()) {
           expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(Math.max(smallest, 40));
         }

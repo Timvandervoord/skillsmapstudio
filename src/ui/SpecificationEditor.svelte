@@ -65,7 +65,7 @@
     label={texts.description}
     value={skill.description}
     item="skill"
-    multiline
+    lines="several"
     change={(current, description) => updateSkill(current, skill.id, { description })}
   />
 </div>

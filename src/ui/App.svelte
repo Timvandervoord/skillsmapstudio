@@ -1,11 +1,11 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
-  import type { Skill } from '../core/schema';
   import { createAutosaveStore } from '../platform/autosave-store';
   import { createFileStore } from '../platform/create-file-store';
   import { claimTabSlot } from '../platform/tab-slot';
   import { watchPage } from '../state/page-events';
+  import { listFromHigh } from '../state/level-list';
   import { findSection } from '../state/section';
   import { Session } from '../state/session.svelte';
   import Actions from './Actions.svelte';
@@ -13,7 +13,7 @@
   import Dialog from './Dialog.svelte';
   import Dock from './Dock.svelte';
   import { createDocumentTexts } from './document-texts';
-  import { focusAfterSkill, focusFirst } from './focus';
+  import { createFocusKeeper, focusAfterLevel, focusAfterSkill, focusFirst } from './focus';
   import Logo from './Logo.svelte';
   import Menu from './Menu.svelte';
   import Notices from './Notices.svelte';
@@ -41,19 +41,18 @@
   /** Whether the panel lies on top of the sheet, so that nobody can use the sheet. */
   const isCovered = $derived(panel.skill !== undefined && !hasRoomForPanel.current);
 
-  // Undo and redo can take away the skill with the focus, in the list or in the panel. This runs
-  // before the page changes.
-  let knownSkills: readonly Skill[] = [];
-  $effect.pre(() => {
-    const skills = map?.skills ?? [];
-    const position = knownSkills.findIndex(
-      ({ id }) =>
-        id === document.activeElement?.closest('[data-skill]')?.getAttribute('data-skill'),
-    );
-    const skill = knownSkills[position];
-    knownSkills = skills;
-    if (skill && !skills.some(({ id }) => id === skill.id)) void focusAfterSkill(skills, position);
+  // Undo and redo can take away the skill or level with the focus, in a list or in the panel. This
+  // runs before the page changes.
+  const skills = $derived(map?.skills ?? []);
+  const levels = $derived(listFromHigh(map?.levels ?? []));
+  const keepSkillFocus = createFocusKeeper('skill', (position) => {
+    void focusAfterSkill(skills, position);
   });
+  const keepLevelFocus = createFocusKeeper('level', (position) => {
+    void focusAfterLevel(levels, position);
+  });
+  $effect.pre(() => keepSkillFocus(skills.map(({ id }) => id)));
+  $effect.pre(() => keepLevelFocus(levels.map(({ level }) => level.id)));
 
   /** Closes the panel if it lies on top of the part that the user asks for. */
   function uncoverSheet(): void {

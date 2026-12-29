@@ -8,7 +8,7 @@ import {
 import type { Id, Level, SkillsMap } from '../core/schema';
 import { getRank } from '../core/skills-map';
 import { askFirst, changeDocument, type ConfirmedResult } from './ask-first';
-import type { Conversation, Replacement } from './conversation.svelte';
+import type { Conversation, LevelMove, Replacement } from './conversation.svelte';
 import type { OpenDocument } from './open-document.svelte';
 
 /** Moves and removes levels. Asks first when ratings or learning outcomes change along with them. */
@@ -24,8 +24,7 @@ export class LevelChanges {
   /** @param rank the rank after moving */
   async moveLevel(levelId: Id, rank: number): Promise<ConfirmedResult> {
     const { map } = this.#document;
-    const level = findLevel(map, levelId);
-    if (!map || !level || getRank(map, levelId) === rank) return 'kept';
+    if (!map || !findLevel(map, levelId) || getRank(map, levelId) === rank) return 'kept';
     const moved = moveLevel(map, levelId, rank);
     if (!moved.ok) return moved;
 
@@ -36,13 +35,13 @@ export class LevelChanges {
         ? changeDocument(this.#document, (latest) => moveLevel(latest, levelId, rank))
         : 'kept';
     };
-    const rankChanges = countRankChanges(map, levelId, rank);
-    if (rankChanges.ratings + rankChanges.outcomes === 0) return move();
-    const { name } = level;
+    const use = countRankChanges(map, levelId, rank);
+    if (use.ratings + use.outcomes === 0) return move();
+    const moves = listMoves(map, moved.map, levelId);
     const newOnLowest = countNewOnLowestLevel(map, moved.map);
     return askFirst(
       this.#conversation,
-      (answer) => ({ code: 'move-level', name, rankChanges, newOnLowest, answer }),
+      (answer) => ({ code: 'move-level', moves, use, newOnLowest, answer }),
       move,
     );
   }
@@ -68,10 +67,11 @@ export class LevelChanges {
     if (removed.error.code !== 'level-in-use') return removed;
 
     const use = countLevelUse(map, levelId);
+    const isLowest = getRank(map, levelId) === 0;
     const replacements = listReplacements(map, levelId);
     return askFirst(
       this.#conversation,
-      (answer) => ({ code: 'replace-level', name, use, replacements, answer }),
+      (answer) => ({ code: 'replace-level', name, isLowest, use, replacements, answer }),
       ({ replacementId }: { replacementId: Id }) => this.#remove(levelId, replacementId),
     );
   }
@@ -88,6 +88,17 @@ export class LevelChanges {
 
 function findLevel(map: SkillsMap | undefined, levelId: Id): Level | undefined {
   return map?.levels.find(({ id }) => id === levelId);
+}
+
+/** Lists the levels with another rank from low to high, but the one that the user moves comes first. */
+function listMoves(before: SkillsMap, after: SkillsMap, levelId: Id): LevelMove[] {
+  const moves = before.levels
+    .map(({ id, name }, from) => ({ id, name, from, to: getRank(after, id) }))
+    .filter(({ from, to }) => from !== to);
+  return [
+    ...moves.filter(({ id }) => id === levelId),
+    ...moves.filter(({ id }) => id !== levelId),
+  ].map(({ name, from, to }) => ({ name, from, to }));
 }
 
 function listReplacements(map: SkillsMap, levelId: Id): Replacement[] {

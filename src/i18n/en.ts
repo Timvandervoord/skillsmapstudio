@@ -102,6 +102,39 @@ export const en = {
     of: 'of',
     removed: 'was removed. Number of skills:',
   },
+  levelList: {
+    intro: 'A level tells how well someone masters a skill, from low (0) to high.',
+    level: 'Level',
+    name: 'Name',
+    taskDescription: 'Characteristics of the task',
+    personDescription: 'Typical profile',
+    moveUp: 'Move up',
+    moveDown: 'Move down',
+    remove: 'Remove',
+    newName: 'New level',
+    place: 'Place',
+    add: 'Add',
+    newPlace: {
+      // The numbers and names of the levels around the place come after and between these.
+      top: 'At the top, above',
+      between: 'Between',
+      and: 'and',
+      bottom: 'At the bottom, below',
+      lowest: 'The new level becomes the lowest.',
+      /** These follow a number. */
+      higherNumber: {
+        one: 'level gets a higher number.',
+        other: 'levels get a higher number.',
+      },
+      effect:
+        'Ratings keep their level. Gaps grow by one step if the new level comes between the current and the desired level.',
+    },
+    // These follow the name of the level. A number comes after the first two and after the last.
+    added: 'was added with number',
+    moved: 'now has number',
+    removed: 'was removed.',
+    count: 'Number of levels:',
+  },
   /** The panel with everything about one skill. */
   specification: {
     label: 'Specification',
@@ -153,6 +186,7 @@ export const en = {
     nameTooLong: `This is too long. A name or title can have at most ${limits.nameLength} characters.`,
     textTooLong: `This is too long. This text can have at most ${limits.textLength} characters.`,
     tooMany: {
+      level: `A mapping can have at most ${limits.levels} levels. Remove one first to add another.`,
       skill: `A mapping can have at most ${limits.skills} skills. Remove one first to add another.`,
       outcome: `A skill can have at most ${limits.outcomesPerSkill} learning outcomes. Remove one first to add another.`,
       row: `A learning outcome can have at most ${limits.rowsPerOutcome} rows. Remove one first to add another.`,
@@ -164,7 +198,7 @@ export const en = {
     lowestLevel:
       'A learning outcome on the lowest level could never be missing. Choose a higher level.',
     levelInUse: 'This level is in use. First choose a level that takes its place.',
-    busy: 'Nothing was removed, because another action is still running, such as saving. Try again in a moment.',
+    busy: 'Nothing was changed, because another action is still running, such as saving. Try again in a moment.',
   },
   broken: {
     heading: 'This part cannot be shown',
@@ -262,11 +296,16 @@ export const en = {
     },
     moveLevel: {
       heading: 'Move this level?',
-      // The name of the level comes between these, and numbers come after them.
-      moving: 'Moving',
-      affects: 'affects',
-      effect:
-        'The level chosen there stays the same but gets another number. This can change gaps.',
+      // The name of a level comes before the first, and a number after both.
+      goes: 'goes from',
+      to: 'to',
+      // Numbers of ratings and learning outcomes come after it.
+      used: 'These levels are used by',
+      keeps: {
+        one: 'It keeps its level, but gets another number.',
+        other: 'Those keep their level, but get another number.',
+      },
+      gaps: 'This can change gaps.',
       move: 'Move',
     },
     removeLevel: {
@@ -274,6 +313,7 @@ export const en = {
       // These follow the name of the level.
       unused: 'is not in use, but without it the level above it becomes the lowest.',
       used: 'is used by',
+      nextLowest: 'Without this level, the level above it becomes the lowest.',
       replace: 'Choose the level that takes its place. Everything goes there.',
       replacement: 'Replacement level',
       choose: 'Choose a level',
@@ -401,8 +441,6 @@ export const en = {
     },
     levels: {
       name: 'Levels',
-      empty: 'No levels yet. This is where the levels will appear, from high to low.',
-      kept: 'The levels are in this mapping, and stay in it when you save.',
     },
   },
 };
