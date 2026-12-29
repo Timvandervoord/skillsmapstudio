@@ -6,7 +6,7 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 ## Status
 
-SkillsMapStudio is in development. You can describe skills and their learning outcomes, but you **cannot add roles or compare levels yet**, so it does not show skills gaps.
+SkillsMapStudio is in development. You can describe skills, set up levels and roles, and choose the current and desired level of each role for each skill. The app **does not calculate or show skills gaps yet**.
 
 What you can do now, in Dutch or English:
 
@@ -14,14 +14,15 @@ What you can do now, in Dutch or English:
 - add, rename, reorder and remove skills
 - open the specification of a skill, to read it or to edit its description and learning outcomes
 - write a learning outcome as rows for responsibility, skill and knowledge, with an example sentence for each row, and optionally give it a level
+- change the levels: a new mapping has six, from 0 to 5, and you can rename, add, reorder and remove them, with 2 to 11 levels in a mapping
+- add, rename, describe and remove roles
+- choose the current and desired level for each skill and role in a table, or leave it as not rated yet, which is not the same as level 0
 - save it as a file, open it again and make a copy
 - undo and redo up to 50 steps
 - close or reload the page and go on where you left off, because the browser keeps your work automatically
 
 What does not work yet:
 
-- adding or changing roles and ratings; if a file has them, they stay in it, but the app does not show them
-- changing the levels; a new mapping has six standard levels, from 0 to 5, and a mapping from a file keeps its own
 - the skills profile, the gap analysis and the radar chart
 - exporting, the example and the manual; their buttons are visible but disabled
 

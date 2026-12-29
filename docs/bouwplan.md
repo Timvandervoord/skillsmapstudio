@@ -87,7 +87,7 @@ Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 - Tekst als `<img src=x onerror=alert(1)>` verschijnt overal letterlijk.
 - Ongedaan maken herstelt een verwijderde skill met leeruitkomsten en inschattingen.
 
-## [ ] Mijlpaal 4: niveaus, rollen en mapping
+## [x] Mijlpaal 4: niveaus, rollen en mapping
 
 Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 

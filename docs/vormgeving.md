@@ -74,6 +74,7 @@ gebruiker. De 44 px, de marges en de rondingen staan vast in px.
   krijgt genoeg ruimte onderaan, zodat het dock nooit iets afdekt, ook niet het element met focus.
 - **Paneel rechts:** de skill-specificatie, 640 px breed. Vanaf 1280 px staat het naast het werkblad. Daaronder ligt het
   eroverheen en is het werkblad niet bereikbaar met toetsenbord of schermlezer; eilanden en dock blijven bruikbaar.
+  Vanaf 640 px begint het onder de meldingen, zodat die leesbaar blijven.
   Onder 640 px vult het de onderkant van het scherm, boven het dock.
 - **Startvenster:** gecentreerd venster met logo, korte uitleg, een blauwe knop Nieuwe mapping en witte knoppen
   voor Bestand openen en Voorbeeld bekijken.
@@ -92,4 +93,4 @@ Het logo is een eigen pictogram in de stijl van MetroMap Studio, bijvoorbeeld ee
 ## Mapping
 
 De cellen krijgen een lichte tint naar rang, met altijd nummer en naam in `#212529`. "Nog niet ingeschat" is wit
-met een streepje en een gestippelde rand.
+met een streepje en een gestippelde rand. Past een naam niet in de cel, dan wordt hij afgekapt; de tooltip toont hem helemaal.

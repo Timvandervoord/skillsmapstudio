@@ -41,15 +41,28 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes over na
 - Rollen beheer je in het onderdeel Mapping, in een uitklapbaar deel boven de matrix. Dat staat open als er nog geen rollen zijn.
   Boven de matrix, zodat je met het toetsenbord niet eerst langs alle cellen hoeft.
 - Een nieuwe rol komt achteraan. Rollen zijn in versie 1 niet te verplaatsen; het ontwerp noemt dat niet.
+- Twee rollen mogen dezelfde naam hebben, net als skills en niveaus. Dat is geaccepteerd.
 - Een rol verwijderen vraagt om bevestiging als er een omschrijving of inschattingen meegaan, en noemt de aantallen.
 
 **Matrix**
+- Boven de matrix staat een inleidende zin: wat huidig en gewenst betekenen, en dat een streepje "nog niet ingeschat" is.
 - Een echte tabel met rol- en kolomkoppen. Elke cel is een keuzelijst met een toegankelijke naam van skill, rol en soort.
 - "Nog niet ingeschat" is de eerste keuze en ziet eruit als in [vormgeving.md](../vormgeving.md): wit, streepje, gestippelde rand.
 - De tint volgt de rang ten opzichte van de hoogste rang, voor elk aantal niveaus van 2 tot en met 11.
 - De schakelaar kent huidig en gewenst, alleen huidig en alleen gewenst. De keuze is geen deel van het document.
+  Hij blijft staan zolang de pagina openstaat, ook na een bezoek aan een ander onderdeel. Gaat er een ander document open,
+  ook een kopie, dan begint de matrix weer met huidig en gewenst.
+- Elke cel toont de volledige keuze als tooltip, omdat een lange naam van een niveau niet in de cel past.
 - Een klik op een skill opent de specificatie, net als in de skillslijst.
 - Zonder skills of zonder rollen legt het onderdeel uit wat er nog nodig is.
+- De matrix scrolt in een eigen vak, omdat de kop en de eerste kolom alleen daarbinnen kunnen blijven staan.
+- Elke cel is een gewone keuzelijst en dus een Tab-stop. Direct vóór de matrix staat daarom een knop "Matrix overslaan", die
+  alleen bij focus zichtbaar is en naar het dock gaat. Pijltjestoetsen tussen cellen kunnen niet, omdat die in een gesloten
+  keuzelijst de waarde kunnen wijzigen.
+- Alle cellen staan altijd in de pagina. Bij 200 skills en 100 rollen duurt openen daardoor enkele seconden. Dat is geaccepteerd:
+  het ligt ver boven de eis van 50 bij 30, en cellen later laden zou de toegankelijkheid schaden.
+- Omschakelen tussen de weergaven duurt bij 50 skills en 30 rollen iets langer dan 100 ms. Dat is geaccepteerd: de eis geldt
+  voor een wijziging van de mapping, en omschakelen verandert de mapping niet.
 
 ## Taak A: kern en toestand
 
@@ -67,7 +80,9 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes over na
 
 ## Taak D: melding naast het paneel
 
-- Tussen 640 en 1280 px is een blijvende melding volledig leesbaar terwijl het paneel openstaat.
+- Tussen 640 en 1280 px is een blijvende melding volledig leesbaar terwijl het paneel openstaat. Het paneel begint daar onder
+  de meldingen en loopt bovenaan de pagina zo nodig door achter het dock; de pagina scrolt dan mee.
+- Onder 640 px kan het paneel een melding bedekken zolang het openstaat. Dat is geaccepteerd: na sluiten staat de melding er weer.
 
 ## Bewijs per criterium
 

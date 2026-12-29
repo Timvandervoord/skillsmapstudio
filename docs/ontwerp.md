@@ -110,7 +110,7 @@ Regels:
 - Een ontbrekende sleutel in `ratings` betekent "nog niet ingeschat". Dat is iets anders dan rang 0.
 - Elke verwijzing bestaat, elk id is uniek binnen het document.
 - De naam van een niveau, skill of rol is verplicht. Een naam zonder zichtbare tekens is leeg en dus ongeldig, in de schermen
-  en bij het openen van een bestand. Dezelfde skillnaam mag vaker voorkomen.
+  en bij het openen van een bestand. Dezelfde naam mag vaker voorkomen, ook bij niveaus en rollen [O].
 - Verwijder je een skill, dan verdwijnen ook de leeruitkomsten en inschattingen ervan.
 - Afgeleide gegevens (profiel, gap, rang) komen nooit in het bestand.
 
@@ -138,11 +138,15 @@ De teksten volgen bij het aanmaken de taal van de interface. Daarna zijn ze van 
 ### Niveaus wijzigen [T, uitwerking V]
 
 - **Hernoemen:** heeft geen verder effect.
-- **Toevoegen:** kan op elke plek. Bestaande inschattingen houden hun niveau; gaps kunnen een stap groeien.
-  Komt het niveau onder bestaande niveaus, dan legt de app dat vooraf uit, zonder bevestiging [T].
-- **Verplaatsen:** toont vooraf hoeveel inschattingen en leeruitkomsten een andere rang krijgen.
+- **Toevoegen:** kan op elke plek. Bestaande inschattingen houden hun niveau. Een gap groeit een stap als het nieuwe
+  niveau tussen het huidige en het gewenste niveau komt; anders verandert hij niet.
+  Komt het niveau onder bestaande niveaus, dan legt de app de gevolgen vooraf uit, zonder bevestiging [T].
+- **Verplaatsen:** krijgen inschattingen of leeruitkomsten daardoor een andere rang, dan toont de app vooraf hoeveel en
+  vraagt om bevestiging. Anders gebeurt het meteen [O].
 - **Verwijderen:** is het niveau in gebruik, dan kiest de gebruiker eerst een vervangend niveau. Alle
   inschattingen en leeruitkomsten gaan daarheen, in één stap die ongedaan te maken is.
+  Is het niet in gebruik, dan vraagt de app alleen om bevestiging als er leeruitkomsten op het laagste niveau
+  terechtkomen, doordat het laagste niveau verdwijnt [O].
 - Verplaatsen en verwijderen melden vooraf hoeveel leeruitkomsten op het laagste niveau terechtkomen [T].
 - Er blijven altijd minimaal 2 en maximaal 11 niveaus.
 
@@ -237,8 +241,12 @@ Plannen                   1        2           4        4
 ```
 
 Cellen zijn keuzelijsten met nummer en naam, met een keuze "nog niet ingeschat". Kleur ondersteunt het niveau,
-maar het nummer staat er altijd. Kolomkop en eerste kolom blijven staan bij scrollen. Met een schakelaar toon je
-alleen huidig of alleen gewenst.
+maar het nummer staat er altijd. De matrix scrolt in een eigen vak [O]; kolomkop en eerste kolom blijven daarin staan. Met een
+schakelaar toon je huidig en gewenst, alleen huidig of alleen gewenst. Die keuze hoort niet bij het document [O].
+
+Rollen beheer je ook hier, in een uitklapbaar deel boven de matrix: toevoegen, naam en omschrijving wijzigen, en verwijderen [O].
+Elke cel is een stop voor de Tab-toets. Daarom staat vóór de matrix een knop **Matrix overslaan**, die alleen bij focus
+zichtbaar is en naar het dock gaat [O].
 
 **Skillsprofiel:** kies een rol en huidig of gewenst. Toont het profiel, het spinnenweb van die ene lijn, en een knop Afdrukken.
 
@@ -247,8 +255,9 @@ De tabel is te sorteren op volgorde van de skills en op grootte van de gap.
 
 **Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
 
-Verplaatsen gaat met knoppen, niet met slepen. Verwijderen vraagt alleen om bevestiging als er gegevens meegaan
-of er een vervangend niveau nodig is. Een losse regel van een leeruitkomst verwijderen vraagt niets.
+Verplaatsen gaat met knoppen, niet met slepen. Verwijderen vraagt alleen om bevestiging als er gegevens meegaan,
+er een vervangend niveau nodig is of er leeruitkomsten op het laagste niveau terechtkomen. Wanneer het verplaatsen van
+een niveau om bevestiging vraagt, staat in hoofdstuk 4. Een losse regel van een leeruitkomst verwijderen vraagt niets.
 
 ## 7. Spinnenweb
 
