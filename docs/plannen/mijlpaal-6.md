@@ -32,7 +32,8 @@ gelden hier ook.
 - Een rapport is een eigen component, los van het scherm. Het bestaat alleen rond het afdrukken, zodat een grote mapping niet
   dubbel in de pagina staat. Bij het afdrukken is alleen het rapport zichtbaar.
 - Bij afdrukken met de browser ontstaat het rapport bij het event `beforeprint`. Via de knop en het menu ontstaat het vlak vóór
-  `window.print()`: Chromium pauzeert de pagina daarna, en dan kan Svelte geen nieuwe onderdelen meer maken.
+  `window.print()`: Chromium pauzeert de pagina daarna, en dan werkt Trusted Types niet meer, dat Svelte nodig heeft om
+  nieuwe onderdelen te maken.
 - Keert `window.print()` terug voordat de browser afdrukt, zoals Safari op een iPad doet, dan blijft het rapport klaarstaan tot de
   gebruiker weer iets in de app doet.
 - Afdrukken met de browser (Ctrl+P of Cmd+P) geeft bij Skillsprofiel en Gapanalyse hetzelfde rapport als de knop. Op andere

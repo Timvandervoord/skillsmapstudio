@@ -1,14 +1,12 @@
 # SkillsMapStudio
 
-SkillsMapStudio is an open source web tool in development, for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
+SkillsMapStudio is an open source web tool for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
 
 The app runs entirely in the browser. There is no server, there are no accounts and there is no tracking. It belongs to the same set of tools as MetroMap Studio.
 
 ## Status
 
-SkillsMapStudio is in development. You can describe skills, set up levels and roles, choose the current and desired level of each role for each skill, see the skills profile of a role, see the skills gaps in a table and a radar chart, and print both as a report.
-
-What you can do now, in Dutch or English:
+SkillsMapStudio is in development. What you can do now, in Dutch or English:
 
 - start a mapping and give it a title and a description
 - add, rename, reorder and remove skills
@@ -20,27 +18,31 @@ What you can do now, in Dutch or English:
 - see the skills profile of a role: its current or desired level for each skill, the learning outcomes up to that level, and a radar chart
 - compare the current with the desired level of a role, or a role with another role, and see the gap for each skill, the total gap and the missing learning outcomes
 - see the comparison in a radar chart and download it as a PNG or SVG image
-- print a skills profile or a gap report, or save it as a PDF with the print window of the browser
+- print a skills profile or a gap report, or save it as a PDF
 - save the mapping as a file, open it again and make a copy
 - undo and redo up to 50 steps
 - close or reload the page and go on where you left off, because the browser keeps your work automatically
 
 What does not work yet:
 
-- the example and the manual; their buttons are visible but disabled
+- the example and the manual: the buttons **View the example**, **Example**, **Manual** and **Help** are visible but disabled
 
-## Reading the gap analysis
+## Reading the skills profile and the gap analysis
 
-- **Not rated is not level 0.** If one of the two sides has no rating, the gap of that skill is not known. It does not count in the total gap, and the line in the radar chart is interrupted there.
+- **Not rated is not level 0.** The line in the radar chart is interrupted at a skill without a rating. In the gap analysis, the gap of a skill is not known if one of the two sides has no rating, and the skill does not count in the total gap.
 - **Higher than needed is not a gap.** It counts as 0 and does not make up for a gap in another skill.
-- **The radar chart needs at least 3 skills.** With fewer, you still get the table.
-- **You can leave skills out of the radar chart.** The table and the total gap are always about all skills.
+- **Learning outcomes without a level are listed separately.** Without a level, the app cannot tell whether they belong to the profile or to the gap.
+- **The radar chart needs at least 3 skills.** With fewer, you still get the list or the table.
+- **You can leave skills out of the radar chart.** Your choice applies to both radar charts. The list, the table and the total gap are always about all skills.
 
 ## Printing and exporting
 
-- **Export**, at the top, has everything together: the skills profile, the gap report, and the radar chart of the gap analysis as PNG or SVG. It uses what you chose under **Skills profile** and **Gap analysis**, and shows those choices.
-- **The print button of the browser** prints the same report when **Skills profile** or **Gap analysis** is open. Elsewhere it prints what is on the sheet, where a table with many roles can be too wide for the paper.
-- **A report is always complete.** It has every skill, also when you folded one on the screen, and says which ones are not rated.
+- **Print**, under **Skills profile** and **Gap analysis**, prints a report of what you chose there. To make a PDF, choose to save as PDF in the print window of the browser.
+- **Download PNG** and **Download SVG**, under **Gap analysis**, save the radar chart as an image.
+- **Export**, at the top, has all of this together: **Print skills profile**, **Print gap report**, **Radar chart as PNG** and **Radar chart as SVG**. It uses the choices you made under **Skills profile** and **Gap analysis**, and shows them. The images are of the radar chart of the gap analysis.
+- **Printing with the browser itself**, such as with Ctrl+P or Cmd+P, gives the same report as **Print** if there is one for the part that is open. Otherwise it prints that part as you see it, without the buttons. A table with many roles can then be too wide for the paper.
+- **Folding does not change a report.** Learning outcomes that you folded on the screen are still on paper. Skills that are not rated are in the report too, and it says so.
+- **Only the gap report has a radar chart.** It leaves out the skills that you left out on the screen.
 
 ## Where your work is
 
@@ -94,8 +96,8 @@ After that, `npm run verify` runs every check. The workflow in `.github/workflow
 
 ```
 src/core/       data model, calculations, layout of the radar chart and file format, in pure TypeScript
-src/platform/   access to the browser: files, images, storage and the check for other tabs
-src/state/      the open mapping, undo and redo, saving and opening, choices in the gap analysis
+src/platform/   access to the browser: files, images, printing, storage and the check for other tabs
+src/state/      the open mapping, undo and redo, saving and opening, choices for the results, reports
 src/ui/         Svelte components
 src/i18n/       texts in Dutch and English
 scripts/        build plugin and repository checks

@@ -119,7 +119,7 @@ Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 - In zwart-wit zijn beide lijnen nog te onderscheiden.
 - PNG en SVG openen los van de app en zien er gelijk uit. Bekijk ze zelf.
 
-## [ ] Mijlpaal 6: skillsprofiel en rapporten
+## [x] Mijlpaal 6: skillsprofiel en rapporten
 
 Ontwerp: 5 (Skillsprofiel), 6 (Skillsprofiel), 9.
 
@@ -151,6 +151,9 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
   - Terugkomen uit een ander programma laat de matrix niet verspringen.
   - Velden die niet meegroeien, zijn groter te slepen en hun tekst is leesbaar.
   - PNG en SVG van het spinnenweb downloaden, en beide openen in een tekstverwerker en een presentatieprogramma.
+  - Afdrukken met het echte afdrukvenster in Chrome, Safari en Firefox: beide rapporten via de knop, via Exporteren vanaf een ander
+    onderdeel, en met Ctrl+P of Cmd+P. Ook op een iPad of iPhone, want daar gaat de app verder voordat het afdrukken begint; dat is
+    alleen met een nagebootste browser getest. Let ook op de voorgestelde bestandsnaam.
   - Een inschatting wissen met alleen het toetsenbord, en de matrix en het paneel op een echt aanraakscherm.
 
 **Klaar als:**

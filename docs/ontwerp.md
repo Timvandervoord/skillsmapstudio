@@ -319,7 +319,7 @@ De browser maakt de PDF via Afdrukken, met eigen afdrukstijlen voor A4. Er is ge
 
 - **Skillsprofiel:** titel, rol, soort inschatting, datum, per skill het niveau en de leeruitkomsten [T].
 - **Gaprapport:** titel, van en naar, datum, spinnenweb, gaptabel met totaal en aantal niet ingeschat, daarna per
-  skill de ontbrekende leeruitkomsten en die zonder niveau [T].
+  skill met een gap de ontbrekende leeruitkomsten en die zonder niveau [T].
 - Knoppen en navigatie zijn onzichtbaar, tabelkoppen herhalen per pagina, een leeruitkomst breekt niet halverwege af.
 - Leeruitkomsten staan als tabel met R/V/K-regels.
 
@@ -327,7 +327,7 @@ De browser maakt de PDF via Afdrukken, met eigen afdrukstijlen voor A4. Er is ge
 
 ```
 src/core/      Pure TypeScript: model, schema, rekenregels, meetkunde, migraties. Geen Svelte, DOM of opslag.
-src/platform/  Browser: bestanden, IndexedDB, tabbladslot, PNG-export. Achter interfaces.
+src/platform/  Browser: bestanden, IndexedDB, tabbladslot, export van PNG en SVG, afdrukken. Achter interfaces.
 src/state/     Toestand van de app: document, geschiedenis, bewaarstatus.
 src/ui/        Svelte-componenten.
 src/i18n/      nl en en.

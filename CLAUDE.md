@@ -4,7 +4,7 @@ Publieke open source webtool om voor elk vakgebied skillsmappings te maken en sk
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
 hoort bij dezelfde toolset als MetroMap Studio.
 
-**Status: mijlpaal 0 tot en met 5 zijn klaar. Volgende stap: mijlpaal 6.**
+**Status: mijlpaal 0 tot en met 6 zijn klaar. Volgende stap: mijlpaal 7.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`
@@ -65,8 +65,8 @@ npm run verify      # check:public, formaatcontrole, typecheck, lint, unit, buil
 
 ```
 src/core/       pure TypeScript: model, schema, rekenregels, meetkunde, migraties
-src/platform/   bestanden, IndexedDB, tabbladslot, export
-src/state/      document, geschiedenis, bewaarstatus
+src/platform/   bestanden, IndexedDB, tabbladslot, export, afdrukken
+src/state/      document, geschiedenis, bewaarstatus, keuzes per scherm, rapporten
 src/ui/         Svelte-componenten
 src/i18n/       nl.ts, en.ts
 tests/e2e/      Playwright; unittests staan naast de code als *.test.ts

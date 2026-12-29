@@ -30,12 +30,12 @@ export class ReportPrinting {
     this.#printPage = printPage;
   }
 
-  /** What has to be on paper now, or nothing when that is the sheet. */
+  /** The report that has to be in the page now. Without one, the browser prints the sheet. */
   get report(): Report | undefined {
     return this.#report;
   }
 
-  /** Tells why there is nothing to report, or gives nothing when there is. */
+  /** Tells why there is nothing to report. Gives nothing when there is, and also without a document. */
   findObstacle(report: Report): GapObstacle | undefined {
     const { map } = this.#document;
     if (!map) return undefined;
@@ -63,7 +63,10 @@ export class ReportPrinting {
     if (this.#hasStarted) this.forget();
   }
 
-  /** Call this when the browser starts to print, also when the user did not ask the app for it. */
+  /**
+   * Call this when the browser starts to print, also when the user did not ask the app for it. For
+   * a section without a report, or with nothing to report, the browser prints the sheet.
+   */
   start(section: Section): void {
     this.#hasStarted = true;
     const report = this.#requested ?? section;

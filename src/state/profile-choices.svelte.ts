@@ -33,7 +33,10 @@ export class ProfileChoices {
     return this.#profile;
   }
 
-  /** The skills in the chart, on the side that belongs to the kind of rating. */
+  /**
+   * The skills in the chart, on the side that belongs to the kind of rating. Empty when there are no
+   * roles.
+   */
   get visibleSkills(): readonly AxisRatings[] {
     return this.#visibleSkills;
   }

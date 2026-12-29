@@ -106,7 +106,10 @@ export const profileChartSides = {
   desired: 'to',
 } as const satisfies Record<RatingSide, 'from' | 'to'>;
 
-/** Makes a chart with one side out of a profile. */
+/**
+ * Turns a profile into the ratings for a chart with one side. A skill without a rating stays in the
+ * list, so that the line has a gap there.
+ */
 export function listProfileRatings({ side, skills }: SkillsProfile): AxisRatings[] {
   return skills.map(({ skill, level }) => ({
     skill,

@@ -31,7 +31,7 @@ export class ChartExport {
     this.#getTexts = getTexts;
   }
 
-  /** Why there is no chart to save, or nothing when there is one. */
+  /** Why there is no chart to save. Nothing when there is one, and also without a document. */
   get obstacle(): ChartObstacle | undefined {
     const { document, gapChoices, chartChoices } = this.#source;
     if (!document.map) return undefined;

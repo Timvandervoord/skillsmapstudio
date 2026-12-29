@@ -4,7 +4,8 @@ import type { OpenDocument } from './open-document.svelte';
 
 /**
  * Which skills the user leaves out of the chart. The gap analysis and the profile share this. Never
- * part of the document.
+ * part of the document. It keeps what is hidden, not what is visible, so that a new skill is in the
+ * chart.
  */
 export class ChartChoices {
   /** Can contain skills that do not exist any more, which may come back with undo. */
@@ -26,7 +27,7 @@ export class ChartChoices {
     return this.#skillIds.length < minimumAxes ? 'too-few-skills' : 'too-many-hidden';
   }
 
-  /** Whether the chart is easier to read with less skills. */
+  /** Whether the chart is easier to read with fewer skills. */
   get isCrowded(): boolean {
     return this.#visibleCount > maximumAxesWithHorizontalNames;
   }
