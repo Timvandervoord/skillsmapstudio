@@ -19,6 +19,10 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling. De keuzes uit de 
 **Uitkomst**
 - Volgorde: totalen, spinnenweb, tabel, ontbrekende leeruitkomsten.
 - De tabel toont per skill beide niveaus met nummer en naam, de gap en de status in woorden. Niet ingeschat toont geen 0.
+- De kolommen zijn Skill, Gap, Van, Naar en Status, zodat de gap ook op een telefoon meteen in beeld is.
+- Rollen met dezelfde naam krijgen hier een nummer, omdat ze in de keuzelijst anders niet uit elkaar te houden zijn.
+- Is geen enkele skill aan beide kanten ingeschat, dan is de totale gap "nog niet bekend" in plaats van 0.
+- Een regel met zes gevulde kolommen kan in het paneel een lang woord afbreken. Dat is geaccepteerd: de volledige zin staat eronder.
 - Sorteren op gap gaat van groot naar klein; bij gelijke gap blijft de volgorde van de skills. Niet ingeschat staat onderaan.
 - Ontbrekende leeruitkomsten staan alleen bij skills met een gap. Heeft zo'n skill geen ontbrekende leeruitkomsten, dan staat dat er.
 - Zonder skills, rollen of inschattingen legt het onderdeel uit wat er nog nodig is.

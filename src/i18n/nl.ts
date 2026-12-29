@@ -97,6 +97,57 @@ export const nl: Texts = {
     goToSkills: 'Voeg ze toe bij Skills',
     needsRoles: 'Er zijn nog geen rollen. Voeg er hierboven een toe, zoals “Teamleider”.',
   },
+  gapAnalysis: {
+    intro: 'Vergelijk wat een rol nu kan met wat nodig is, voor dezelfde rol of voor een andere.',
+    needs: {
+      skills: {
+        reason: 'Er zijn nog geen skills om te vergelijken.',
+        link: 'Voeg ze toe bij Skills',
+      },
+      roles: {
+        reason: 'Er zijn nog geen rollen om te vergelijken.',
+        link: 'Voeg ze toe bij Mapping',
+      },
+      ratings: { reason: 'Er is nog niets ingeschat.', link: 'Kies niveaus bij Mapping' },
+    },
+    from: 'Van',
+    to: 'Naar',
+    role: 'Rol',
+    kind: 'Inschatting',
+    sameSide:
+      'Van en Naar zijn nu gelijk, dus er is niets te vergelijken. Kies bij een van beide een andere rol of inschatting.',
+    total: 'Totale gap:',
+    totalUnknown: 'nog niet bekend',
+    levels: { one: 'niveau', other: 'niveaus' },
+    allRated: 'Alle skills zijn ingeschat.',
+    noneRated: 'Geen enkele skill is aan beide kanten ingeschat.',
+    unratedSkills: {
+      one: 'skill is nog niet ingeschat en telt niet mee.',
+      other: 'skills zijn nog niet ingeschat en tellen niet mee.',
+    },
+    table: 'Gap per skill',
+    hint: 'Kies een skill om de specificatie te openen.',
+    order: 'Volgorde',
+    orders: { skills: 'Zoals in de skillslijst', gap: 'Grootste gap eerst' },
+    skill: 'Skill',
+    gap: 'Gap',
+    unknownGap: 'niet bekend',
+    status: 'Status',
+    statuses: {
+      gap: 'Nog niet behaald',
+      met: 'Behaald',
+      surplus: 'Hoger dan nodig',
+      unrated: 'Niet ingeschat',
+    },
+    unratedLevel: 'Nog niet ingeschat',
+    missing: 'Ontbrekende leeruitkomsten',
+    withoutLevel: 'Zonder niveau',
+    whyWithoutLevel: 'Zonder niveau is niet bekend of deze leeruitkomsten nodig zijn.',
+    noneMissing: 'Bij deze gap ontbreken geen leeruitkomsten met een niveau.',
+    noGaps: 'Geen enkele ingeschatte skill heeft een gap. Er ontbreken dus geen leeruitkomsten.',
+    missingUnknown:
+      'Welke leeruitkomsten ontbreken, is pas te zien als een skill aan beide kanten is ingeschat.',
+  },
   levelList: {
     intro: 'Een niveau zegt hoe goed iemand een skill beheerst, van laag (0) naar hoog.',
     level: 'Niveau',
@@ -449,9 +500,6 @@ export const nl: Texts = {
     },
     gaps: {
       name: 'Gapanalyse',
-      empty:
-        'Nog niets om te vergelijken. Hier komt het verschil tussen het huidige en het gewenste niveau.',
-      kept: 'De huidige en gewenste niveaus staan in deze mapping en blijven erin als je opslaat.',
     },
     levels: {
       name: 'Niveaus',

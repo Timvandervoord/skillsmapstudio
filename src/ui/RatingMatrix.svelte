@@ -133,7 +133,7 @@
           <th scope="row">
             <button
               id="skill-{skill.id}"
-              class="control"
+              class="control item-name"
               type="button"
               title={skill.name}
               aria-current={session.panel.skill?.id === skill.id ? 'true' : undefined}
@@ -330,20 +330,10 @@
   }
 
   tbody .control {
-    justify-content: start;
-    width: 100%;
     padding-block: var(--space-2);
-    text-align: start;
-    white-space: normal;
     border-radius: 0;
     outline-offset: calc(-1 * var(--focus-offset));
     scroll-margin-block-start: var(--matrix-header-height);
-  }
-
-  /* Below the start of the name, because the button is much wider */
-  tbody .control::after {
-    inset-inline-start: var(--space-2);
-    transform: none;
   }
 
   /* Always in view, and never next to a cell where it would be cut off */

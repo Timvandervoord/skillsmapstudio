@@ -501,11 +501,11 @@ test('tells that a part has information that it cannot show yet', async ({ page 
 
   await downloadRoute.open(page, example, () => chooseInMenuWithKeyboard(page, 'Open'));
   await expect(title(page)).toHaveValue('Bakery de Korenbloem 🥐');
-  for (const name of ['Skills profile', 'Gap analysis']) {
-    await link(name).click();
-    await expect(main).toContainText('This version of the app cannot show');
-    await expect(main).not.toContainText('yet. This is where');
-  }
+  await link('Skills profile').click();
+  await expect(main).toContainText('This version of the app cannot show');
+  await expect(main).not.toContainText('yet. This is where');
+  await link('Gap analysis').click();
+  await expect(page.getByRole('table', { name: 'Gap for each skill' })).toBeVisible();
 });
 
 test.describe('on a small screen with large text', () => {

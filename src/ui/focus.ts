@@ -110,12 +110,21 @@ export function createFocusKeeper(
 }
 
 /**
+ * Keeps the focus in a part of the page that can be sorted differently, or disappear, after a change.
+ * Call this before the page shows the change.
+ */
+export async function keepFocus(part: HTMLElement | undefined): Promise<void> {
+  const focused = document.activeElement;
+  if (focused instanceof HTMLElement && part?.contains(focused)) await restoreFocus(focused);
+}
+
+/**
  * Moving an element in the page can take away its focus. A field that closes when that happens is
  * gone, and then the item itself gets the focus.
  */
-async function restoreFocus(element: HTMLElement, itemElementId: string): Promise<void> {
+async function restoreFocus(element: HTMLElement, ...itemElementIds: string[]): Promise<void> {
   await tick();
   if (document.activeElement !== document.body) return;
   if (element.isConnected) element.focus();
-  else await focusFirst(itemElementId);
+  else await focusFirst(...itemElementIds);
 }

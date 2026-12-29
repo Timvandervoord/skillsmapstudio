@@ -88,6 +88,14 @@
   --matrix-skill-width: min(16rem, 38vw);
   --matrix-cell-width: min(8rem, 30vw);
 
+  /* The columns of the table with gaps, which is at least this wide in all */
+  --gap-skill-width: 7.5rem;
+  --gap-gap-width: 3.5rem;
+  --gap-level-width: 6.25rem;
+  --gap-status-width: 7.5rem;
+  --gap-choice-width: 16rem;
+  --outcome-list-width: 60rem;
+
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 2px;
   --transition: 120ms ease-out;

@@ -3,6 +3,7 @@
   import type { OutcomeRow } from '../core/schema';
   import { hasVisibleText } from '../core/visible-text';
   import { findFilledColumns } from '../state/outcome-rows';
+  import { measureLongestWord } from './longest-word';
   import { getTexts } from './texts';
 
   let { rows }: { rows: readonly OutcomeRow[] } = $props();
@@ -11,7 +12,7 @@
   const columns = $derived(findFilledColumns(rows));
 </script>
 
-<table>
+<table style:--column-count={columns.length}>
   <caption class="visually-hidden">{texts.rows}</caption>
   <thead>
     <tr>
@@ -36,7 +37,10 @@
         <span class="visually-hidden">{texts.types[row.type].name}</span>
       </td>
       {#each columns as column (column)}
-        <td class={{ blank: !hasVisibleText(row[column]) }}>
+        <td
+          class={{ blank: !hasVisibleText(row[column]) }}
+          style:--word-length={measureLongestWord(row[column])}
+        >
           <!-- Only for a narrow panel, where the headers cannot stand above the texts -->
           <span class="label" aria-hidden="true">{texts.columns[column]}</span>
           {row[column]}
@@ -77,6 +81,15 @@
     border-top: 1px solid var(--color-divider);
   }
 
+  /* Room for whole words. Only a word that is too long for an equal share of the width can break, so
+     that the table always fits. The rem is for the type and the space around the table. */
+  td {
+    min-width: min(
+      var(--word-length, 0) * 1.1ch + var(--space-2),
+      (100cqi - 5rem) / max(var(--column-count), 1)
+    );
+  }
+
   .type {
     font-weight: var(--font-weight-semibold);
   }
@@ -90,7 +103,7 @@
     display: none;
   }
 
-  @container (width < 32rem) {
+  @container (width < 36rem) {
     thead {
       position: absolute;
       width: 1px;
@@ -104,6 +117,7 @@
     tr,
     td {
       display: block;
+      min-width: 0;
     }
 
     tbody {

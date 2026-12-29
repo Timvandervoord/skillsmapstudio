@@ -133,6 +133,51 @@ export const en = {
     goToSkills: 'Add them under Skills',
     needsRoles: 'There are no roles yet. Add one above, such as “Team leader”.',
   },
+  gapAnalysis: {
+    intro: 'Compare what a role can do now with what is needed, for the same role or another one.',
+    needs: {
+      skills: { reason: 'There are no skills to compare yet.', link: 'Add them under Skills' },
+      roles: { reason: 'There are no roles to compare yet.', link: 'Add them under Mapping' },
+      ratings: { reason: 'Nothing is rated yet.', link: 'Choose levels under Mapping' },
+    },
+    from: 'From',
+    to: 'To',
+    role: 'Role',
+    kind: 'Rating',
+    sameSide:
+      'From and To are the same now, so there is nothing to compare. Choose another role or rating for one of them.',
+    total: 'Total gap:',
+    totalUnknown: 'not known yet',
+    levels: { one: 'level', other: 'levels' },
+    allRated: 'All skills are rated.',
+    noneRated: 'No skill is rated on both sides.',
+    unratedSkills: {
+      one: 'skill is not rated yet and does not count.',
+      other: 'skills are not rated yet and do not count.',
+    },
+    table: 'Gap for each skill',
+    hint: 'Choose a skill to open its specification.',
+    order: 'Order',
+    orders: { skills: 'As in the skills list', gap: 'Largest gap first' },
+    skill: 'Skill',
+    gap: 'Gap',
+    unknownGap: 'not known',
+    status: 'Status',
+    statuses: {
+      gap: 'Not met yet',
+      met: 'Met',
+      surplus: 'Higher than needed',
+      unrated: 'Not rated',
+    },
+    unratedLevel: 'Not rated yet',
+    missing: 'Missing learning outcomes',
+    withoutLevel: 'Without a level',
+    whyWithoutLevel: 'Without a level, it is not known whether these learning outcomes are needed.',
+    noneMissing: 'No learning outcomes with a level are missing for this gap.',
+    noGaps: 'No rated skill has a gap, so no learning outcomes are missing.',
+    missingUnknown:
+      'Which learning outcomes are missing only shows once a skill is rated on both sides.',
+  },
   levelList: {
     intro: 'A level tells how well someone masters a skill, from low (0) to high.',
     level: 'Level',
@@ -465,9 +510,6 @@ export const en = {
     },
     gaps: {
       name: 'Gap analysis',
-      empty:
-        'Nothing to compare yet. This is where the difference between current and desired levels will appear.',
-      kept: 'The current and desired levels are in this mapping, and stay in it when you save.',
     },
     levels: {
       name: 'Levels',

@@ -103,6 +103,15 @@ ul {
   }
 }
 
+/* The name of something in a list or table, which can take several lines */
+.control.item-name {
+  justify-content: start;
+  width: 100%;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* A button that stands on its own, with a border */
 .button {
   display: inline-flex;
@@ -218,6 +227,13 @@ ul {
   border-radius: var(--radius-round);
   transform: translateX(-50%);
   content: '';
+}
+
+/* Below the start of the name, because the button is much wider */
+.control.item-name::after {
+  left: auto;
+  inset-inline-start: var(--space-2);
+  transform: none;
 }
 
 .visually-hidden {

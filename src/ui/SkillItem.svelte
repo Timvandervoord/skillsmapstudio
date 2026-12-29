@@ -65,7 +65,7 @@
     <!-- Stays there while renaming, so that the row keeps its height -->
     <button
       id="skill-{skill.id}"
-      class={['control', { replaced: isRenaming }]}
+      class={['control', 'item-name', { replaced: isRenaming }]}
       type="button"
       aria-current={isOpen ? 'true' : undefined}
       onkeydown={ignoreHeldEnter}
@@ -147,18 +147,8 @@
   }
 
   .name > .control {
-    justify-content: start;
     padding-block: var(--space-1);
     font-size: var(--font-size-normal);
-    text-align: start;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  /* Below the start of the name, because the button is much wider */
-  .name > .control::after {
-    inset-inline-start: var(--space-2);
-    transform: none;
   }
 
   .replaced {
