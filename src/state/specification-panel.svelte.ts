@@ -27,7 +27,7 @@ export class SpecificationPanel {
   }
 
   /**
-   * Opens a skill to read, also when another one is open.
+   * Opens a skill to edit, also when another one is open or when this one was open to read.
    *
    * @throws when the skill does not exist
    */
@@ -37,7 +37,7 @@ export class SpecificationPanel {
     }
     this.#skillId = skillId;
     this.#opening = {};
-    this.#isEditing = false;
+    this.#isEditing = true;
   }
 
   /** Does nothing when the panel is closed. */

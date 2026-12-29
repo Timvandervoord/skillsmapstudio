@@ -39,7 +39,8 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling.
 - De vraag vermeldt dat Ongedaan maken alles terugzet.
 
 **Specificatie**
-- Het paneel opent om te lezen. Een andere skill kiezen toont die in hetzelfde paneel, weer om te lezen.
+- Het paneel opent om te bewerken (besluit van Tim, 2026-12-29). Een andere skill kiezen toont die in hetzelfde paneel, weer om
+  te bewerken. Klaar toont de specificatie om te lezen.
 - Verdwijnt een skill door ongedaan maken terwijl de focus in die rij of in het paneel staat, dan gaat de focus naar dezelfde
   plek als na verwijderen.
 - Escape en Sluiten sluiten het paneel; de focus gaat terug naar de skill in de lijst. Verdwijnt de skill, ook door ongedaan

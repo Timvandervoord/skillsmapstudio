@@ -221,8 +221,8 @@ Klachten aannemen, oplossen en ervan leren.
 + leeruitkomst
 ```
 
-De specificatie opent om te lezen; Bewerken maakt de velden invulbaar. Bij elke regel staat de zin als voorbeeld.
-Alles behalve de skillnaam is optioneel. Type heet in het Nederlands R/V/K (verantwoordelijkheid, vaardigheid,
+De specificatie opent om te bewerken [T]; Klaar toont haar om te lezen en Bewerken maakt de velden weer invulbaar.
+Bij elke regel staat de zin als voorbeeld. Alles behalve de skillnaam is optioneel. Type heet in het Nederlands R/V/K (verantwoordelijkheid, vaardigheid,
 kennis) en in het Engels R/S/K (responsibility, skill, knowledge).
 
 **Mapping:** de matrix, met skills als rijen en rollen als kolommen.

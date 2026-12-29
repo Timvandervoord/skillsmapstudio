@@ -22,30 +22,44 @@ function look() {
 
 const closed = [undefined, false];
 
-it('is closed until a skill opens, always to read', () => {
+it('is closed until a skill opens, always to edit', () => {
   const { panel } = session;
   expect(look()).toEqual(closed);
   panel.open(ids.baking);
-  expect(look()).toEqual(['Baking', false]);
-  panel.startEditing();
   expect(look()).toEqual(['Baking', true]);
   panel.stopEditing();
   expect(look()).toEqual(['Baking', false]);
+  panel.startEditing();
+  expect(look()).toEqual(['Baking', true]);
 
-  panel.startEditing();
   panel.open(ids.selling);
-  expect(look()).toEqual(['Selling', false]);
-  panel.startEditing();
+  expect(look()).toEqual(['Selling', true]);
+  panel.stopEditing();
+  panel.open(ids.selling);
+  expect(look()).toEqual(['Selling', true]);
+  panel.stopEditing();
+  panel.open(ids.baking);
+  expect(look()).toEqual(['Baking', true]);
   panel.close();
   expect(look()).toEqual(closed);
-  panel.open(ids.selling);
-  expect(look()).toEqual(['Selling', false]);
+  panel.open(ids.baking);
+  expect(look()).toEqual(['Baking', true]);
+});
+
+it('does not change the document by opening a skill', () => {
+  const { document, panel } = session;
+  const { revision } = document;
+  panel.open(ids.baking);
+  expect(document.map).toBe(bakery);
+  expect(document.revision).toBe(revision);
+  expect(document.canUndo).toBe(false);
 });
 
 it('tells the interface every time that a skill opens, also when it is the same', () => {
   const { panel } = session;
   panel.open(ids.baking);
   const first = panel.opening;
+  panel.stopEditing();
   panel.startEditing();
   expect(panel.opening).toBe(first);
   panel.open(ids.baking);
@@ -65,7 +79,6 @@ it('refuses a skill that does not exist', () => {
 it('shows changes, and stays as it is with undo, saving and changes elsewhere', async () => {
   const { document, panel } = session;
   panel.open(ids.baking);
-  panel.startEditing();
   document.change((map) => updateSkill(map, ids.baking, { name: 'Pastry' }));
   expect(look()).toEqual(['Pastry', true]);
   await session.actions.save();
@@ -79,7 +92,6 @@ it('shows changes, and stays as it is with undo, saving and changes elsewhere', 
 it('closes when the skill is removed, and stays closed when it comes back', () => {
   const { document, panel } = session;
   panel.open(ids.baking);
-  panel.startEditing();
   document.change((map) => removeSkill(map, ids.baking));
   expect(look()).toEqual(closed);
   document.undo();

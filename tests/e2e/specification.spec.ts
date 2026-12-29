@@ -73,7 +73,6 @@ for (const { width, role } of [
     }) => {
       await addSkills(page, 'Baking');
       await button(page, 'Baking').click();
-      await button(page, 'Edit').click();
       await button(page, 'Add a learning outcome').click();
       await expect(field(page, 'Title')).toBeFocused();
       await button(page, 'Add a row').click();
@@ -106,7 +105,6 @@ for (const { width, role } of [
     }) => {
       await addSkills(page, 'Baking');
       await button(page, 'Baking').click();
-      await button(page, 'Edit').click();
       await button(page, 'Add a learning outcome').click();
       const level = page.getByRole('combobox', { name: 'Level' });
       // A browser without a window keeps the list open after this key, so what follows needs a new one.
@@ -126,7 +124,6 @@ for (const { width, role } of [
     }) => {
       await addSkills(page, 'Baking');
       await button(page, 'Baking').click();
-      await button(page, 'Edit').click();
       await button(page, 'Add a learning outcome').click();
       const status = panel(page, 'Baking').getByRole('status');
       await expect(status).toHaveText('Learning outcome added. Number of learning outcomes: 1.');
@@ -207,6 +204,7 @@ test('keeps a specification with an R, S and K row after closing, loading and op
   await downloadRoute.prepare(page);
   await addSkills(page, 'Baking');
   await button(page, 'Baking').click();
+  await button(page, 'Done').click();
   await expect(specification(page, 'Baking')).toContainText('No specification yet.');
   await button(page, 'Edit').click();
   await field(page, 'Description').fill('Bread and cake');
@@ -251,10 +249,12 @@ test('keeps a specification with an R, S and K row after closing, loading and op
   await button(page, 'Close').click();
   await expect(content).toBeHidden();
   await button(page, 'Baking').click();
+  await button(page, 'Done').click();
   await expect(content).toMatchAriaSnapshot(filledSpecification);
 
   await page.reload();
   await button(page, 'Baking').click();
+  await button(page, 'Done').click();
   await expect(content).toMatchAriaSnapshot(filledSpecification);
 
   const text = await saveFile(page);
@@ -264,6 +264,7 @@ test('keeps a specification with an R, S and K row after closing, loading and op
   await button(page, 'Menu').click();
   await downloadRoute.open(page, text, () => button(page, 'Open').click());
   await button(page, 'Baking').click();
+  await button(page, 'Done').click();
   await expect(content).toMatchAriaSnapshot(filledSpecification);
   // Extra columns with text are there without asking for them.
   await button(page, 'Edit').click();
@@ -290,6 +291,8 @@ for (const width of [1440, 1024]) {
       await keyboard.press('Enter');
       await expect(specification(page, 'Baking')).toBeFocused();
       await keyboard.press('Tab');
+      await expect(button(page, 'Done')).toBeFocused();
+      await keyboard.press('Enter');
       await expect(button(page, 'Edit')).toBeFocused();
       await keyboard.press('Enter');
       await expect(button(page, 'Done')).toBeFocused();
@@ -373,7 +376,6 @@ test('shows HTML as text in every field, sentence and window', async ({ page }) 
   await downloadRoute.prepare(page);
   await addSkills(page, 'Baking');
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   await button(page, 'Add a learning outcome').click();
   await button(page, 'Add a row').click();
   await page.getByRole('checkbox', { name: /^Show verb particle/ }).check();
@@ -413,7 +415,6 @@ test('asks before removing a learning outcome with rows, and undo restores every
 }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   await button(page, 'Remove learning outcome: Bakes bread').click();
   const question = page.getByRole('dialog', { name: 'Remove this learning outcome?' });
   await expect(question).toContainText('“Bakes bread” has 2 rows with text.');
@@ -465,7 +466,6 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
   );
   await openFile(page, changeBaking({ outcomes }));
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
 
   const addRow = button(page, 'Add a row').first();
   const tooManyRows = page.getByText('A learning outcome can have at most 50 rows.');
@@ -492,7 +492,6 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
 test('explains texts that are too long and a name that is empty', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   for (const { textField, before, text, reason } of [
     { textField: field(page, 'Name'), before: 'Baking', text: '', reason: 'Enter a name.' },
     {
@@ -535,6 +534,7 @@ test('explains texts that are too long and a name that is empty', async ({ page 
 test('shows a learning outcome on the lowest level with a warning', async ({ page }) => {
   await openFile(page, changeBaking({ outcomes: [createOutcome(1, { levelId: ids.none })] }));
   await button(page, 'Baking').click();
+  await button(page, 'Done').click();
   await expect(specification(page, 'Baking')).toContainText('Level: 0 None');
   await expect(specification(page, 'Baking')).toContainText('Learning outcome without a title');
   await button(page, 'Edit').click();
@@ -559,6 +559,7 @@ for (const count of [limits.minimumLevels, limits.levels]) {
     const plan = { current: null, desired: null, outcomes: [['Bakes', 1]] as [string, number][] };
     await openFile(page, createScale(count, [plan]));
     await button(page, 'Skill 0').click();
+    await button(page, 'Done').click();
     await expect(specification(page, 'Skill 0')).toContainText('Level: 1 Level 1');
     await button(page, 'Edit').click();
     const expected = Array.from({ length: count - 1 }, (_, i) => `${i + 1} Level ${i + 1}`);
@@ -595,7 +596,6 @@ for (const { width, height } of [
     test('never lets the focus go behind the panel', async ({ page }) => {
       await openFile(page, bakery);
       await button(page, 'Baking').click();
-      await button(page, 'Edit').click();
       // Out of reach for screen readers too. Playwright itself does not look at `inert`.
       const browser = await page.context().newCDPSession(page);
       const { nodes } = await browser.send('Accessibility.getFullAXTree');
@@ -627,7 +627,6 @@ for (const { width, height } of [
     test('leaves the actions and the dock usable', async ({ page }) => {
       await openFile(page, bakery);
       await button(page, 'Baking').click();
-      await button(page, 'Edit').click();
       await field(page, 'Description').fill('With water');
       await button(page, 'Undo').click();
       await expect(field(page, 'Description')).toHaveValue('With yeast');
@@ -698,7 +697,6 @@ test('hides the sheet on a small screen, and gives it back at the same place', a
 test('keeps the cursor behind a pasted text with more lines', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   const title = field(page, 'Title').first();
   await title.focus();
   await title.evaluate((element) => {
@@ -715,7 +713,6 @@ for (const name of ['Name', 'Description']) {
   }) => {
     await addSkills(page, 'Baking', 'Selling');
     await button(page, 'Selling').click();
-    await button(page, 'Edit').click();
     await field(page, name).focus();
     await undo(page);
     await expect(specification(page, 'Selling')).toBeHidden();
@@ -726,7 +723,6 @@ for (const name of ['Name', 'Description']) {
 test('keeps typing when the window becomes narrower and wider', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   await field(page, 'Description').fill('');
   await field(page, 'Description').focus();
   for (const [index, width] of [1440, 1024, 390, 1440].entries()) {
@@ -740,23 +736,45 @@ test('keeps typing when the window becomes narrower and wider', async ({ page })
   await expect(field(page, 'Description')).toHaveValue('0123');
 });
 
+test('opens every skill to edit at once, without a step to undo', async ({ page }) => {
+  await openFile(page, bakery);
+  await button(page, 'Baking').click();
+  await expect(specification(page, 'Baking')).toBeFocused();
+  await expect(field(page, 'Name')).toHaveValue('Baking');
+  await expect(field(page, 'Description')).toBeEditable();
+  await expect(field(page, 'Description')).toHaveValue('With yeast');
+  await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');
+
+  await button(page, 'Done').click();
+  await expect(specification(page, 'Baking').getByRole('textbox')).toHaveCount(0);
+  await expect(specification(page, 'Baking')).toContainText('With yeast');
+  await expect(button(page, 'Edit')).toBeVisible();
+
+  await button(page, 'Selling').click();
+  await expect(specification(page, 'Selling')).toBeFocused();
+  await expect(field(page, 'Name')).toHaveValue('Selling');
+  await expect(field(page, 'Description')).toBeEditable();
+  await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');
+  expectSameContent(await saveFile(page), bakery);
+});
+
 test('keeps what was typed when another skill opens', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Edit').click();
   await field(page, 'Description').fill('With water');
   await button(page, 'Selling').click();
   await expect(specification(page, 'Selling')).toBeFocused();
-  await expect(button(page, 'Edit')).toBeVisible();
   await button(page, 'Baking').click();
+  await expect(field(page, 'Description')).toHaveValue('With water');
+  await button(page, 'Done').click();
   await expect(specification(page, 'Baking')).toContainText('With water');
   await undo(page);
   await expect(specification(page, 'Baking')).toContainText('With yeast');
 });
 
 for (const { locale, words } of [
-  { locale: 'nl-NL', words: { edit: 'Bewerken' } },
-  { locale: 'en-GB', words: { edit: 'Edit' } },
+  { locale: 'nl-NL', words: { done: 'Klaar', description: 'Omschrijving' } },
+  { locale: 'en-GB', words: { done: 'Done', description: 'Description' } },
 ]) {
   for (const width of [1440, 1024, 390, 360]) {
     test.describe(`the specification in ${locale}, ${width} px wide`, () => {
@@ -783,9 +801,11 @@ for (const { locale, words } of [
         await openFile(page, changeBaking({ name: long, description: long, outcomes }));
         await button(page, long).click();
         await expect(specification(page, long)).toBeFocused();
+        await expect(field(page, words.description)).toHaveValue(long);
         await expectAccessible(page);
         expect(await measureOverflow(page)).toBe(0);
-        await button(page, words.edit).click();
+        await button(page, words.done).click();
+        await expect(field(page, words.description)).toBeHidden();
         await expectAccessible(page);
         expect(await measureOverflow(page)).toBe(0);
       });
@@ -802,14 +822,12 @@ for (const { name, before } of [
   }) => {
     await openFile(page, bakery);
     await button(page, 'Baking').click();
-    await button(page, 'Edit').click();
     await field(page, name).fill('First');
     await page.keyboard.press('Escape');
     await expect(page.getByRole('complementary')).toBeHidden();
 
     // Typing again later is another step.
     await skillNames(page).first().click();
-    await button(page, 'Edit').click();
     await field(page, name).fill('Second');
     await undo(page);
     await expect(field(page, name)).toHaveValue('First');
@@ -824,7 +842,6 @@ test.describe('where the panel scrolls along with the page', () => {
   test('keeps the dock on top of the panel', async ({ page }) => {
     await openFile(page, bakery);
     await button(page, 'Baking').click();
-    await button(page, 'Edit').click();
     const link = page.getByRole('navigation').getByRole('link', { name: 'Levels' });
     await link.focus();
     await expect(link).toBeInViewport({ ratio: 1 });
