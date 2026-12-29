@@ -10,11 +10,16 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling.
   geen bestanden van gebruikers, dus dit vraagt geen nieuwe versie van het bestandsformaat.
 - Dezelfde skillnaam mag vaker voorkomen.
 - Wie een naam leegmaakt om een andere te typen, wordt niet tegengehouden. Het document houdt zolang de laatste geldige
-  naam, het veld legt uit dat een naam nodig is, en bij het verlaten van het veld komt die naam terug.
+  naam, het veld legt uit dat een naam nodig is. Bij het verlaten van een leeg veld komt de naam van vóór het bewerken terug.
 
 **Bewerken**
 - Elke wijziging gaat meteen naar het document, zoals bij titel en omschrijving. Er is geen aparte knop om de specificatie
   op te slaan. Bewerken wisselt met Klaar. Typen in één veld is één stap.
+- Staat de tekst van een veld nog niet in het document, dan herstelt Ongedaan maken alleen dat veld en niet een eerdere stap.
+  Dat geldt voor de sneltoets en de knop.
+- Wie een naam letter voor letter wist en dan herlaadt of opslaat zonder het veld te verlaten, houdt de laatste letter over als
+  naam. Dat is geaccepteerd: het moment is kort en de naam is zo weer te wijzigen.
+- Escape in een veld sluit het en bewaart wat er is getypt. Terugdraaien gaat met Ongedaan maken.
 - Een geweigerde wijziging geeft bij het veld of de knop een eigen uitleg per foutcode en per soort onderdeel.
   Er is geen restgeval dat een verkeerde reden kan noemen: een nieuwe foutcode zonder tekst is een typefout.
 - Is een lijst vol, dan blijft de knop bereikbaar en legt hij uit waarom toevoegen niet kan.
@@ -22,6 +27,7 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling.
 **Skillslijst**
 - Toevoegen gaat met een naamveld en een knop; Enter werkt ook. De focus blijft in het veld, zodat je er meer achter elkaar
   kunt invoeren. De nieuwe skill komt onderaan.
+- Een naam die nog niet is toegevoegd, blijft niet bewaard bij het wisselen van onderdeel.
 - Per skill: de naam als knop die de specificatie opent, en knoppen voor hernoemen, omhoog, omlaag en verwijderen, elk met
   de naam van de skill in de toegankelijke naam. Na verplaatsen blijft de focus op dezelfde skill; de nieuwe plek wordt voorgelezen.
 - Na verwijderen gaat de focus naar de volgende skill, anders de vorige, anders het naamveld.
@@ -29,10 +35,13 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling.
 **Verwijderen**
 - Een skill vraagt om bevestiging als er een omschrijving, leeruitkomsten of inschattingen meegaan, en noemt de aantallen.
 - Een leeruitkomst vraagt om bevestiging als er regels met tekst meegaan. Een regel verwijderen vraagt niets.
+- Loopt er nog een andere actie, zoals opslaan, dan legt de app uit dat verwijderen zo weer kan.
 - De vraag vermeldt dat Ongedaan maken alles terugzet.
 
 **Specificatie**
 - Het paneel opent om te lezen. Een andere skill kiezen toont die in hetzelfde paneel, weer om te lezen.
+- Verdwijnt een skill door ongedaan maken terwijl de focus in die rij of in het paneel staat, dan gaat de focus naar dezelfde
+  plek als na verwijderen.
 - Escape en Sluiten sluiten het paneel; de focus gaat terug naar de skill in de lijst. Verdwijnt de skill, ook door ongedaan
   maken, of gaat er een ander document open, dan sluit het paneel.
 - Vanaf 1280 px staat het paneel naast het werkblad. Daaronder ligt het eroverheen; het werkblad is dan niet bereikbaar met
