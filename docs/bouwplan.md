@@ -123,11 +123,8 @@ Ontwerp: 5 (Gapanalyse), 6 (Gapanalyse), 7. Vormgeving: Spinnenweb.
 
 Ontwerp: 5 (Skillsprofiel), 6 (Skillsprofiel), 9.
 
-- Eerst aan Tim vragen, op 2026-12-29 voorgelegd en nog niet beantwoord:
-  - Akkoord op het uiterlijk van de gapanalyse en het spinnenweb uit mijlpaal 5?
-  - Wat doet de knop Exporteren in het eiland, die nu nog uit staat? Voorstel: een klein menu met alle uitvoer bij elkaar, dus
-    skillsprofiel afdrukken, gaprapport afdrukken, en PNG en SVG van het spinnenweb.
-- Bij heel veel skills is de lijst met ontbrekende leeruitkomsten erg lang. Inklappen per skill kan, als Tim dat wil.
+- Besluiten van Tim op 2026-12-29: het uiterlijk van mijlpaal 5 is akkoord, Exporteren wordt een menu met alle uitvoer, en de
+  ontbrekende leeruitkomsten zijn per skill in te klappen en beginnen uitgeklapt.
 - De tabel van de gapanalyse heeft geen kop die blijft staan. In de afdruk moeten tabelkoppen wel per pagina herhalen.
 
 **Klaar als:**

@@ -252,7 +252,11 @@ zichtbaar is en naar het dock gaat [O].
 
 **Gapanalyse:** kies van en naar. Toont spinnenweb, gaptabel, ontbrekende leeruitkomsten, en knoppen voor PNG, SVG en Afdrukken.
 De tabel is te sorteren op volgorde van de skills en op grootte van de gap.
-Een skill opent ook vanuit de gapanalyse meteen om te bewerken [T].
+Een skill opent ook vanuit de gapanalyse meteen om te bewerken [T]. De ontbrekende leeruitkomsten zijn per skill in te
+klappen en beginnen uitgeklapt; in de afdruk staat altijd alles [T].
+
+**Exporteren** (eiland rechts): een klein menu met alle uitvoer bij elkaar: skillsprofiel afdrukken, gaprapport afdrukken, en
+PNG en SVG van het spinnenweb [T]. Het gebruikt de keuzes van de schermen Skillsprofiel en Gapanalyse en laat zien welke dat zijn [O].
 
 **Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
 
