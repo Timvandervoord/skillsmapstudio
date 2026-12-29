@@ -190,6 +190,11 @@ export const en = {
     remove: 'Remove',
     has: 'has',
     and: 'and',
+    counts: {
+      outcomes: { one: 'learning outcome', other: 'learning outcomes' },
+      ratings: { one: 'rating', other: 'ratings' },
+    },
+    description: 'a description',
     unsavedWork: {
       heading: 'Save your mapping first?',
       replace:
@@ -233,9 +238,6 @@ export const en = {
     },
     removeSkill: {
       heading: 'Remove this skill?',
-      outcomes: { one: 'learning outcome', other: 'learning outcomes' },
-      ratings: { one: 'rating', other: 'ratings' },
-      description: 'a description',
       undo: 'That disappears together with the skill. Undo puts everything back.',
     },
     removeOutcome: {
@@ -243,6 +245,39 @@ export const en = {
       untitled: 'This learning outcome',
       rows: { one: 'row with text', other: 'rows with text' },
       undo: 'That disappears together with the learning outcome. Undo puts everything back.',
+    },
+    removeRole: {
+      heading: 'Remove this role?',
+      undo: 'That disappears together with the role. Undo puts everything back.',
+    },
+    changeLevel: {
+      /** These follow a number. */
+      onLowest: {
+        one: 'learning outcome ends up on the lowest level, and so never appears as missing in the gap analysis.',
+        other:
+          'learning outcomes end up on the lowest level, and so never appear as missing in the gap analysis.',
+      },
+      noneOnLowest: 'No other learning outcomes end up on the lowest level.',
+      undo: 'Undo puts everything back.',
+    },
+    moveLevel: {
+      heading: 'Move this level?',
+      // The name of the level comes between these, and numbers come after them.
+      moving: 'Moving',
+      affects: 'affects',
+      effect:
+        'The level chosen there stays the same but gets another number. This can change gaps.',
+      move: 'Move',
+    },
+    removeLevel: {
+      heading: 'Remove this level?',
+      // These follow the name of the level.
+      unused: 'is not in use, but without it the level above it becomes the lowest.',
+      used: 'is used by',
+      replace: 'Choose the level that takes its place. Everything goes there.',
+      replacement: 'Replacement level',
+      choose: 'Choose a level',
+      missing: 'First choose a replacement level. Without one, this level cannot be removed.',
     },
     unreadableDocument: {
       heading: 'The mapping that the browser kept is not open',

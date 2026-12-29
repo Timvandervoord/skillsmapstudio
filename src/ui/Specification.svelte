@@ -7,6 +7,7 @@
   import { Feedback, type SpecificationChange } from './feedback.svelte';
   import { focusFirst } from './focus';
   import Icon from './Icon.svelte';
+  import { hasOpenList } from './open-list';
   import { ignoreHeldEnter, onFirstClick } from './single-press';
   import SpecificationEditor from './SpecificationEditor.svelte';
   import SpecificationReader from './SpecificationReader.svelte';
@@ -41,12 +42,6 @@
     const { id } = skill;
     panel.close();
     void focusFirst(`skill-${id}`);
-  }
-
-  /** In an open list, Escape only closes that list. */
-  function hasOpenList(target: Node): boolean {
-    if (!(target instanceof HTMLSelectElement)) return false;
-    return !CSS.supports('selector(:open)') || target.matches(':open');
   }
 
   function handleKey(event: KeyboardEvent): void {

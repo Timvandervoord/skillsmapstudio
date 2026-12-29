@@ -154,6 +154,11 @@ export const nl: Texts = {
     remove: 'Verwijderen',
     has: 'heeft',
     and: 'en',
+    counts: {
+      outcomes: { one: 'leeruitkomst', other: 'leeruitkomsten' },
+      ratings: { one: 'inschatting', other: 'inschattingen' },
+    },
+    description: 'een omschrijving',
     unsavedWork: {
       heading: 'Wil je je mapping eerst opslaan?',
       replace:
@@ -197,9 +202,6 @@ export const nl: Texts = {
     },
     removeSkill: {
       heading: 'Wil je deze skill verwijderen?',
-      outcomes: { one: 'leeruitkomst', other: 'leeruitkomsten' },
-      ratings: { one: 'inschatting', other: 'inschattingen' },
-      description: 'een omschrijving',
       undo: 'Dat verdwijnt samen met de skill. Met Ongedaan maken zet je alles terug.',
     },
     removeOutcome: {
@@ -207,6 +209,36 @@ export const nl: Texts = {
       untitled: 'Deze leeruitkomst',
       rows: { one: 'regel met tekst', other: 'regels met tekst' },
       undo: 'Dat verdwijnt samen met de leeruitkomst. Met Ongedaan maken zet je alles terug.',
+    },
+    removeRole: {
+      heading: 'Wil je deze rol verwijderen?',
+      undo: 'Dat verdwijnt samen met de rol. Met Ongedaan maken zet je alles terug.',
+    },
+    changeLevel: {
+      onLowest: {
+        one: 'leeruitkomst komt op het laagste niveau terecht en verschijnt daardoor nooit als ontbrekend in de gapanalyse.',
+        other:
+          'leeruitkomsten komen op het laagste niveau terecht en verschijnen daardoor nooit als ontbrekend in de gapanalyse.',
+      },
+      noneOnLowest: 'Er komen geen leeruitkomsten bij op het laagste niveau.',
+      undo: 'Met Ongedaan maken zet je alles terug.',
+    },
+    moveLevel: {
+      heading: 'Wil je dit niveau verplaatsen?',
+      moving: 'Het verplaatsen van',
+      affects: 'heeft gevolgen voor',
+      effect:
+        'Het niveau dat daar is gekozen, blijft hetzelfde maar krijgt een ander nummer. Daardoor kunnen gaps veranderen.',
+      move: 'Verplaatsen',
+    },
+    removeLevel: {
+      heading: 'Wil je dit niveau verwijderen?',
+      unused: 'is niet in gebruik, maar zonder dit niveau wordt het niveau erboven het laagste.',
+      used: 'is in gebruik bij',
+      replace: 'Kies het niveau dat ervoor in de plaats komt. Alles gaat daarheen.',
+      replacement: 'Vervangend niveau',
+      choose: 'Kies een niveau',
+      missing: 'Kies eerst een vervangend niveau. Zonder keuze kan dit niveau niet weg.',
     },
     unreadableDocument: {
       heading: 'De mapping die de browser heeft bewaard, is niet geopend',

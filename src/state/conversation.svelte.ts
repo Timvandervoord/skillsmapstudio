@@ -1,6 +1,16 @@
+import type { UseCount } from '../core/level-operations';
+import type { RankedLevel } from '../core/ranking';
+import type { RoleContent } from '../core/role-operations';
+import type { Id } from '../core/schema';
 import type { SkillContent } from '../core/skill-operations';
 import type { DocumentPath, ParseErrorCode, ParseWarning } from '../core/skills-map-file';
 import type { OpenErrorCode, SaveErrorCode } from '../platform/file-store';
+
+/** A level that can take the place of another one. */
+export interface Replacement extends RankedLevel {
+  /** How many learning outcomes then end up on the lowest level and were not there yet. */
+  newOnLowest: number;
+}
 
 /** `answer` continues the action that asked. The answer has to follow a click or key press. */
 export type Question =
@@ -46,6 +56,38 @@ export type Question =
       title: string;
       filledRows: number;
       answer: (choice: 'remove' | 'cancel') => void;
+    }
+  /** Something goes with the role. */
+  | {
+      code: 'remove-role';
+      name: string;
+      content: RoleContent;
+      answer: (choice: 'remove' | 'cancel') => void;
+    }
+  /** Ratings or learning outcomes get another rank, because their level or one that makes room moves. */
+  | {
+      code: 'move-level';
+      name: string;
+      rankChanges: UseCount;
+      /** How many learning outcomes end up on the lowest level and were not there yet. */
+      newOnLowest: number;
+      answer: (choice: 'move' | 'cancel') => void;
+    }
+  /** Nothing uses the level, but without it learning outcomes end up on the lowest level. */
+  | {
+      code: 'remove-level';
+      name: string;
+      newOnLowest: number;
+      answer: (choice: 'remove' | 'cancel') => void;
+    }
+  /** The level is in use, so removing it needs another level. */
+  | {
+      code: 'replace-level';
+      name: string;
+      use: UseCount;
+      /** From low to high, with the rank that they have now. */
+      replacements: readonly Replacement[];
+      answer: (choice: { replacementId: Id } | 'cancel') => void;
     }
   /**
    * At the start. `error` is why saving the text failed the last time. An answer that is not possible

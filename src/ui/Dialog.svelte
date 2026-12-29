@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Conversation } from '../state/conversation.svelte';
+  import ChoiceField from './ChoiceField.svelte';
   import { describeNotice, describeQuestion } from './describe-message';
+  import { hasOpenList } from './open-list';
   import { ignoreHeldEnter, onFirstClick } from './single-press';
   import { getTexts } from './texts';
 
@@ -16,6 +18,7 @@
   });
 
   let dialog: HTMLDialogElement;
+  let choiceField = $state<ChoiceField>();
 
   // The element always stays in the page, because closing it is what returns the focus.
   $effect(() => {
@@ -30,7 +33,7 @@
   function handleKey(event: KeyboardEvent): void {
     if (!content) return;
     ignoreHeldEnter(event);
-    if (event.key !== 'Escape') return;
+    if (event.key !== 'Escape' || hasOpenList(event.target)) return;
     event.preventDefault();
     content.cancel?.run();
   }
@@ -38,7 +41,8 @@
   /** Other ways to close a window, such as the back button of Android. */
   function handleCancel(event: Event): void {
     event.preventDefault();
-    content?.cancel?.run();
+    // The Escape key can end up here too, and in an open list it only closes that list.
+    if (!hasOpenList(document.activeElement)) content?.cancel?.run();
   }
 
   /** The browser closed the window although there is no answer yet. */
@@ -65,8 +69,23 @@
         <p>{paragraph}</p>
       {/each}
     </div>
+    {#if content.choice}
+      <!-- Another question starts without a choice -->
+      {#key message}
+        <ChoiceField bind:this={choiceField} choice={content.choice} />
+      {/key}
+    {/if}
     <!-- Run directly from the click: otherwise the browser does not let the user choose a file. -->
     <div class="buttons">
+      {#if content.choice}
+        <button
+          class="button primary"
+          type="button"
+          onclick={onFirstClick(() => choiceField?.confirm())}
+        >
+          {content.choice.confirm.label}
+        </button>
+      {/if}
       {#each content.actions as { label, run }, index (label)}
         <button
           class={['button', { primary: index === 0 }]}

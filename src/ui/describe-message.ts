@@ -1,11 +1,26 @@
+import type { UseCount } from '../core/level-operations';
 import { hasVisibleText } from '../core/visible-text';
 import type { Texts } from '../i18n/en';
 import type { Notice, Question } from '../state/conversation.svelte';
+import { formatLevel, type Option } from './describe-level';
 import { describePlace } from './describe-place';
 
 export interface MessageAction {
   label: string;
   run: () => void;
+}
+
+/** Something that the user has to choose in the window before confirming. */
+export interface MessageChoice {
+  label: string;
+  /** The first one is empty, because nothing is chosen at the start. */
+  options: Option[];
+  /** Explains that there is no choice yet. */
+  missing: string;
+  /** Tells what a choice leads to. */
+  describe: (value: string) => string | undefined;
+  /** Comes before the actions. Never runs without a choice. */
+  confirm: { label: string; run: (value: string) => void };
 }
 
 /** What a window shows. */
@@ -14,6 +29,7 @@ export interface MessageContent {
   paragraphs: string[];
   /** The first one is the most likely choice, and never loses work that undo cannot bring back. */
   actions: MessageAction[];
+  choice?: MessageChoice;
   /** Also for the Escape key. Without this, the user has to choose one of the actions. */
   cancel: MessageAction | undefined;
 }
@@ -64,9 +80,9 @@ export function describeQuestion(question: Question, texts: Texts['dialogs']): M
       const words = texts.removeSkill;
       const { outcomes, ratings, hasDescription } = question.content;
       const content = [
-        ...(outcomes > 0 ? [count(outcomes, words.outcomes)] : []),
-        ...(ratings > 0 ? [count(ratings, words.ratings)] : []),
-        ...(hasDescription ? [words.description] : []),
+        ...(outcomes > 0 ? [count(outcomes, texts.counts.outcomes)] : []),
+        ...(ratings > 0 ? [count(ratings, texts.counts.ratings)] : []),
+        ...(hasDescription ? [texts.description] : []),
       ];
       return {
         heading: words.heading,
@@ -91,6 +107,52 @@ export function describeQuestion(question: Question, texts: Texts['dialogs']): M
         cancel: { label: texts.cancel, run: () => question.answer('cancel') },
       };
     }
+    case 'remove-role': {
+      const words = texts.removeRole;
+      const { ratings, hasDescription } = question.content;
+      const content = [
+        ...listUse({ ratings, outcomes: 0 }, texts.counts),
+        ...(hasDescription ? [texts.description] : []),
+      ];
+      return {
+        heading: words.heading,
+        paragraphs: [
+          `“${question.name}” ${texts.has} ${joinWords(content, texts.and)}.`,
+          words.undo,
+        ],
+        actions: [{ label: texts.remove, run: () => question.answer('remove') }],
+        cancel: { label: texts.cancel, run: () => question.answer('cancel') },
+      };
+    }
+    case 'move-level': {
+      const { heading, moving, affects, effect, move } = texts.moveLevel;
+      const { onLowest, undo } = texts.changeLevel;
+      const { name, rankChanges, newOnLowest } = question;
+      const affected = joinWords(listUse(rankChanges, texts.counts), texts.and);
+      return {
+        heading,
+        paragraphs: [
+          `${moving} “${name}” ${affects} ${affected}.`,
+          effect,
+          ...(newOnLowest > 0 ? [count(newOnLowest, onLowest)] : []),
+          undo,
+        ],
+        actions: [{ label: move, run: () => question.answer('move') }],
+        cancel: { label: texts.cancel, run: () => question.answer('cancel') },
+      };
+    }
+    case 'remove-level': {
+      const { heading, unused } = texts.removeLevel;
+      const { onLowest, undo } = texts.changeLevel;
+      return {
+        heading,
+        paragraphs: [`“${question.name}” ${unused}`, count(question.newOnLowest, onLowest), undo],
+        actions: [{ label: texts.remove, run: () => question.answer('remove') }],
+        cancel: { label: texts.cancel, run: () => question.answer('cancel') },
+      };
+    }
+    case 'replace-level':
+      return describeReplacing(question, texts);
     case 'unreadable-document':
       return describeUnreadableDocument(question, texts.unreadableDocument);
   }
@@ -98,6 +160,50 @@ export function describeQuestion(question: Question, texts: Texts['dialogs']): M
 
 function count(amount: number, { one, other }: { one: string; other: string }): string {
   return `${amount} ${amount === 1 ? one : other}`;
+}
+
+function listUse({ ratings, outcomes }: UseCount, counts: Texts['dialogs']['counts']): string[] {
+  return [
+    ...(ratings > 0 ? [count(ratings, counts.ratings)] : []),
+    ...(outcomes > 0 ? [count(outcomes, counts.outcomes)] : []),
+  ];
+}
+
+function describeReplacing(
+  { name, use, replacements, answer }: Extract<Question, { code: 'replace-level' }>,
+  texts: Texts['dialogs'],
+): MessageContent {
+  const words = texts.removeLevel;
+  const { onLowest, noneOnLowest, undo } = texts.changeLevel;
+  const matters = replacements.some(({ newOnLowest }) => newOnLowest > 0);
+  return {
+    heading: words.heading,
+    paragraphs: [
+      `“${name}” ${words.used} ${joinWords(listUse(use, texts.counts), texts.and)}.`,
+      words.replace,
+      undo,
+    ],
+    actions: [],
+    choice: {
+      label: words.replacement,
+      options: [
+        { value: '', label: words.choose },
+        ...replacements.map((replacement) => ({
+          value: replacement.level.id,
+          label: formatLevel(replacement),
+        })),
+      ],
+      missing: words.missing,
+      describe: (value) => {
+        const chosen = replacements.find(({ level }) => level.id === value);
+        if (!chosen || !matters) return undefined;
+        // Also when it is none, so that the user hears that another choice made a difference.
+        return chosen.newOnLowest > 0 ? count(chosen.newOnLowest, onLowest) : noneOnLowest;
+      },
+      confirm: { label: texts.remove, run: (replacementId) => answer({ replacementId }) },
+    },
+    cancel: { label: texts.cancel, run: () => answer('cancel') },
+  };
 }
 
 /** Makes "a", "a and b" or "a, b and c". */

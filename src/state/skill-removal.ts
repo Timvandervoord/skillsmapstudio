@@ -6,7 +6,8 @@ import {
   removeOutcome,
   removeSkill,
 } from '../core/skill-operations';
-import type { Conversation, Question } from './conversation.svelte';
+import { askFirst } from './ask-first';
+import type { Conversation } from './conversation.svelte';
 import type { OpenDocument } from './open-document.svelte';
 
 /**
@@ -16,13 +17,8 @@ import type { OpenDocument } from './open-document.svelte';
  */
 export type RemovalResult = 'removed' | 'kept' | 'busy';
 
-type RemovalAnswer = (choice: 'remove' | 'cancel') => void;
-
 /**
  * Removes skills and learning outcomes. Asks first when something goes with them.
- *
- * The question has the numbers of the moment it was asked. That is enough, because the window with
- * the question blocks the rest of the app, including the shortcuts, so that nothing changes behind it.
  */
 export class SkillRemoval {
   readonly #document: OpenDocument;
@@ -45,7 +41,11 @@ export class SkillRemoval {
     const content = countSkillContent(map, skillId);
     if (content.outcomes + content.ratings === 0 && !content.hasDescription) return remove();
     const { name } = skill;
-    return this.#confirm((answer) => ({ code: 'remove-skill', name, content, answer }), remove);
+    return askFirst(
+      this.#conversation,
+      (answer) => ({ code: 'remove-skill', name, content, answer }),
+      remove,
+    );
   }
 
   async removeOutcome(outcomeId: Id): Promise<RemovalResult> {
@@ -60,7 +60,8 @@ export class SkillRemoval {
     const filledRows = countFilledRows(map, outcomeId);
     if (filledRows === 0) return remove();
     const { title } = outcome;
-    return this.#confirm(
+    return askFirst(
+      this.#conversation,
       (answer) => ({ code: 'remove-outcome', title, filledRows, answer }),
       remove,
     );
@@ -68,20 +69,6 @@ export class SkillRemoval {
 
   #change(operation: (map: SkillsMap) => OperationResult): RemovalResult {
     return this.#document.change(operation).ok ? 'removed' : 'kept';
-  }
-
-  /** @param remove looks again whether there is something to remove */
-  async #confirm(
-    createQuestion: (answer: RemovalAnswer) => Question,
-    remove: () => RemovalResult,
-  ): Promise<RemovalResult> {
-    if (this.#conversation.isBusy) return 'busy';
-    let result: RemovalResult = 'kept';
-    await this.#conversation.run(async () => {
-      const choice = await this.#conversation.ask(createQuestion);
-      if (choice === 'remove') result = remove();
-    });
-    return result;
   }
 }
 

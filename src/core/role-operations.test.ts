@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { bakery, ids, open, testId } from './fixtures/bakery';
-import { addRole, clearRating, removeRole, setRating, updateRole } from './role-operations';
+import {
+  addRole,
+  clearRating,
+  countRoleContent,
+  removeRole,
+  setRating,
+  updateRole,
+} from './role-operations';
 
 const [baker, seller] = bakery.roles;
 
@@ -57,6 +64,18 @@ describe('roles', () => {
   });
 });
 
+describe('countRoleContent', () => {
+  it('counts current and desired ratings together', () => {
+    expect(countRoleContent(bakery, ids.baker)).toEqual({ ratings: 4, hasDescription: false });
+    expect(countRoleContent(bakery, ids.seller)).toEqual({ ratings: 1, hasDescription: true });
+  });
+
+  it('counts nothing for a role without content', () => {
+    const map = open(addRole(bakery, { id: ids.unused, name: 'Driver', description: ' \u200b' }));
+    expect(countRoleContent(map, ids.unused)).toEqual({ ratings: 0, hasDescription: false });
+  });
+});
+
 describe('ratings', () => {
   it('are set on one side of one role', () => {
     const place = { roleId: ids.seller, skillId: ids.baking, side: 'desired' } as const;
@@ -95,6 +114,7 @@ it('throws for an id that does not exist, is taken, or is not a UUID', () => {
   const id = ids.unused;
   expect(() => updateRole(bakery, id, {})).toThrow(missing);
   expect(() => removeRole(bakery, id)).toThrow(missing);
+  expect(() => countRoleContent(bakery, id)).toThrow(missing);
   const place = { roleId: ids.baker, skillId: ids.baking, side: 'current' } as const;
   expect(() => setRating(bakery, place, id)).toThrow(missing);
   for (const wrong of [

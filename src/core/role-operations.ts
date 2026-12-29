@@ -12,6 +12,7 @@ import {
   withoutRating,
 } from './operation';
 import { type Id, type Role, roleSchema, type SkillsMap } from './schema';
+import { hasVisibleText } from './visible-text';
 
 const roleFields = roleSchema.omit({ id: true, ratings: true });
 
@@ -49,6 +50,27 @@ export function updateRole(
   const checked = checkFields(roleFields, { ...role, ...changes });
   if (!checked.ok) return checked;
   return succeed({ ...map, roles: replaceItem(map.roles, { ...role, ...checked.fields }) });
+}
+
+/** What disappears together with a role. */
+export interface RoleContent {
+  /** Current and desired together. */
+  ratings: number;
+  /** Whether there is a description with something to see. */
+  hasDescription: boolean;
+}
+
+/**
+ * Counts what goes with a role in `removeRole`.
+ *
+ * @throws when the role does not exist
+ */
+export function countRoleContent(map: SkillsMap, roleId: Id): RoleContent {
+  const { ratings, description } = findItem(map.roles, roleId, 'role');
+  return {
+    ratings: Object.keys(ratings.current).length + Object.keys(ratings.desired).length,
+    hasDescription: hasVisibleText(description),
+  };
 }
 
 /** Removes a role with its ratings. */

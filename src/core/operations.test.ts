@@ -60,6 +60,8 @@ function createActions(random: () => number) {
       // These only look at a mapping.
       | 'countLevelUse'
       | 'countRankChanges'
+      | 'countNewOnLowestLevel'
+      | 'countRoleContent'
       | 'countSkillContent'
       | 'countFilledRows'
       | 'isLowestLevel'

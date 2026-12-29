@@ -134,3 +134,23 @@ export function removeLevel(map: SkillsMap, levelId: Id, replacementId?: Id): Op
     })),
   });
 }
+
+function listLowestOutcomeIds(map: SkillsMap): Id[] {
+  const lowestId = map.levels[0]?.id;
+  return map.skills
+    .flatMap(({ outcomes }) => outcomes)
+    .filter(({ levelId }) => levelId === lowestId)
+    .map(({ id }) => id);
+}
+
+/**
+ * Counts the learning outcomes that `moveLevel` or `removeLevel` puts on the lowest level, where they
+ * can never be missing. The ones that were on the lowest level already do not count.
+ *
+ * @param before the document without the change
+ * @param after the document that the operation gave
+ */
+export function countNewOnLowestLevel(before: SkillsMap, after: SkillsMap): number {
+  const alreadyLowest = new Set(listLowestOutcomeIds(before));
+  return listLowestOutcomeIds(after).filter((id) => !alreadyLowest.has(id)).length;
+}

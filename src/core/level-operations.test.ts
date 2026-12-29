@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { bakery, deepFreeze, ids, open, testId } from './fixtures/bakery';
+import { createScale, levelId } from './fixtures/scale';
 import {
   addLevel,
   countLevelUse,
+  countNewOnLowestLevel,
   countRankChanges,
   moveLevel,
   removeLevel,
@@ -172,6 +174,74 @@ describe('countRankChanges', () => {
     [ids.all, 0, { ratings: 5, outcomes: 3 }],
   ])('counts for moving %s to rank %i', (levelId, rank, expected) => {
     expect(countRankChanges(bakery, levelId, rank)).toEqual(expected);
+  });
+});
+
+describe('countNewOnLowestLevel', () => {
+  /** One outcome at rank 0, two at rank 1, four at the highest rank, and one without a level. */
+  const createMap = (levelCount: number) => {
+    const highest = levelCount - 1;
+    const onHighest = ['e', 'f', 'g', 'h'].map((title): [string, number] => [title, highest]);
+    const lowOutcomes: [string, number | null][] = [
+      ['a', 0],
+      ['b', 1],
+      ['c', null],
+    ];
+    return createScale(levelCount, [
+      { current: null, desired: null, outcomes: lowOutcomes },
+      { current: 1, desired: 0, outcomes: [['d', 1], ...onHighest] },
+    ]);
+  };
+  const countForMove = (levelCount: number, from: number, to: number) => {
+    const map = createMap(levelCount);
+    return countNewOnLowestLevel(map, open(moveLevel(map, levelId(from), to)));
+  };
+  const countForRemoval = (levelCount: number, rank: number, replacement?: number) => {
+    const map = createMap(levelCount);
+    const replacementId = replacement === undefined ? undefined : levelId(replacement);
+    return countNewOnLowestLevel(map, open(removeLevel(map, levelId(rank), replacementId)));
+  };
+
+  // On a scale of 2, rank 1 is also the highest rank, so it has six outcomes.
+  it.each([
+    ['the lowest level up', 2, 0, 1, 6],
+    ['the highest level to the bottom', 2, 1, 0, 6],
+    ['the lowest level up', 3, 0, 1, 2],
+    ['the lowest level to the top', 3, 0, 2, 2],
+    ['the highest level to the bottom', 3, 2, 0, 4],
+    ['levels above the lowest', 3, 1, 2, 0],
+    ['the lowest level up', 11, 0, 1, 2],
+    ['the lowest level to the top', 11, 0, 10, 2],
+    ['the highest level to the bottom', 11, 10, 0, 4],
+    ['a level without outcomes to the bottom', 11, 5, 0, 0],
+    ['levels above the lowest', 11, 10, 1, 0],
+    ['nothing', 11, 0, 0, 0],
+  ])('counts for moving %s, with %i levels', (_, levelCount, from, to, expected) => {
+    expect(countForMove(levelCount, from, to)).toBe(expected);
+  });
+
+  it.each([
+    // The outcome of the removed level was on the lowest level already, wherever it goes.
+    ['the lowest by the next one', 3, 0, 1, 2],
+    ['the lowest by the highest', 3, 0, 2, 2],
+    ['a level by the lowest', 3, 1, 0, 2],
+    ['the highest by the lowest', 3, 2, 0, 4],
+    ['a level by a higher one', 3, 1, 2, 0],
+    ['the lowest by the next one', 11, 0, 1, 2],
+    ['the highest by the lowest', 11, 10, 0, 4],
+    ['the highest by another one', 11, 10, 5, 0],
+  ])('counts for replacing %s, with %i levels', (_, levelCount, rank, replacement, expected) => {
+    expect(countForRemoval(levelCount, rank, replacement)).toBe(expected);
+  });
+
+  it('counts for removing a level that nothing uses', () => {
+    expect(countForRemoval(11, 5)).toBe(0);
+    const map = open(addLevel(bakery, { id: ids.unused, name: 'Extra' }, 0));
+    // The outcomes of `some` are not on the lowest level yet: `none` becomes that.
+    expect(countNewOnLowestLevel(map, open(removeLevel(map, ids.unused)))).toBe(0);
+    const unusedLowest = deepFreeze({ ...bakery, roles: [] });
+    const result = open(removeLevel(unusedLowest, ids.none));
+    expect(countNewOnLowestLevel(unusedLowest, result)).toBe(2);
   });
 });
 

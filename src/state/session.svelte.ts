@@ -8,7 +8,9 @@ import type { TabSlot } from '../platform/tab-slot';
 import { Autosave } from './autosave.svelte';
 import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
+import { LevelChanges } from './level-changes';
 import { OpenDocument } from './open-document.svelte';
+import { RoleRemoval } from './role-removal';
 import { SkillRemoval } from './skill-removal';
 import { SpecificationPanel } from './specification-panel.svelte';
 
@@ -26,6 +28,8 @@ export class Session {
   readonly autosave: Autosave;
   readonly actions: FileActions;
   readonly removal: SkillRemoval;
+  readonly roleRemoval: RoleRemoval;
+  readonly levelChanges: LevelChanges;
   readonly panel: SpecificationPanel;
   #isReady = $state(false);
   readonly #platform: Platform;
@@ -41,6 +45,8 @@ export class Session {
     });
     this.panel = new SpecificationPanel(this.document);
     this.removal = new SkillRemoval(this.document, this.conversation);
+    this.roleRemoval = new RoleRemoval(this.document, this.conversation);
+    this.levelChanges = new LevelChanges(this.document, this.conversation);
     this.actions = new FileActions(this.document, platform.files, this.conversation, getTexts);
   }
 
