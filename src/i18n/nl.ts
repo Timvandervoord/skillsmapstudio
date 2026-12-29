@@ -68,6 +68,35 @@ export const nl: Texts = {
     of: 'van',
     removed: 'is verwijderd. Aantal skills:',
   },
+  roleList: {
+    heading: 'Rollen',
+    newName: 'Nieuwe rol',
+    add: 'Toevoegen',
+    name: 'Naam',
+    description: 'Omschrijving',
+    remove: 'Verwijderen',
+    added: 'is toegevoegd.',
+    removed: 'is verwijderd.',
+    count: 'Aantal rollen:',
+  },
+  matrix: {
+    label: 'Niveau per skill en rol',
+    intro:
+      'Kies per skill welk niveau een rol nu heeft (huidig) en welk niveau nodig is (gewenst). Een streepje betekent: nog niet ingeschat.',
+    skill: 'Skill',
+    sides: { current: 'Huidig', desired: 'Gewenst' },
+    unrated: 'nog niet ingeschat',
+    show: 'Tonen',
+    views: {
+      both: 'Huidig en gewenst',
+      current: 'Alleen huidig',
+      desired: 'Alleen gewenst',
+    },
+    skip: 'Matrix overslaan',
+    needsSkills: 'Er zijn nog geen skills om in te schatten.',
+    goToSkills: 'Voeg ze toe bij Skills',
+    needsRoles: 'Er zijn nog geen rollen. Voeg er hierboven een toe, zoals “Teamleider”.',
+  },
   levelList: {
     intro: 'Een niveau zegt hoe goed iemand een skill beheerst, van laag (0) naar hoog.',
     level: 'Niveau',
@@ -149,6 +178,7 @@ export const nl: Texts = {
     tooMany: {
       level: `Een mapping mag maximaal ${limits.levels} niveaus hebben. Verwijder er eerst een om een ander toe te voegen.`,
       skill: `Een mapping mag maximaal ${limits.skills} skills hebben. Verwijder er eerst een om een andere toe te voegen.`,
+      role: `Een mapping mag maximaal ${limits.roles} rollen hebben. Verwijder er eerst een om een andere toe te voegen.`,
       outcome: `Een skill mag maximaal ${limits.outcomesPerSkill} leeruitkomsten hebben. Verwijder er eerst een om een andere toe te voegen.`,
       row: `Een leeruitkomst mag maximaal ${limits.rowsPerOutcome} regels hebben. Verwijder er eerst een om een andere toe te voegen.`,
     },
@@ -411,8 +441,6 @@ export const nl: Texts = {
     },
     mapping: {
       name: 'Mapping',
-      empty: 'Nog niets om in te schatten. Hier komt per skill en rol het niveau te staan.',
-      kept: 'Wat er al is ingevuld, staat in deze mapping en blijft erin als je opslaat.',
     },
     profile: {
       name: 'Skillsprofiel',

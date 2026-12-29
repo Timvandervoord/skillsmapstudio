@@ -306,3 +306,15 @@ describe('automatic saving', () => {
     ]);
   });
 });
+
+it('keeps what the matrix shows until another document is open', async () => {
+  await session.start();
+  session.document.replace(bakery, 'saved');
+  expect(session.ratingView).toBe('both');
+  session.ratingView = 'desired';
+  session.document.change((map) => updateMapping(map, { title: 'Shop' }));
+  session.document.undo();
+  expect(session.ratingView).toBe('desired');
+  await session.actions.copy();
+  expect(session.ratingView).toBe('both');
+});

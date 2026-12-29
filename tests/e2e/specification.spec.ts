@@ -3,6 +3,7 @@ import { bakery, ids, testId } from '../../src/core/fixtures/bakery';
 import { createScale, levelId } from '../../src/core/fixtures/scale';
 import { limits } from '../../src/core/limits';
 import type { LearningOutcome, OutcomeRow, Skill, SkillsMap } from '../../src/core/schema';
+import { createLargeMap } from '../../src/state/fixtures/large-map';
 import {
   downloadRoute,
   expectAccessible,
@@ -661,6 +662,93 @@ for (const { width, height } of [
       await page.goBack();
       await expect(page.getByRole('heading', { level: 2, name: 'Levels' })).toBeVisible();
       await expect(page.getByRole('main')).toBeFocused();
+    });
+  });
+}
+
+for (const { width, height, fontSize } of [
+  { width: 640, height: 800, fontSize: 16 },
+  { width: 768, height: 600, fontSize: 16 },
+  { width: 1024, height: 700, fontSize: 16 },
+  { width: 1279, height: 800, fontSize: 16 },
+  { width: 640, height: 800, fontSize: 28 },
+  { width: 768, height: 600, fontSize: 28 },
+  { width: 1024, height: 800, fontSize: 28 },
+  { width: 1279, height: 800, fontSize: 28 },
+]) {
+  test.describe(`with two notices, ${width} by ${height} px and text of ${fontSize} px`, () => {
+    test.use({ viewport: { width, height } });
+
+    test('keeps the notices readable and the panel usable', async ({ page }) => {
+      const browser = await page.context().newCDPSession(page);
+      await browser.send('Page.setFontSizes', { fontSizes: { standard: fontSize } });
+      await page.addInitScript(() => {
+        LockManager.prototype.request = () => Promise.reject(new DOMException('', 'SecurityError'));
+      });
+      const large = createLargeMap(limits.fileBytes * 0.95);
+      const skills = large.skills.map((skill, index) =>
+        index === 0 ? { ...skill, description: '', outcomes: [] } : skill,
+      );
+      await openFile(page, { ...large, skills });
+      await button(page, 'Skill 0').click();
+      const panel = specification(page, 'Skill 0');
+      await expect(panel).toBeVisible();
+      const notices = page.getByRole('status', { name: 'Notices' }).getByRole('paragraph');
+      await expect(notices).toHaveCount(2);
+
+      // Opening the panel does not move the page, so the first notice is still there to read. In a low
+      // window the panel follows the notices, and there the page goes to the panel.
+      if (height >= 25 * fontSize) expect(await page.evaluate(() => scrollY)).toBe(0);
+      for (const notice of await notices.all()) {
+        const covers = await notice.evaluate((element) => {
+          scrollTo(0, 0);
+          const box = element.getBoundingClientRect();
+          const found = new Set<string>();
+          // Not in the rounded corners
+          for (let x = box.left + 8; x < box.right - 4; x += 24) {
+            for (let y = box.top + 8; y < box.bottom - 4; y += 8) {
+              // From the top of the page, and only further when the notice is longer than the window
+              const dock = document.querySelector('nav')?.getBoundingClientRect().top ?? 0;
+              scrollTo(0, y < Math.min(dock, innerHeight) ? 0 : y - innerHeight / 2);
+              const top = document.elementFromPoint(x, y - scrollY);
+              if (!top || !element.contains(top)) found.add(top?.tagName ?? 'nothing');
+              scrollTo(0, 0);
+            }
+          }
+          return [...found];
+        });
+        expect(covers).toEqual([]);
+      }
+
+      expect((await panel.boundingBox())?.height).toBeGreaterThan(300);
+      expect(await measureOverflow(page)).toBe(0);
+      for (const key of ['Tab', 'Shift+Tab']) {
+        for (let step = 0; step < 25; step += 1) {
+          await page.keyboard.press(key);
+          // After the last element, the focus is outside the page for a moment.
+          if ((await page.locator(':focus').count()) === 0) continue;
+          await expect(page.locator(':focus')).toBeInViewport();
+          expect(await findCover(page)).toBeUndefined();
+        }
+      }
+
+      // With a mouse, everything in the panel comes in view without leaving it.
+      await page.evaluate(() => scrollTo(0, 0));
+      const add = button(page, 'Add a learning outcome');
+      const box = await panel.boundingBox();
+      if (!box) throw new Error('No panel');
+      await page.mouse.move(box.x + box.width / 2, Math.min(box.y + 20, height - 10));
+      const isReached = () =>
+        add.evaluate((element) => {
+          const { left, right, top, bottom } = element.getBoundingClientRect();
+          return element.contains(
+            document.elementFromPoint((left + right) / 2, (top + bottom) / 2),
+          );
+        });
+      await expect(async () => {
+        await page.mouse.wheel(0, 300);
+        expect(await isReached()).toBe(true);
+      }).toPass();
     });
   });
 }

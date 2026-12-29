@@ -10,6 +10,7 @@ import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
 import { LevelChanges } from './level-changes';
 import { OpenDocument } from './open-document.svelte';
+import type { RatingView } from './rating-view';
 import { RoleRemoval } from './role-removal';
 import { SkillRemoval } from './skill-removal';
 import { SpecificationPanel } from './specification-panel.svelte';
@@ -31,6 +32,8 @@ export class Session {
   readonly roleRemoval: RoleRemoval;
   readonly levelChanges: LevelChanges;
   readonly panel: SpecificationPanel;
+  /** What the matrix shows. Here, so that it stays while the user visits another part of the app. */
+  ratingView = $state<RatingView>('both');
   #isReady = $state(false);
   readonly #platform: Platform;
   readonly #getTexts: () => DocumentTexts;
@@ -41,6 +44,7 @@ export class Session {
     this.autosave = new Autosave(platform.autosaves, () => this.#createAutosave());
     this.document = new OpenDocument((change) => {
       this.panel.follow(change);
+      if (change === 'replaced') this.ratingView = 'both';
       this.autosave.schedule();
     });
     this.panel = new SpecificationPanel(this.document);

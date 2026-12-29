@@ -4,6 +4,7 @@
   import Icon from './Icon.svelte';
   import LevelsSection from './LevelsSection.svelte';
   import MappingField from './MappingField.svelte';
+  import MappingSection from './MappingSection.svelte';
   import { sectionIcons } from './section-icons';
   import SkillsSection from './SkillsSection.svelte';
   import { getTexts } from './texts';
@@ -12,7 +13,6 @@
 
   const texts = $derived(getTexts());
   const document = $derived(session.document);
-  const hasContent = $derived(document.map !== undefined && hasContentFor(section, document.map));
 </script>
 
 <main class="sheet" tabindex="-1">
@@ -25,11 +25,13 @@
       <SkillsSection {session} />
     {:else if section === 'levels'}
       <LevelsSection {session} />
+    {:else if section === 'mapping'}
+      <MappingSection {session} />
     {:else}
       <div class="empty">
         <Icon name={sectionIcons[section]} large />
         <p>
-          {#if hasContent}
+          {#if document.map && hasContentFor(section, document.map)}
             {texts.sections[section].kept}
             {texts.sections.notShown}
           {:else}

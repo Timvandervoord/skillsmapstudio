@@ -32,6 +32,15 @@
 
   let element: HTMLElement;
 
+  /**
+   * Without scrolling, because that would take the notices above the panel out of view. The panel is
+   * in view already, except where it is a normal part of the page.
+   */
+  function takeFocus(panelElement: HTMLElement): void {
+    const preventScroll = getComputedStyle(panelElement).position !== 'static';
+    panelElement.focus({ preventScroll });
+  }
+
   function toggleEditing(): void {
     feedback.clear();
     if (panel.isEditing) panel.stopEditing();
@@ -51,6 +60,15 @@
     close();
   }
 
+  /**
+   * Below notices, the panel can continue behind the dock. The browser itself does not scroll to a
+   * field that is partly in view.
+   */
+  function handleKeyRelease({ key, target }: KeyboardEvent): void {
+    if (key !== 'Tab' || !isCovering || !(target instanceof HTMLElement)) return;
+    if (target !== element && element.contains(target)) target.scrollIntoView({ block: 'nearest' });
+  }
+
   // Undo and redo can take away the field with the focus. This runs before the page changes.
   $effect.pre(() => {
     void skill;
@@ -66,7 +84,7 @@
   });
 </script>
 
-<svelte:window onkeydown={handleKey} />
+<svelte:window onkeydown={handleKey} onkeyup={handleKeyRelease} />
 
 <section
   bind:this={element}
@@ -74,7 +92,7 @@
   role={isCovering ? 'main' : 'complementary'}
   tabindex="-1"
   aria-labelledby={headingId}
-  {@attach (panelElement) => panelElement.focus()}
+  {@attach takeFocus}
 >
   <div class="bar">
     <p>{texts.label}</p>
@@ -216,6 +234,21 @@
     .bar {
       margin-inline: calc(-1 * var(--space-4));
       padding-inline: var(--space-4);
+    }
+  }
+
+  /* Stays in the row of the sheet, so that it never covers the notices above that. At the top of the
+     page it can then continue behind the dock, so at its end the page has to scroll along. In px,
+     because with enlarged text this is also for a window that counts as a small screen. */
+  @media (width >= 640px) and (width < 80rem) {
+    section {
+      position: sticky;
+      top: calc(var(--island-height) + 2 * var(--page-margin-block));
+      right: auto;
+      bottom: auto;
+      justify-self: end;
+      margin-inline-end: var(--page-margin-inline);
+      overscroll-behavior: auto;
     }
   }
 

@@ -13,7 +13,13 @@
   import Dialog from './Dialog.svelte';
   import Dock from './Dock.svelte';
   import { createDocumentTexts } from './document-texts';
-  import { createFocusKeeper, focusAfterLevel, focusAfterSkill, focusFirst } from './focus';
+  import {
+    createFocusKeeper,
+    focusAfterLevel,
+    focusAfterRole,
+    focusAfterSkill,
+    focusFirst,
+  } from './focus';
   import Logo from './Logo.svelte';
   import Menu from './Menu.svelte';
   import Notices from './Notices.svelte';
@@ -41,7 +47,7 @@
   /** Whether the panel lies on top of the sheet, so that nobody can use the sheet. */
   const isCovered = $derived(panel.skill !== undefined && !hasRoomForPanel.current);
 
-  // Undo and redo can take away the skill or level with the focus, in a list or in the panel. This
+  // Undo and redo can take away the skill, level or role with the focus, in a list or in the panel. This
   // runs before the page changes.
   const skills = $derived(map?.skills ?? []);
   const levels = $derived(listFromHigh(map?.levels ?? []));
@@ -51,8 +57,13 @@
   const keepLevelFocus = createFocusKeeper('level', (position) => {
     void focusAfterLevel(levels, position);
   });
+  const roles = $derived(map?.roles ?? []);
+  const keepRoleFocus = createFocusKeeper('role', (position, lost) => {
+    void focusAfterRole(roles, position, lost);
+  });
   $effect.pre(() => keepSkillFocus(skills.map(({ id }) => id)));
   $effect.pre(() => keepLevelFocus(levels.map(({ level }) => level.id)));
+  $effect.pre(() => keepRoleFocus(roles.map(({ id }) => id)));
 
   /** Closes the panel if it lies on top of the part that the user asks for. */
   function uncoverSheet(): void {
@@ -177,6 +188,14 @@
 
     .has-panel > :global(nav) {
       grid-row: 4;
+    }
+  }
+
+  /* On top of the sheet and below the notices, which stay readable. In px, like in the panel. */
+  @media (width >= 640px) and (width < 80rem) {
+    .has-panel > :global(section),
+    .has-panel > .part > :global(main) {
+      grid-area: 3 / 1;
     }
   }
 

@@ -5,6 +5,7 @@ import { languages } from '../core/language';
 import { addLevel, updateLevel } from '../core/level-operations';
 import { limits } from '../core/limits';
 import type { OperationResult } from '../core/operation';
+import { addRole, updateRole } from '../core/role-operations';
 import {
   addOutcome,
   addRow,
@@ -38,6 +39,13 @@ describe.each(languages)('in %s', (language) => {
       limits.textLength,
       updateLevel(bakery, ids.some, { [field]: long }),
     ]),
+    ['name', 'role', limits.nameLength, updateRole(bakery, ids.baker, { name: long })],
+    [
+      'description',
+      'role',
+      limits.textLength,
+      updateRole(bakery, ids.baker, { description: long }),
+    ],
     ['title', 'outcome', limits.nameLength, updateOutcome(bakery, ids.bread, { title: long })],
     [
       'description',
@@ -91,6 +99,12 @@ describe.each(languages)('in %s', (language) => {
     const levels = createScale(limits.levels, []);
     const refusedLevel = refuse(addLevel(levels, { id: ids.unused, name: 'New' }, 0));
     expect(describeIt(refusedLevel, 'level')).toContain(`${limits.levels} ${items.levels}`);
+
+    const [role] = bakery.roles;
+    if (!role) throw new Error('Expected a role');
+    const roles = { ...bakery, roles: fill(role, limits.roles) };
+    const refusedRole = refuse(addRole(roles, { id: ids.unused, name: 'New' }));
+    expect(describeIt(refusedRole, 'role')).toContain(`${limits.roles} ${items.roles}`);
   });
 
   it('has its own words for every other reason', () => {

@@ -102,6 +102,37 @@ export const en = {
     of: 'of',
     removed: 'was removed. Number of skills:',
   },
+  roleList: {
+    heading: 'Roles',
+    newName: 'New role',
+    add: 'Add',
+    name: 'Name',
+    description: 'Description',
+    remove: 'Remove',
+    // These follow the name of the role. The number of roles comes after the last one.
+    added: 'was added.',
+    removed: 'was removed.',
+    count: 'Number of roles:',
+  },
+  /** The table with a level for each skill and role. */
+  matrix: {
+    label: 'Level for each skill and role',
+    intro:
+      'For each skill, choose the level a role has now (current) and the level it needs (desired). A dash means: not rated yet.',
+    skill: 'Skill',
+    sides: { current: 'Current', desired: 'Desired' },
+    unrated: 'not rated yet',
+    show: 'Show',
+    views: {
+      both: 'Current and desired',
+      current: 'Only current',
+      desired: 'Only desired',
+    },
+    skip: 'Skip the matrix',
+    needsSkills: 'There are no skills to rate yet.',
+    goToSkills: 'Add them under Skills',
+    needsRoles: 'There are no roles yet. Add one above, such as “Team leader”.',
+  },
   levelList: {
     intro: 'A level tells how well someone masters a skill, from low (0) to high.',
     level: 'Level',
@@ -188,6 +219,7 @@ export const en = {
     tooMany: {
       level: `A mapping can have at most ${limits.levels} levels. Remove one first to add another.`,
       skill: `A mapping can have at most ${limits.skills} skills. Remove one first to add another.`,
+      role: `A mapping can have at most ${limits.roles} roles. Remove one first to add another.`,
       outcome: `A skill can have at most ${limits.outcomesPerSkill} learning outcomes. Remove one first to add another.`,
       row: `A learning outcome can have at most ${limits.rowsPerOutcome} rows. Remove one first to add another.`,
     },
@@ -425,8 +457,6 @@ export const en = {
     },
     mapping: {
       name: 'Mapping',
-      empty: 'Nothing to assess yet. This is where the level for each skill and role will appear.',
-      kept: 'What has been filled in so far is in this mapping, and stays in it when you save.',
     },
     profile: {
       name: 'Skills profile',

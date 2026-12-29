@@ -3,16 +3,14 @@
   import type { Skill } from '../core/schema';
   import { addSkill, moveSkill } from '../core/skill-operations';
   import { createId } from '../core/skills-map';
+  import type { ChangeResult } from '../state/open-document.svelte';
   import type { Session } from '../state/session.svelte';
-  import { describeRefusal } from './describe-refusal';
+  import AddField from './AddField.svelte';
   import { describeSkillChange, type SkillChange } from './describe-skill-change';
-  import { keepHistoryKeys } from './draft-keys';
   import { Feedback } from './feedback.svelte';
   import { focusAfterSkill } from './focus';
   import Icon from './Icon.svelte';
-  import Refusal from './Refusal.svelte';
   import { sectionIcons } from './section-icons';
-  import { ignoreHeldEnter } from './single-press';
   import SkillItem from './SkillItem.svelte';
   import { getTexts } from './texts';
 
@@ -23,36 +21,13 @@
 
   const feedback = untrack(() => new Feedback<SkillChange>(session));
 
-  let newName = $state('');
-  let nameField: HTMLInputElement;
-  const nameId = 'new-skill';
-  const refusalId = $props.id();
-  const addRefusal = $derived.by(() => {
-    const refusal = feedback.findRefusal(nameId);
-    return refusal && describeRefusal(refusal, 'skill', getTexts());
-  });
-
-  async function add(event: SubmitEvent): Promise<void> {
-    event.preventDefault();
-    const name = newName;
-    const id = createId();
-    const result = session.document.change((current) => addSkill(current, { id, name }));
+  function add(name: string): ChangeResult {
+    const result = session.document.change((map) => addSkill(map, { id: createId(), name }));
     if (result.ok) {
-      newName = '';
       const count = skills.length;
       feedback.tell({ code: 'added', name, position: count - 1, count });
-    } else {
-      feedback.refuse(nameId, result.error);
     }
-    nameField.focus();
-    await tick();
-    // The list became longer, or an explanation appeared below the field.
-    nameField.scrollIntoView({ block: 'nearest' });
-  }
-
-  function handleKey(event: KeyboardEvent): void {
-    ignoreHeldEnter(event);
-    if (newName !== '') keepHistoryKeys(event);
+    return result;
   }
 
   async function move({ id, name }: Skill, position: number, button: HTMLElement): Promise<void> {
@@ -105,34 +80,9 @@
   </div>
 {/if}
 
-<form onsubmit={add}>
-  <label for={nameId}>{texts.newName}</label>
-  <div class="entry">
-    <input
-      bind:this={nameField}
-      bind:value={newName}
-      id={nameId}
-      class="text-field"
-      type="text"
-      autocomplete="off"
-      aria-invalid={addRefusal ? 'true' : undefined}
-      aria-describedby={refusalId}
-      oninput={() => feedback.clear()}
-      onkeydown={handleKey}
-    />
-    <button
-      class="button"
-      type="submit"
-      onclick={(event) => {
-        // The second click of a double click would add a skill without a name.
-        if (event.detail > 1) event.preventDefault();
-      }}
-    >
-      <Icon name="plus-lg" />{texts.add}
-    </button>
-  </div>
-  <Refusal id={refusalId} text={addRefusal} />
-</form>
+<div class="new">
+  <AddField id="new-skill" item="skill" {texts} {feedback} {add} />
+</div>
 
 <style>
   /* The field to add the first one stays close */
@@ -146,26 +96,7 @@
     list-style: none;
   }
 
-  form {
-    max-width: var(--text-width);
+  .new {
     margin-top: var(--space-6);
-  }
-
-  label {
-    display: block;
-    margin-bottom: var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .entry {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .entry > input {
-    flex: 1 1 10rem;
-    width: auto;
   }
 </style>

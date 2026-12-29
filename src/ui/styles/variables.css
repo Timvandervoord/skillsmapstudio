@@ -28,6 +28,9 @@
   --color-error: #b42318;
   --color-backdrop: rgb(33 37 41 / 45%);
   --opacity-disabled: 0.5;
+  /* The levels in between get a mix of these two */
+  --color-rank-lowest: #e3eaf3;
+  --color-rank-highest: #9cc3fb;
 
   --island-blur: 10px;
 
@@ -81,6 +84,10 @@
     100dvh - var(--island-height) - var(--dock-height) - 4 * var(--page-margin-block)
   );
 
+  /* Never so wide that there is no room for a cell next to the skills */
+  --matrix-skill-width: min(16rem, 38vw);
+  --matrix-cell-width: min(8rem, 30vw);
+
   --focus-ring: 2px solid var(--color-accent);
   --focus-offset: 2px;
   --transition: 120ms ease-out;
@@ -92,6 +99,8 @@
     --page-margin-block: var(--space-2);
     --page-margin-inline: var(--space-2);
     --sheet-padding: var(--space-4);
+    --matrix-skill-width: min(9rem, 38vw);
+    --matrix-cell-width: min(6.5rem, 30vw);
   }
 }
 

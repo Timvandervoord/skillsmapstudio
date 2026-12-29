@@ -14,14 +14,14 @@ it.each(['', '#', '#unknown', '#Mapping', '#mapping/1', '#constructor', '#%E0%A4
 );
 
 it.each([
-  ['nothing but levels', { skills: [], roles: [] }, ['levels']],
-  ['only skills', { roles: [] }, ['skills', 'mapping', 'levels']],
-  ['only roles', { skills: [], roles: withoutRatings() }, ['mapping', 'profile', 'levels']],
-  ['no ratings', { roles: withoutRatings() }, ['skills', 'mapping', 'profile', 'levels']],
-  ['everything', {}, ['skills', 'mapping', 'profile', 'gaps', 'levels']],
-])('finds the sections that have content in a mapping with %s', (_, changes, expected) => {
+  ['nothing but levels', { skills: [], roles: [] }, []],
+  ['only skills', { roles: [] }, []],
+  ['no ratings', { roles: withoutRatings() }, ['profile']],
+  ['everything', {}, ['profile', 'gaps']],
+])('finds what the app cannot show yet of a mapping with %s', (_, changes, expected) => {
   const map = { ...bakery, ...changes };
-  expect(sections.filter((section) => hasContentFor(section, map))).toEqual(expected);
+  const later = ['profile', 'gaps'] as const;
+  expect(later.filter((section) => hasContentFor(section, map))).toEqual(expected);
 });
 
 function withoutRatings() {

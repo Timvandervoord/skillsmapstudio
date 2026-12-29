@@ -20,8 +20,8 @@ export interface RoleSide {
 
 export type LevelRanking = ReadonlyMap<Id, RankedLevel>;
 
-export function rankLevels(map: SkillsMap): LevelRanking {
-  return new Map(map.levels.map((level, rank) => [level.id, { level, rank }]));
+export function rankLevels({ levels }: Pick<SkillsMap, 'levels'>): LevelRanking {
+  return new Map(levels.map((level, rank) => [level.id, { level, rank }]));
 }
 
 function getRankedLevel(ranking: LevelRanking, levelId: Id): RankedLevel {

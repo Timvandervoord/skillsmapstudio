@@ -496,12 +496,12 @@ test('tells that a part has information that it cannot show yet', async ({ page 
   const link = (name: string) =>
     page.getByRole('navigation').getByRole('link', { name, exact: true });
   await expect(main).toContainText('No skills yet.');
-  await link('Mapping').click();
+  await link('Skills profile').click();
   await expect(main).toContainText('yet. This is where');
 
   await downloadRoute.open(page, example, () => chooseInMenuWithKeyboard(page, 'Open'));
   await expect(title(page)).toHaveValue('Bakery de Korenbloem 🥐');
-  for (const name of ['Mapping', 'Skills profile', 'Gap analysis']) {
+  for (const name of ['Skills profile', 'Gap analysis']) {
     await link(name).click();
     await expect(main).toContainText('This version of the app cannot show');
     await expect(main).not.toContainText('yet. This is where');
