@@ -72,14 +72,14 @@ Ontwerp: 6 (Opbouw, Start), 8.
 - Nadert een mapping 5 MB, dan waarschuwt de app. Een wijziging die eroverheen gaat, wordt geweigerd met uitleg, zodat elk
   opgeslagen bestand weer te openen is.
 
-## [ ] Mijlpaal 3: skills en leeruitkomsten
+## [x] Mijlpaal 3: skills en leeruitkomsten
 
 Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 
 - Skillslijst en specificatie met lezen en bewerken in ULO-format.
 - In `core`: tellen wat er meegaat bij het verwijderen van een skill, en of een niveau het laagste is (voor keuzelijst en waarschuwing).
-- Beslis of een verplichte naam van alleen onzichtbare tekens geldig is. `schema.ts` staat die nu toe; `hasVisibleText` in `core` herkent hem.
-- Toon per foutcode een eigen uitleg. `MappingField.svelte` kent maar twee redenen; neem dat patroon niet over.
+- Een verplichte naam van alleen onzichtbare tekens is ongeldig, ook in een bestand.
+- Toon per foutcode een eigen uitleg.
 
 **Klaar als:**
 - E2e: skill maken, leeruitkomst met een R-, V- en K-regel invullen, sluiten, heropenen, alles staat er.
@@ -92,6 +92,8 @@ Ontwerp: 5 (Zin uit een regel), 6 (Skills).
 Ontwerp: 4 (Niveaus wijzigen), 6 (Mapping, Niveaus).
 
 - In `core`: tellen hoeveel inschattingen er meegaan bij het verwijderen van een rol.
+- Tussen 640 en 1280 px bedekt het specificatiepaneel een deel van een blijvende melding, zoals over automatisch bewaren.
+  Zorg dat die leesbaar blijft.
 - Voorleggen aan Tim: uitleg bij het toevoegen van een niveau onder bestaande niveaus, omdat alle rangen dan opschuiven, en
   vooraf melden dat leeruitkomsten door verplaatsen of verwijderen op het laagste niveau komen.
 

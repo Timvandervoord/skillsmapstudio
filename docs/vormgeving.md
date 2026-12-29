@@ -72,8 +72,9 @@ gebruiker. De 44 px, de marges en de rondingen staan vast in px.
   zoals titel en ondertitel op een metrokaart.
 - **Dock onderin:** de vijf onderdelen, elk met pictogram én tekst. Het actieve onderdeel heeft een lichtblauw vlak. Inhoud
   krijgt genoeg ruimte onderaan, zodat het dock nooit iets afdekt, ook niet het element met focus.
-- **Paneel rechts:** de skill-specificatie, 640 px breed. Onder 1280 px schuift het over het werkblad en onder 640 px
-  vult het de onderkant van het scherm.
+- **Paneel rechts:** de skill-specificatie, 640 px breed. Vanaf 1280 px staat het naast het werkblad. Daaronder ligt het
+  eroverheen en is het werkblad niet bereikbaar met toetsenbord of schermlezer; eilanden en dock blijven bruikbaar.
+  Onder 640 px vult het de onderkant van het scherm, boven het dock.
 - **Startvenster:** gecentreerd venster met logo, korte uitleg, een blauwe knop Nieuwe mapping en witte knoppen
   voor Bestand openen en Voorbeeld bekijken.
 - **Smal scherm:** het dock toont alleen pictogrammen met een toegankelijke naam. Aanraakvlakken zijn minimaal 44 px.

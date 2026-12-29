@@ -6,18 +6,22 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 ## Status
 
-SkillsMapStudio is in development. You can make a mapping and save it, but you **cannot add skills yet**, so it is not useful for real work.
+SkillsMapStudio is in development. You can describe skills and their learning outcomes, but you **cannot add roles or compare levels yet**, so it does not show skills gaps.
 
 What you can do now, in Dutch or English:
 
 - start a mapping and give it a title and a description
+- add, rename, reorder and remove skills
+- open the specification of a skill, to read it or to edit its description and learning outcomes
+- write a learning outcome as rows for responsibility, skill and knowledge, with an example sentence for each row, and optionally give it a level
 - save it as a file, open it again and make a copy
 - undo and redo up to 50 steps
 - close or reload the page and go on where you left off, because the browser keeps your work automatically
 
 What does not work yet:
 
-- adding or changing skills, learning outcomes, roles, ratings and levels; if a file has them, they stay in it, but the app does not show them
+- adding or changing roles and ratings; if a file has them, they stay in it, but the app does not show them
+- changing the levels; a new mapping has six standard levels, from 0 to 5, and a mapping from a file keeps its own
 - the skills profile, the gap analysis and the radar chart
 - exporting, the example and the manual; their buttons are visible but disabled
 

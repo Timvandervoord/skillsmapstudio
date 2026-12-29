@@ -109,6 +109,8 @@ Regels:
 - De **rang** van een niveau is de positie in `levels`, vanaf 0. Rang en nummer worden nooit opgeslagen.
 - Een ontbrekende sleutel in `ratings` betekent "nog niet ingeschat". Dat is iets anders dan rang 0.
 - Elke verwijzing bestaat, elk id is uniek binnen het document.
+- De naam van een niveau, skill of rol is verplicht. Een naam zonder zichtbare tekens is leeg en dus ongeldig, in de schermen
+  en bij het openen van een bestand. Dezelfde skillnaam mag vaker voorkomen.
 - Verwijder je een skill, dan verdwijnen ook de leeruitkomsten en inschattingen ervan.
 - Afgeleide gegevens (profiel, gap, rang) komen nooit in het bestand.
 
@@ -244,7 +246,7 @@ De tabel is te sorteren op volgorde van de skills en op grootte van de gap.
 **Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
 
 Verplaatsen gaat met knoppen, niet met slepen. Verwijderen vraagt alleen om bevestiging als er gegevens meegaan
-of er een vervangend niveau nodig is.
+of er een vervangend niveau nodig is. Een losse regel van een leeruitkomst verwijderen vraagt niets.
 
 ## 7. Spinnenweb
 
@@ -280,7 +282,8 @@ lijn en huidig als stippellijn.
 - **Niet in een bestand opgeslagen werk:** zichtbaar in de kop. Nieuw, Openen, Kopie maken en Voorbeeld vragen dan eerst of
   de gebruiker wil opslaan. Bij het sluiten van het tabblad verschijnt de browserwaarschuwing.
 - **Twee tabbladen:** alleen het eerste bewaart automatisch, geregeld met de Web Locks API. Het tweede meldt dat.
-- **Ongedaan maken:** 50 stappen. Typen in één veld telt als één stap.
+- **Ongedaan maken:** 50 stappen. Typen in één veld telt als één stap. Heeft de app de tekst in een veld geweigerd, dan herstelt
+  Ongedaan maken eerst alleen dat veld.
 
 ### Openen
 

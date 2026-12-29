@@ -46,6 +46,8 @@ De taken gaan op volgorde; na elke taak volgt een beoordeling.
   maken, of gaat er een ander document open, dan sluit het paneel.
 - Vanaf 1280 px staat het paneel naast het werkblad. Daaronder ligt het eroverheen; het werkblad is dan niet bereikbaar met
   toetsenbord of schermlezer, zodat de focus nooit achter het paneel verdwijnt. Eilanden en dock blijven bruikbaar.
+  Een keuze in het dock sluit het paneel dan, ook als je het onderdeel kiest dat al openstaat.
+- Op een heel laag of smal scherm, of met sterk vergrote tekst, scrolt het paneel mee met de pagina.
 - Leeruitkomsten zijn in- en uit te klappen en staan in hun eigen volgorde. Een nieuwe leeruitkomst komt onderaan, opengeklapt,
   met de focus in de titel. Zonder titel toont de app "Leeruitkomst zonder titel".
 - Een nieuwe regel krijgt het type van de regel erboven; de eerste is R. De focus gaat naar het eerste veld van de regel.
