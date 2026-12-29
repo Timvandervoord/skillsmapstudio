@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ids, testId } from '../core/fixtures/bakery';
-import { createScale, skillId } from '../core/fixtures/scale';
+import { ids } from '../core/fixtures/bakery';
 import { workshop, workshopIds } from '../core/fixtures/workshop';
 import { addRole, clearRating, setRating, removeRole } from '../core/role-operations';
 import type { Id, SkillsMap } from '../core/schema';
-import { addSkill, removeSkill } from '../core/skill-operations';
+import { removeSkill } from '../core/skill-operations';
+import type { ChartChoices } from './chart-choices.svelte';
 import { createFakePlatform, testTexts } from './fixtures/fake-platform';
 import type { GapChoices } from './gap-choices.svelte';
 import { Session } from './session.svelte';
@@ -13,12 +13,13 @@ const { planner, supervisor } = workshopIds;
 
 let session: Session;
 let choices: GapChoices;
+let chartChoices: ChartChoices;
 
 // With a session, because that connects the choices to the document.
 beforeEach(() => {
   session = new Session(createFakePlatform(), () => testTexts);
   session.document.replace(workshop, 'saved');
-  choices = session.gapChoices;
+  ({ gapChoices: choices, chartChoices } = session);
 });
 
 function look() {
@@ -166,48 +167,15 @@ describe('the order and the skills in the chart', () => {
 
   it('leaves skills out of the chart, and never out of the table or the totals', () => {
     const { result } = choices;
-    choices.setVisible(workshopIds.planning, false);
-    choices.setVisible(workshopIds.complaints, false);
-    expect(choices.isVisible(workshopIds.planning)).toBe(false);
-    expect(choices.isVisible(workshopIds.stock)).toBe(true);
+    chartChoices.setVisible(workshopIds.planning, false);
+    chartChoices.setVisible(workshopIds.complaints, false);
+    expect(chartChoices.isVisible(workshopIds.planning)).toBe(false);
+    expect(chartChoices.isVisible(workshopIds.stock)).toBe(true);
     expect(listVisible()).toEqual(names.slice(2));
     expect(choices.result).toEqual(result);
     expect(choices.sortedSkills).toHaveLength(6);
-    choices.setVisible(workshopIds.complaints, true);
+    chartChoices.setVisible(workshopIds.complaints, true);
     expect(listVisible()).toEqual(names.toSpliced(1, 1));
-  });
-
-  it('can hide and show everything', () => {
-    choices.hideAll();
-    expect(listVisible()).toEqual([]);
-    choices.setVisible(workshopIds.stock, true);
-    expect(listVisible()).toEqual(['Managing stock']);
-    choices.showAll();
-    expect(listVisible()).toEqual(names);
-  });
-
-  it('remembers a hidden skill that is gone while everything is hidden', () => {
-    const { document } = session;
-    choices.setVisible(workshopIds.planning, false);
-    document.change((map) => removeSkill(map, workshopIds.planning));
-    choices.hideAll();
-    document.undo();
-    expect(listVisible()).toEqual([]);
-    choices.setVisible(workshopIds.planning, true);
-    expect(listVisible()).toEqual(['Planning']);
-  });
-
-  it('does not count skills that are gone, and shows new ones', () => {
-    const { document } = session;
-    choices.hideAll();
-    document.change((map) => removeSkill(map, workshopIds.planning));
-    document.change((map) => addSkill(map, { id: testId(98), name: 'New' }));
-    expect(listVisible()).toEqual(['New']);
-    document.undo();
-    document.undo();
-    expect(listVisible()).toEqual([]);
-    choices.showAll();
-    expect(listVisible()).toEqual(names);
   });
 });
 
@@ -217,7 +185,7 @@ it('keeps the choices with every change, but not with another document', () => {
     choices.chooseRole('to', supervisor);
     choices.chooseKind('to', 'current');
     choices.order = 'gap';
-    choices.setVisible(skillId, false);
+    chartChoices.setVisible(skillId, false);
   };
   choose(workshopIds.planning);
   expect(document.map).toBe(workshop);
@@ -236,33 +204,4 @@ it('keeps the choices with every change, but not with another document', () => {
   expect(look()).toEqual(standard);
   expect(choices.order).toBe('skills');
   expect(listVisible()).toEqual(names);
-});
-
-describe('whether there is a chart', () => {
-  it('needs three skills that are visible', () => {
-    expect(choices.chartStatus).toBe('ready');
-    choices.hideAll();
-    expect(choices.chartStatus).toBe('too-many-hidden');
-    choices.setVisible(workshopIds.stock, true);
-    choices.setVisible(workshopIds.planning, true);
-    expect(choices.chartStatus).toBe('too-many-hidden');
-    choices.setVisible(workshopIds.complaints, true);
-    expect(choices.chartStatus).toBe('ready');
-  });
-
-  it('is not possible with less than three skills, whatever is visible', () => {
-    const { skills } = workshop;
-    session.document.replace({ ...workshop, skills: skills.slice(0, 2) }, 'saved');
-    expect(choices.chartStatus).toBe('too-few-skills');
-    choices.hideAll();
-    expect(choices.chartStatus).toBe('too-few-skills');
-  });
-
-  it('is crowded from 25 visible skills', () => {
-    const plans = Array.from({ length: 25 }, () => ({ current: 1, desired: 2 }));
-    session.document.replace(createScale(6, plans), 'saved');
-    expect(choices.isCrowded).toBe(true);
-    choices.setVisible(skillId(0), false);
-    expect(choices.isCrowded).toBe(false);
-  });
 });

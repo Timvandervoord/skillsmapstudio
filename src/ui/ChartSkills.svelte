@@ -7,7 +7,7 @@
   let { session, selection }: { session: Session; selection: string } = $props();
 
   const texts = $derived(getTexts().gapAnalysis.chart);
-  const choices = $derived(session.gapChoices);
+  const choices = $derived(session.chartChoices);
   const skills = $derived(session.document.map?.skills ?? []);
 
   let isOpen = $state(false);

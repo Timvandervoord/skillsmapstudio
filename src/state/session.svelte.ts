@@ -7,12 +7,14 @@ import type { FileStore, SaveErrorCode } from '../platform/file-store';
 import type { ImageStore } from '../platform/image-store';
 import type { TabSlot } from '../platform/tab-slot';
 import { Autosave } from './autosave.svelte';
+import { ChartChoices } from './chart-choices.svelte';
 import { ChartExport } from './chart-export.svelte';
 import { Conversation } from './conversation.svelte';
 import { type DocumentTexts, FileActions } from './file-actions';
 import { GapChoices } from './gap-choices.svelte';
 import { LevelChanges } from './level-changes';
 import { OpenDocument } from './open-document.svelte';
+import { ProfileChoices } from './profile-choices.svelte';
 import type { RatingView } from './rating-view';
 import { RoleRemoval } from './role-removal';
 import { SkillRemoval } from './skill-removal';
@@ -36,7 +38,9 @@ export class Session {
   readonly roleRemoval: RoleRemoval;
   readonly levelChanges: LevelChanges;
   readonly panel: SpecificationPanel;
+  readonly chartChoices: ChartChoices;
   readonly gapChoices: GapChoices;
+  readonly profileChoices: ProfileChoices;
   readonly chartExport: ChartExport;
   /** What the matrix shows. Here, so that it stays while the user visits another part of the app. */
   ratingView = $state<RatingView>('both');
@@ -51,11 +55,17 @@ export class Session {
     this.document = new OpenDocument((change) => {
       this.panel.follow(change);
       this.gapChoices.follow(change);
-      if (change === 'replaced') this.ratingView = 'both';
+      this.profileChoices.follow(change);
+      if (change === 'replaced') {
+        this.chartChoices.showAll();
+        this.ratingView = 'both';
+      }
       this.autosave.schedule();
     });
     this.panel = new SpecificationPanel(this.document);
-    this.gapChoices = new GapChoices(this.document);
+    this.chartChoices = new ChartChoices(this.document);
+    this.gapChoices = new GapChoices(this.document, this.chartChoices);
+    this.profileChoices = new ProfileChoices(this.document, this.chartChoices);
     this.chartExport = new ChartExport(this.document, platform.images, getTexts);
     this.removal = new SkillRemoval(this.document, this.conversation);
     this.roleRemoval = new RoleRemoval(this.document, this.conversation);

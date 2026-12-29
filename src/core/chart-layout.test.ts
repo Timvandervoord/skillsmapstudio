@@ -120,6 +120,7 @@ describe.each(counts)('a chart with %i skills and the longest names', (count) =>
 
   it('has no text on top of the examples in the legend', () => {
     const { from, to } = layout.examples;
+    if (!from || !to) throw new Error('An example is missing');
     const examples = [
       ...layout.swatches.map((corner) => ({ ...corner, ...swatchSize })),
       ...[from, to].map(({ x, y }) => ({ x, y, width: exampleWidth, height: 0 })),
@@ -318,6 +319,50 @@ describe('the numbers of the levels', () => {
       }
     },
   );
+});
+
+describe('with one side', () => {
+  const texts = { title: 'Bakery', from: 'Current', to: 'Desired', selection: '4 of 9 skills' };
+  const both = createContent(4, texts, 'Baking');
+  const skills = both.skills;
+  const onlyFrom = layOut({
+    ...both,
+    to: undefined,
+    skills: skills.map((ratings) => ({ ...ratings, to: undefined })),
+  });
+  const onlyTo = layOut({
+    ...both,
+    from: undefined,
+    skills: skills.map((ratings) => ({ ...ratings, from: undefined })),
+  });
+
+  it('has only that line in the legend, without an empty place for the other', () => {
+    const complete = layOut(both);
+    expect(readTexts(complete).slice(0, 4)).toEqual([
+      'Bakery',
+      'Current',
+      'Desired',
+      '4 of 9 skills',
+    ]);
+    expect(readTexts(onlyFrom).slice(0, 3)).toEqual(['Bakery', 'Current', '4 of 9 skills']);
+    expect(readTexts(onlyTo).slice(0, 3)).toEqual(['Bakery', 'Desired', '4 of 9 skills']);
+    // Both stand where the first line of the complete legend is.
+    const first = complete.examples.from;
+    expect(onlyFrom.examples).toEqual({ from: first, to: undefined });
+    expect(onlyTo.examples).toEqual({ from: undefined, to: first });
+    // One line of 15 pixels, with some space.
+    for (const { height, centre } of [onlyFrom, onlyTo]) {
+      expect(complete.centre.y - centre.y).toBeCloseTo(21);
+      expect(height).toBeLessThan(complete.height);
+    }
+  });
+
+  it('tells that a skill is not rated only for that side', () => {
+    const countUnrated = (layout: ChartLayout) =>
+      readTexts(layout).filter((text) => text === 'not rated yet').length;
+    expect(countUnrated(onlyFrom)).toBe(1);
+    expect(countUnrated(onlyTo)).toBe(0);
+  });
 });
 
 it('needs three skills', () => {

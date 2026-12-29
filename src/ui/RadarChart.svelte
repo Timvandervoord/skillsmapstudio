@@ -97,26 +97,30 @@
     {@render text(line)}
   {/each}
 
-  <g transform="translate({round(examples.from.x)} {round(examples.from.y)})">
-    {@render fromLine({
-      points: [
-        { x: 0, y: 0 },
-        { x: exampleWidth, y: 0 },
-      ],
-      isClosed: false,
-    })}
-    {@render fromMarker({ x: exampleWidth / 2, y: 0 }, 1)}
-  </g>
-  <g transform="translate({round(examples.to.x)} {round(examples.to.y)})">
-    {@render toLine({
-      points: [
-        { x: 0, y: 0 },
-        { x: exampleWidth, y: 0 },
-      ],
-      isClosed: false,
-    })}
-    {@render toMarker({ x: exampleWidth / 2, y: 0 }, 1)}
-  </g>
+  {#if examples.from}
+    <g transform="translate({round(examples.from.x)} {round(examples.from.y)})">
+      {@render fromLine({
+        points: [
+          { x: 0, y: 0 },
+          { x: exampleWidth, y: 0 },
+        ],
+        isClosed: false,
+      })}
+      {@render fromMarker({ x: exampleWidth / 2, y: 0 }, 1)}
+    </g>
+  {/if}
+  {#if examples.to}
+    <g transform="translate({round(examples.to.x)} {round(examples.to.y)})">
+      {@render toLine({
+        points: [
+          { x: 0, y: 0 },
+          { x: exampleWidth, y: 0 },
+        ],
+        isClosed: false,
+      })}
+      {@render toMarker({ x: exampleWidth / 2, y: 0 }, 1)}
+    </g>
+  {/if}
   {#each layout.swatches as { x, y }, rank (rank)}
     <rect
       x={round(x)}

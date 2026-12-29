@@ -1,6 +1,6 @@
-import type { SkillGap } from './gap-analysis';
 import {
   type AxisName,
+  type AxisRatings,
   createRadarChart,
   type Position,
   type RadarAxis,
@@ -21,18 +21,21 @@ export type MeasureText = (text: string, font: TextFont) => number;
 /** Everything in the image of a chart, with all texts in the language of the user. */
 export interface ChartContent {
   title: string;
-  /** Which role and which kind of rating, starting with what should stay when it is cut off. */
-  from: string;
-  to: string;
+  /**
+   * Which role and which kind of rating, starting with what should stay when it is cut off. Absent
+   * for a side that the skills do not have, which is then not in the legend.
+   */
+  from: string | undefined;
+  to: string | undefined;
   /** How many of the skills are in the chart, when some are left out. */
   selection: string | undefined;
   levelsHeading: string;
-  /** Stands at the name of a skill without a rating on one or both sides. */
+  /** Stands at the name of a skill without a rating on a side of the chart. */
   unrated: string;
   /** From low to high. */
   levels: readonly Level[];
   /** One for each axis. */
-  skills: readonly SkillGap[];
+  skills: readonly AxisRatings[];
 }
 
 /** One line of text. */
@@ -62,8 +65,8 @@ export interface ChartLayout {
    * no place where they cover no rating.
    */
   rankNumbers: ChartText[];
-  /** The left end, halfway the height, of the examples of both lines in the legend. */
-  examples: { from: Position; to: Position };
+  /** The left end, halfway the height, of the examples of the lines in the legend. */
+  examples: { from: Position | undefined; to: Position | undefined };
   /** The corner at the top left of the colour of each level in the legend, from low to high. */
   swatches: Position[];
   /** How large the markers on the lines are, from 0 to 1. */
@@ -104,8 +107,8 @@ const levelFont: TextFont = { size: 13, isBold: false };
 const rankFont: TextFont = { size: 11, isBold: true };
 
 /**
- * Calculates where everything in the image of a chart stands: above each other the title, both
- * lines, the chart and the levels. Every text gets its own room, and is cut off when it is longer.
+ * Calculates where everything in the image of a chart stands: above each other the title, one or
+ * both lines, the chart and the levels. Every text gets its own room, and is cut off when it is longer.
  */
 export function layOutChart(content: ChartContent, measure: MeasureText): ChartLayoutResult {
   const { levels, skills } = content;
@@ -132,10 +135,9 @@ export function layOutChart(content: ChartContent, measure: MeasureText): ChartL
   addLine(content.title, titleFont);
   top += gap;
   const sideStart = margin + exampleWidth + gap;
-  const examples = {
-    from: { x: margin, y: addLine(content.from, sideFont, sideStart) },
-    to: { x: margin, y: addLine(content.to, sideFont, sideStart) },
-  };
+  const addSide = (text: string | undefined): Position | undefined =>
+    text === undefined ? undefined : { x: margin, y: addLine(text, sideFont, sideStart) };
+  const examples = { from: addSide(content.from), to: addSide(content.to) };
   if (content.selection !== undefined) addLine(content.selection, sideFont);
 
   const centre = { x: width / 2, y: top + margin + reach.up };

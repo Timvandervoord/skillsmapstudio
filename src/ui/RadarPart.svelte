@@ -27,7 +27,7 @@
   const map = $derived(session.document.map);
   const total = $derived(choices.sortedSkills.length);
   const visible = $derived(choices.visibleSkills);
-  const { chartExport } = $derived(session);
+  const { chartChoices, chartExport } = $derived(session);
 
   const title = $derived(getVisibleTitle(map?.title ?? '', getTexts().mapping));
   // The kind of rating comes first, because a long name is cut off.
@@ -72,7 +72,7 @@
 <h3>{texts.heading}</h3>
 
 {#if result.ok}
-  {#if choices.isCrowded}
+  {#if chartChoices.isCrowded}
     <p class="secondary">{texts.crowded}</p>
   {/if}
   <!-- In rem, so that the chart grows along with the text of the page -->
@@ -104,11 +104,11 @@
   </div>
 {:else}
   <p class="secondary">
-    {choices.chartStatus === 'too-few-skills' ? texts.tooFewSkills : texts.tooManyHidden}
+    {chartChoices.status === 'too-few-skills' ? texts.tooFewSkills : texts.tooManyHidden}
   </p>
 {/if}
 
-{#if choices.chartStatus !== 'too-few-skills'}
+{#if chartChoices.status !== 'too-few-skills'}
   <ChartSkills {session} {selection} />
 {/if}
 

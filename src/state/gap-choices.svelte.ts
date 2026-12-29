@@ -7,9 +7,9 @@ import {
   type SkillOrder,
   sortSkillGaps,
 } from '../core/gap-analysis';
-import { maximumAxesWithHorizontalNames, minimumAxes } from '../core/radar-chart';
 import type { RatingSide } from '../core/role-operations';
 import type { Id } from '../core/schema';
+import type { ChartChoices } from './chart-choices.svelte';
 import type { DocumentChange, OpenDocument } from './open-document.svelte';
 
 /** Which of the two sides of a comparison. */
@@ -24,9 +24,8 @@ export class GapChoices {
   order = $state<SkillOrder>('skills');
   /** Absent until the user chooses something. */
   #chosen = $state.raw<Record<GapEnd, ChosenSide>>();
-  /** Can contain skills that do not exist any more, which may come back with undo. */
-  #hiddenSkillIds = $state.raw<readonly Id[]>([]);
   readonly #document: OpenDocument;
+  readonly #chart: ChartChoices;
 
   readonly #sides = $derived.by(() => this.#findSides());
   readonly #result = $derived.by(() => {
@@ -35,12 +34,11 @@ export class GapChoices {
   });
   readonly #skills = $derived.by(() => (this.#result?.ok ? this.#result.analysis.skills : []));
   readonly #sortedSkills = $derived.by(() => sortSkillGaps(this.#skills, this.order));
-  readonly #visibleSkills = $derived.by(() =>
-    this.#skills.filter(({ skill }) => this.isVisible(skill.id)),
-  );
+  readonly #visibleSkills = $derived.by(() => this.#chart.listVisible(this.#skills));
 
-  constructor(document: OpenDocument) {
+  constructor(document: OpenDocument, chart: ChartChoices) {
     this.#document = document;
+    this.#chart = chart;
   }
 
   /** What is compared, or nothing when there are no roles. */
@@ -60,17 +58,6 @@ export class GapChoices {
   /** The skills in the chart. Empty when there is no analysis. */
   get visibleSkills(): readonly SkillGap[] {
     return this.#visibleSkills;
-  }
-
-  /** Whether the visible skills can form a chart, and if not, whether the user can change that. */
-  get chartStatus(): 'ready' | 'too-few-skills' | 'too-many-hidden' {
-    if (this.#visibleSkills.length >= minimumAxes) return 'ready';
-    return this.#skills.length < minimumAxes ? 'too-few-skills' : 'too-many-hidden';
-  }
-
-  /** Whether the chart is easier to read with less skills. */
-  get isCrowded(): boolean {
-    return this.#visibleSkills.length > maximumAxesWithHorizontalNames;
   }
 
   #findSides(): Record<GapEnd, GapSide> | undefined {
@@ -107,25 +94,6 @@ export class GapChoices {
     this.#chosen = { from, to, [end]: { roleId: sides[end].roleId, side } };
   }
 
-  isVisible(skillId: Id): boolean {
-    return !this.#hiddenSkillIds.includes(skillId);
-  }
-
-  setVisible(skillId: Id, isVisible: boolean): void {
-    const others = this.#hiddenSkillIds.filter((id) => id !== skillId);
-    this.#hiddenSkillIds = isVisible ? others : [...others, skillId];
-  }
-
-  showAll(): void {
-    this.#hiddenSkillIds = [];
-  }
-
-  hideAll(): void {
-    const skillIds = this.#document.map?.skills.map(({ id }) => id) ?? [];
-    const newlyHidden = skillIds.filter((id) => this.isVisible(id));
-    this.#hiddenSkillIds = [...this.#hiddenSkillIds, ...newlyHidden];
-  }
-
   /**
    * Call this after every change of the document. When a chosen role is gone, the first role takes
    * its place with the standard kinds of rating, and undo does not bring back the choice.
@@ -134,7 +102,6 @@ export class GapChoices {
     if (change === 'replaced') {
       this.order = 'skills';
       this.#chosen = undefined;
-      this.showAll();
       return;
     }
     if (!this.#chosen) return;

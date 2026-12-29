@@ -3,8 +3,16 @@ import { deepFreeze } from './fixtures/bakery';
 import { createScale, roleA, type SkillPlan } from './fixtures/scale';
 import { workshop, workshopIds } from './fixtures/workshop';
 import { analyseGap, type SkillGap } from './gap-analysis';
-import { type AxisName, createRadarChart, type Position, type RadarChart } from './radar-chart';
+import {
+  type AxisName,
+  type AxisRatings,
+  createRadarChart,
+  listProfileRatings,
+  type Position,
+  type RadarChart,
+} from './radar-chart';
 import type { Id, SkillsMap } from './schema';
+import { buildProfile } from './skills-profile';
 
 const radius = 100;
 
@@ -14,7 +22,7 @@ function compare(map: SkillsMap, roleId: Id): SkillGap[] {
   return deepFreeze(result.analysis.skills);
 }
 
-function draw(skills: SkillGap[], levelCount: number): RadarChart {
+function draw(skills: AxisRatings[], levelCount: number): RadarChart {
   const result = createRadarChart(skills, levelCount, radius);
   if (!result.ok) throw new Error(result.error.code);
   return result.chart;
@@ -166,6 +174,27 @@ describe('the sides', () => {
     const chart = draw(compare(workshop, workshopIds.planner), 6);
     expect(listLines(chart)).toEqual([open(4, 5, 0, 1, 2)]);
     expect(chart.to.lines).toMatchObject([{ isClosed: true }]);
+  });
+});
+
+describe('a profile', () => {
+  const nothing = { points: [], lines: [] };
+  const { planner } = workshopIds;
+  const both = draw(compare(workshop, planner), 6);
+  const drawProfile = (side: 'current' | 'desired') =>
+    draw(listProfileRatings(deepFreeze(buildProfile(workshop, planner, side))), 6);
+
+  it('is only the line of its own side', () => {
+    expect(drawProfile('desired')).toMatchObject({ from: nothing, to: both.to });
+    expect(drawProfile('current')).toMatchObject({ from: both.from, to: nothing });
+  });
+
+  it('has the same axes and rings, and tells what is not rated on that side only', () => {
+    const { axes, rings } = drawProfile('current');
+    expect({ axes, rings }).toEqual({ axes: both.axes, rings: both.rings });
+    // Reporting has a desired level, but no current one.
+    expect(axes.map(({ isUnrated }) => isUnrated).indexOf(true)).toBe(3);
+    expect(drawProfile('desired').axes.some(({ isUnrated }) => isUnrated)).toBe(false);
   });
 });
 

@@ -1,6 +1,17 @@
-import type { SkillGap } from './gap-analysis';
 import type { RankedLevel } from './ranking';
+import type { RatingSide } from './role-operations';
 import type { Skill } from './schema';
+import type { SkillsProfile } from './skills-profile';
+
+/**
+ * The levels of one skill in a chart: null when a side is not rated. A chart with one side has
+ * `undefined` for the other side of every skill. A `SkillGap` is one with both sides.
+ */
+export interface AxisRatings {
+  skill: Skill;
+  from: RankedLevel | null | undefined;
+  to: RankedLevel | null | undefined;
+}
 
 /** From the centre of the chart, with x to the right and y down, as in SVG. */
 export interface Position {
@@ -35,7 +46,7 @@ export interface RadarAxis {
   angle: number;
   /** The start is the centre. */
   end: Position;
-  /** Whether at least one of both sides has no rating. */
+  /** Whether at least one of the sides in the chart has no rating. */
   isUnrated: boolean;
   name: AxisName;
 }
@@ -54,7 +65,7 @@ export interface RadarLine {
 }
 
 export interface RadarSide {
-  /** Only for skills with a rating. */
+  /** Only for skills with a rating. Empty when the chart does not have this side. */
   points: RadarPoint[];
   lines: RadarLine[];
 }
@@ -89,6 +100,21 @@ const rotatedNameWidth = 0.8;
 const lineHeight = 1.25;
 const horizontalNameLines = 3;
 
+/** Which side of a chart a profile has the look of. */
+export const profileChartSides = {
+  current: 'from',
+  desired: 'to',
+} as const satisfies Record<RatingSide, 'from' | 'to'>;
+
+/** Makes a chart with one side out of a profile. */
+export function listProfileRatings({ side, skills }: SkillsProfile): AxisRatings[] {
+  return skills.map(({ skill, level }) => ({
+    skill,
+    from: profileChartSides[side] === 'from' ? level : undefined,
+    to: profileChartSides[side] === 'to' ? level : undefined,
+  }));
+}
+
 /**
  * Calculates a radar chart around the position 0,0.
  *
@@ -98,7 +124,7 @@ const horizontalNameLines = 3;
  * @returns the error `too-few-axes` with less than three skills, which cannot form a shape
  */
 export function createRadarChart(
-  skills: readonly SkillGap[],
+  skills: readonly AxisRatings[],
   levelCount: number,
   radius: number,
 ): RadarChartResult {
@@ -109,7 +135,7 @@ export function createRadarChart(
   const highestRank = levelCount - 1;
   const measureRank = (rank: number) =>
     radius * (innerShare + ((1 - innerShare) * rank) / highestRank);
-  const createSide = (levels: (RankedLevel | null)[]): RadarSide => {
+  const createSide = (levels: AxisRatings['from'][]): RadarSide => {
     const points = angles.map((angle, axis) => {
       const rank = levels[axis]?.rank;
       return rank === undefined ? null : { axis, rank, ...findPosition(angle, measureRank(rank)) };
@@ -121,13 +147,13 @@ export function createRadarChart(
   return {
     ok: true,
     chart: {
-      axes: skills.map(({ skill, status }, index) => {
+      axes: skills.map(({ skill, from, to }, index) => {
         const angle = findAngle(index, count);
         return {
           skill,
           angle,
           end: findPosition(angle, radius),
-          isUnrated: status === 'unrated',
+          isUnrated: from === null || to === null,
           name: placeName(index, angle),
         };
       }),
