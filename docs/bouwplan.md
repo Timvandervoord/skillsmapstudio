@@ -1,4 +1,4 @@
-# Bouwplan SkillsMapStudio
+# Bouwplan SkillsMap Studio
 
 Hoort bij [ontwerp.md](ontwerp.md) en [vormgeving.md](vormgeving.md). Werk de mijlpalen op volgorde af. Elke mijlpaal levert iets werkends op.
 

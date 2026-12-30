@@ -8,7 +8,8 @@ Tim heeft dit op 2026-12-30 gekozen, vóór zijn eigen testronde en vóór de ee
 De app hoort bij het merk Mind the Skills Gap en moet er ook zo uitzien. Kleur, lettertype, vormen, logo en favicon
 gaan over. De indeling, de werking, het bestandsformaat en de bestaande schermteksten blijven gelijk.
 
-De naam blijft **SkillsMapStudio**, met een merkbalk "van Mind the Skills Gap" erboven.
+De naam blijft **SkillsMapStudio**, met een merkbalk "van Mind the Skills Gap" erboven. (Later op 2026-12-30 veranderde
+Tim de naam in SkillsMap Studio, zie [aanpassingen-breed-scherm.md](aanpassingen-breed-scherm.md).)
 
 ## Overwogen
 

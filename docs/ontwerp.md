@@ -1,6 +1,6 @@
-# Ontwerp SkillsMapStudio
+# Ontwerp SkillsMap Studio
 
-Datum: 2026-12-28. Naam: SkillsMapStudio [T]. Adres: <https://mapping.skillfort.eu> [T].
+Datum: 2026-12-28. Naam: SkillsMap Studio [T]. Adres: <https://mapping.skillfort.eu> [T].
 Uiterlijk: [vormgeving.md](vormgeving.md), in de huisstijl van Mind the Skills Gap [T].
 
 Herkomst van keuzes: **[T]** = door Tim gekozen of gevraagd, **[V]** = voorstel dat aan Tim is
@@ -215,7 +215,7 @@ de browser blijft, en het advies om rollen of persona's te gebruiken in plaats v
 Zonder beveiligde verbinding (http op een ander adres dan de eigen computer) geeft de browser de app niet wat zij nodig heeft.
 Dan staat op Start alleen een uitleg, en zijn alle acties die een mapping maken of openen uitgeschakeld [O].
 
-**Skills:** lijst met toevoegen, hernoemen, omhoog, omlaag en verwijderen. Een klik op een skill opent de
+**Skills:** lijst met de omschrijving naast elke naam [T], en toevoegen, hernoemen, omhoog, omlaag en verwijderen. Een klik op een skill opent de
 specificatie in het paneel rechts, hier en ook vanuit de mapping en de gapanalyse [T]:
 
 ```
@@ -231,6 +231,7 @@ Klachten aannemen, oplossen en ervan leren.
 + leeruitkomst
 ```
 
+De leeruitkomsten beginnen ingeklapt, zodat ze allemaal in beeld zijn; een nieuwe leeruitkomst begint open [T].
 De specificatie opent om te bewerken [T]; Klaar toont haar om te lezen en Bewerken maakt de velden weer invulbaar.
 Bij elke regel staat de zin als voorbeeld. Alles behalve de skillnaam is optioneel. Type heet in het Nederlands R/V/K
 (verantwoordelijkheid, vaardigheid, kennis) en in het Engels R/S/K (responsibility, skill, knowledge).
@@ -253,11 +254,16 @@ Elke cel is een stop voor de Tab-toets. Daarom staat vóór de matrix een knop *
 zichtbaar is en naar het dock gaat [O].
 
 **Skillsprofiel:** kies een rol en huidig of gewenst. Toont het profiel, het spinnenweb van die ene lijn, en een knop Afdrukken.
+Het profiel laat alles zien wat bij één rol hoort; de gapanalyse laat zien wat tussen twee kanten ontbreekt. Beide schermen blijven
+daarom bestaan, en hun introteksten leggen het verschil uit [T].
 
 **Gapanalyse:** kies van en naar. Toont spinnenweb, gaptabel, ontbrekende leeruitkomsten, en knoppen voor PNG, SVG en Afdrukken.
 De tabel is te sorteren op volgorde van de skills en op grootte van de gap.
-Een skill opent ook vanuit de gapanalyse meteen om te bewerken [T]. De ontbrekende leeruitkomsten zijn per skill in te
-klappen en beginnen uitgeklapt; in de afdruk staat altijd alles [T].
+Een skill opent ook vanuit de gapanalyse meteen om te bewerken [T].
+
+**Indeling van Skillsprofiel en Gapanalyse** [T]: links de lijst of tabel, rechts het spinnenweb. Is het werkblad te smal, dan staat
+alles onder elkaar. Elke skill begint ingeklapt. Uitklappen toont de titels van de leeruitkomsten, en een titel uitklappen
+toont de R/V/K-regels. In de afdruk staat altijd alles.
 
 **Exporteren** (eiland rechts): een klein menu met alle uitvoer bij elkaar: skillsprofiel afdrukken, gaprapport afdrukken, en
 PNG en SVG van het spinnenweb [T]. Het gebruikt de keuzes van de schermen Skillsprofiel en Gapanalyse en laat zien welke dat zijn [O].
@@ -406,13 +412,14 @@ reporting) [O]. Dat staat aan voordat de repository publiek wordt aangekondigd.
 De LLO-mapping gaat mee als voorbeeld [T]: de 13 thema's, de 7 rollen en hun gewenste niveaus uit het blad
 `SkillsMapping`. Lege reservekolommen gaan niet mee.
 
-- De bron bevat geen huidige niveaus. Voor twee rollen komen er verzonnen waarden bij, en minstens één skill blijft
-  "nog niet ingeschat". De omschrijving van het voorbeeld meldt dat deze waarden verzonnen zijn.
+- De bron bevat geen huidige niveaus. Voor twee rollen komen er verzonnen waarden bij. De projectleider is helemaal
+  ingeschat [T]; bij de docent blijft één skill "nog niet ingeschat". De omschrijving van het voorbeeld meldt dat deze waarden verzonnen zijn.
 - De leeruitkomsten gaan ook mee [T: mag openbaar]. Gebruik het blad `Meer details` (39 stuks, zonder bronnen van
   derden) [O]. Koppel op themanummer: thema 7 heet daar "Digitaal certificeren en badges" en in de mapping "Digitaal
   erkennen". De naam uit de mapping geldt.
 - De bron geeft leeruitkomsten geen niveau. Verdeel per thema de meeste over passende niveaus en laat er enkele zonder,
   zodat beide gevallen te zien zijn. Tim heeft de verdeling goedgekeurd op 2026-12-30. Vermeld in de omschrijving dat het een voorbeeld is.
+- Elke skill heeft een omschrijving die is afgeleid van de leeruitkomsten [T].
 - Het voorbeeld is een gewoon bestand dat door `parseSkillsMap` gaat, in het Nederlands en in Engelse vertaling.
 - LLO-termen staan alleen in dit bestand, nergens anders in de app.
 

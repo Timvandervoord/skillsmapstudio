@@ -1,8 +1,8 @@
-# SkillsMapStudio
+# SkillsMap Studio
 
 English | [Nederlands](README.nl.md)
 
-SkillsMapStudio is an open source web tool for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
+SkillsMap Studio is an open source web tool for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
 
 The app runs entirely in the browser. There is no server, there are no accounts and there is no tracking. It is one of the free, open tools of Mind the Skills Gap, like MetroMap Studio.
 
@@ -100,6 +100,6 @@ Everything that is committed here becomes public and stays in the history, so do
 
 ## License
 
-SkillsMapStudio is available under the [MIT License](LICENSE). It also uses Svelte, Zod, idb, Bootstrap Icons and the Familjen Grotesk font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).
+SkillsMap Studio is available under the [MIT License](LICENSE). It also uses Svelte, Zod, idb, Bootstrap Icons and the Familjen Grotesk font. Their licenses are in [`public/licenses.txt`](public/licenses.txt).
 
 The name and the logo of Mind the Skills Gap are not covered by the MIT License. If you publish your own version of the app, replace the logo, the icon and the bar at the top.

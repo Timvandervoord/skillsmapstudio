@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/ui/styles/manual.css" />
-    <title>Manual – SkillsMapStudio</title>
+    <title>Manual – SkillsMap Studio</title>
   </head>
   <body>
     <header>
@@ -29,7 +29,7 @@
         </svg>
         <span>by <strong>Mind the Skills Gap</strong></span>
       </p>
-      <span>SkillsMapStudio</span>
+      <span>SkillsMap Studio</span>
       <a class="control" href="./manual.nl.html" lang="nl" hreflang="nl">Nederlands</a>
     </header>
     <main class="sheet">
@@ -53,16 +53,16 @@
       <section id="start">
         <h2>Getting started</h2>
         <p>
-          With SkillsMapStudio you record which skills are needed and which are already there. Such
-          an overview is called a <em>mapping</em>. It has three things: the skills, the roles and
-          the levels. Everything happens in your own browser. You do not need to sign in.
+          With SkillsMap Studio you record which skills are needed and which are already there. This
+          overview is called a <em>mapping</em>. A mapping has skills, roles and levels. Everything
+          happens in your own browser. You do not need to sign in.
         </p>
         <p>This manual uses a bakery as its example. The names are invented.</p>
         <div class="warning">
           <p>
-            <strong>Warning:</strong> save your work as a file. The file on your computer is the
-            copy to rely on. Read <a href="#saving">Saving and opening</a> before you enter a lot of
-            work.
+            <strong>Warning:</strong> save your work as a file. The browser can delete work that it
+            kept automatically. A file on your computer stays. Read
+            <a href="#saving">Saving and opening</a> before you enter a lot of work.
           </p>
         </div>
 
@@ -77,8 +77,8 @@
           <li>Below it, type a short description if you like.</li>
         </ol>
         <p>
-          The example is a completed mapping about lifelong learning. You can look around freely and
-          change it. The current levels in it are invented.
+          The example is a completed mapping about lifelong learning. You can look at it and change
+          it. The current levels in it are invented.
         </p>
 
         <h3>Where things are</h3>
@@ -121,12 +121,16 @@
         <p>Add “Helping customers” and “Planning orders” in the same way.</p>
         <p>
           Next to each skill are buttons for <strong>Rename</strong>, <strong>Move up</strong>,
-          <strong>Move down</strong> and <strong>Remove</strong>. These buttons only have an icon:
-          hold the mouse over one to see its name. The order of the list is also the order in the
+          <strong>Move down</strong> and <strong>Remove</strong>. These buttons only have an icon.
+          Hold the mouse over one to see its name. The order of the list is also the order in the
           radar chart. If a skill already has a description, learning outcomes or ratings, the app
           first asks whether you really want to remove it.
         </p>
 
+        <p>
+          Next to the name is the description of the skill, if you filled it in. On a narrow screen
+          it is below the name.
+        </p>
         <h3>Describing a skill</h3>
         <ol>
           <li>Click the name of the skill. The <strong>Specification</strong> opens.</li>
@@ -139,19 +143,23 @@
 
         <h3>Learning outcomes</h3>
         <p>
-          A learning outcome describes what someone shows when they have mastered the skill. You may
-          skip them: only the name of a skill is required.
+          A learning outcome describes what someone shows when they have mastered the skill.
+          Learning outcomes are optional. A skill only needs a name.
         </p>
         <ol>
           <li>In the specification, choose <strong>Add a learning outcome</strong>.</li>
           <li>Type a <strong>Title</strong>, for example “Bakes wholemeal bread”.</li>
           <li>
-            If you like, choose a <strong>Level</strong>: the level at which someone should be able
+            If you like, choose at <strong>Level</strong> the level at which someone should be able
             to do this. If you choose nothing, it says <strong>No level</strong>. You cannot choose
             the lowest level.
           </li>
           <li>Choose <strong>Add a row</strong> and fill in the row.</li>
         </ol>
+        <p>
+          When you open a skill, its learning outcomes are folded and you only see the titles. Click
+          a title to unfold the learning outcome.
+        </p>
 
         <h3>Rows: R, S and K</h3>
         <p>A learning outcome consists of rows. At <strong>Type</strong> you choose the kind:</p>
@@ -161,11 +169,10 @@
           <li><strong>K – Knowledge</strong>: what someone knows.</li>
         </ul>
         <p>
-          The app makes a sentence of each row. It puts the boxes behind each other in this order:
+          The app makes a sentence from each row. It puts the boxes one after another in this order:
           <strong>Verb</strong>, <strong>Object</strong>, <strong>Verb particle</strong>,
           <strong>Preposition</strong>, <strong>Context</strong>, <strong>Requirements</strong>. It
-          leaves out empty boxes. The sentence is below the row, so you see at once whether it is
-          right.
+          leaves out empty boxes. The sentence is below the row, so you can check it.
         </p>
         <p>
           The boxes <strong>Verb particle</strong> and <strong>Requirements</strong> only appear
@@ -231,8 +238,8 @@
 
         <h3>Choosing levels</h3>
         <p>
-          Below the roles is a table, also called the matrix: the skills are below each other, the
-          roles side by side. For each role you choose two levels for each skill:
+          Below the roles is a table, the matrix. The skills are below each other and the roles are
+          side by side. For each role you choose two levels for each skill:
         </p>
         <ul>
           <li><strong>Current</strong>: what the role can do now.</li>
@@ -255,8 +262,8 @@
             not calculate with that box.
           </li>
           <li>
-            <strong>0 None</strong> is a real choice: you know that the role has not mastered this
-            skill. It counts in the gap.
+            Choose <strong>0 None</strong> if you know that the role has not mastered this skill.
+            That level counts in the gap.
           </li>
         </ul>
         <p>If you do not know, leave the box empty.</p>
@@ -265,8 +272,9 @@
       <section id="profile">
         <h2>Skills profile</h2>
         <p>
-          The skills profile shows for one role which level belongs to each skill and which learning
-          outcomes belong to it.
+          The skills profile shows everything that belongs to one role. For each skill you see the
+          level and all learning outcomes up to that level. See <a href="#gaps">Gap analysis</a> for
+          what is still missing.
         </p>
         <ol>
           <li>Choose <strong>Skills profile</strong> at the bottom.</li>
@@ -283,11 +291,15 @@
           is not rated yet shows no learning outcomes.
         </p>
         <p>
-          With at least three skills you also see a <strong>Radar chart</strong>: a round figure
-          with a point of the web for each skill. The further out, the higher the level. At a skill
-          that is not rated, the line is interrupted. Under
-          <strong>Skills in the radar chart</strong> you can take skills out of the figure for a
-          while.
+          The skills are folded at first. Click the arrow to the left of a skill to see the titles
+          of its learning outcomes. If a learning outcome has rows, click its title to see them.
+        </p>
+        <p>
+          With at least three skills you also see a <strong>Radar chart</strong>. On a wide screen
+          it is to the right of the list, on a narrow screen below it. Each skill has its own point
+          in the chart. The further out the line goes, the higher the level. At a skill that is not
+          rated, the line is interrupted. Under <strong>Skills in the radar chart</strong> you can
+          temporarily take skills out of the chart.
         </p>
         <p><strong>Print</strong> puts the profile on paper or in a PDF.</p>
       </section>
@@ -295,10 +307,10 @@
       <section id="gaps">
         <h2>Gap analysis</h2>
         <p>
-          A <em>gap</em> is the difference between two levels. In <strong>Gap analysis</strong> you
-          choose what to compare: <strong>From</strong> (where you are now) and
-          <strong>To</strong> (where you want to go). For both, choose a <strong>Role</strong> and a
-          <strong>Rating</strong>.
+          A <em>gap</em> is the difference between two levels. The gap analysis shows what is still
+          missing between two sides. <strong>From</strong> is where you are now and
+          <strong>To</strong> is where you want to go. For both, choose a <strong>Role</strong> and
+          a <strong>Rating</strong>.
         </p>
 
         <h3>The same role, now and later</h3>
@@ -346,9 +358,10 @@
           </table>
         </div>
         <p>
-          The <strong>Total gap</strong> here is 2 levels: only “Baking bread” adds up. “Helping
+          The <strong>Total gap</strong> here is 2 levels. Both come from “Baking bread”. “Helping
           customers” is higher than needed. That counts as 0 and does not make another gap smaller.
-          “Planning orders” is not rated yet and does not count. The app says so.
+          “Planning orders” is not rated yet and does not count. The app says so next to the total
+          gap.
         </p>
 
         <h3>From the current role to a new role</h3>
@@ -417,14 +430,16 @@
             skill to open its specification.
           </li>
           <li>
-            Under <strong>Missing learning outcomes</strong> is, for each skill with a gap, what
-            still has to be learned. For “Baking bread” from 2 to 4, these are the learning outcomes
-            of levels 3 and 4. Learning outcomes <strong>Without a level</strong> are apart, because
-            the app does not know whether they are needed.
+            <strong>Missing learning outcomes</strong> shows what still has to be learned for each
+            skill with a gap. For “Baking bread” from 2 to 4, these are the learning outcomes of
+            levels 3 and 4. Learning outcomes <strong>Without a level</strong> are listed
+            separately, because the app does not know whether they are needed. Here too you unfold a
+            skill to see the titles, and a title to see the rows if there are any.
           </li>
           <li>
-            The radar chart shows both lines. You can keep it as an image with
-            <strong>Download PNG</strong> or <strong>Download SVG</strong>.
+            The radar chart has a line for <strong>From</strong> and a line for <strong>To</strong>.
+            You can keep it as an image with <strong>Download PNG</strong> or
+            <strong>Download SVG</strong>.
           </li>
           <li><strong>Print</strong> makes the gap report.</li>
         </ul>
@@ -490,10 +505,10 @@
         <h2>Saving and opening</h2>
         <div class="warning">
           <p>
-            <strong>Warning: the file on your computer is the copy to rely on.</strong> The app also
+            <strong>Warning: always save your work as a file on your computer.</strong> The app also
             keeps your work in the browser automatically, but the browser can delete that by itself,
             for example when it needs space. If you clear the data of websites, it is gone too. So
-            keep saving your work as a file.
+            save your work as a file regularly.
           </p>
         </div>
 
@@ -504,7 +519,7 @@
           <li>Check that the file is there.</li>
         </ol>
         <p>
-          The top of the page shows how things stand: <strong>No changes yet</strong>,
+          The top of the page shows whether your work is saved: <strong>No changes yet</strong>,
           <strong>Saved in a file</strong> or <strong>Not saved in a file</strong>. On a narrow
           screen you see this as a small mark on the <strong>Save</strong> button.
         </p>
@@ -519,9 +534,8 @@
           </li>
           <li>
             If the browser cannot do that (such as Firefox and Safari), every
-            <strong>Save</strong> is a new download, usually in the Downloads folder. The newest
-            file is the right one. The app cannot see whether the download succeeded, so check that
-            yourself.
+            <strong>Save</strong> is a new download, usually in the Downloads folder. Use the newest
+            file. The app cannot see whether the download succeeded, so check that yourself.
           </li>
         </ul>
 
@@ -588,10 +602,7 @@
           has everything, also what you folded on the screen. Only the gap report has a radar chart,
           without the skills that you took out of it.
         </p>
-        <p>
-          A PDF or an image is not a copy of your work: the app cannot open it again. Save the file
-          for that.
-        </p>
+        <p>The app cannot open a PDF or an image. So save your work as a file too.</p>
 
         <h3>Keyboard shortcuts</h3>
         <div class="table" role="region" aria-labelledby="keys-caption" tabindex="0">
@@ -652,14 +663,13 @@
           another mapping.
         </p>
 
-        <h3>“SkillsMapStudio is already open in another tab”</h3>
+        <h3>“SkillsMap Studio is already open in another tab”</h3>
         <p>Go on in the other tab. If it is closed already, save first and then reload the page.</p>
 
         <h3>“Your work is not kept automatically” or “The storage of your browser is full”</h3>
         <p>
           “The browser could not keep your latest changes automatically” belongs here too. Choose
-          <strong>Save</strong>. Your work is then safe in a file. After that you can reload the
-          page.
+          <strong>Save</strong>. Your work is then in a file. After that you can reload the page.
         </p>
 
         <h3>“The mapping that the browser kept is not open”</h3>
@@ -678,7 +688,7 @@
           Your current mapping has not changed. The window shows the cause, sometimes with
           <strong>Where:</strong> and a place in the file. Check that you choose a file that ends in
           <code>.skillsmap.json</code>. If it is damaged, choose an earlier version. If it was made
-          with a newer version of SkillsMapStudio, open it with the newest version of the app.
+          with a newer version of SkillsMap Studio, open it with the newest version of the app.
         </p>
 
         <h3>“Open this file?”</h3>
@@ -721,7 +731,7 @@
         <p>
           At least 3 skills are needed. If you have them, unfold
           <strong>Skills in the radar chart</strong> and choose <strong>Show all</strong>. With more
-          than 24 skills the figure gets hard to read; take a few out then.
+          than 24 skills the chart is hard to read. Take a few out then.
         </p>
 
         <h3>“This part cannot be shown”</h3>

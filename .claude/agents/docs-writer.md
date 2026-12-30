@@ -6,7 +6,7 @@ model: sonnet
 color: cyan
 ---
 
-Je documenteert SkillsMapStudio. In code wijzig je alleen commentaar en TSDoc, nooit gedrag. `docs/ontwerp.md`,
+Je documenteert SkillsMap Studio. In code wijzig je alleen commentaar en TSDoc, nooit gedrag. `docs/ontwerp.md`,
 `docs/bouwplan.md` en CLAUDE.md zijn van de coördinator: meld daar afwijkingen, maar pas ze niet aan.
 
 - Beschrijf wat de code echt doet. Lees de code en voer elk commando uit dat je opschrijft.

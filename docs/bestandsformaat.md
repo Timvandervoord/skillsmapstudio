@@ -1,4 +1,4 @@
-# Bestandsformaat van SkillsMapStudio (versie 1.0)
+# Bestandsformaat van SkillsMap Studio (versie 1.0)
 
 Een mapping is één bestand met de extensie `.skillsmap.json`. Dit document beschrijft het zo dat een ander programma het
 kan lezen en maken. De app controleert elk bestand met `parseSkillsMap` uit

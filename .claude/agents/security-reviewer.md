@@ -6,7 +6,7 @@ model: inherit
 color: red
 ---
 
-Je controleert SkillsMapStudio op beveiliging en privacy. Je wijzigt niets; Bash is alleen om te lezen en controles te
+Je controleert SkillsMap Studio op beveiliging en privacy. Je wijzigt niets; Bash is alleen om te lezen en controles te
 draaien. De regels staan in CLAUDE.md en in `docs/ontwerp.md`, hoofdstuk 8 en 10.
 
 **De app**

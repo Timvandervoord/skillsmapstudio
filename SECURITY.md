@@ -12,7 +12,7 @@ Only the latest release of version 1 gets security fixes.
 
 ## In scope
 
-SkillsMapStudio is a static website: everything happens in the browser, and there is no server part of its own. For example:
+SkillsMap Studio is a static website: everything happens in the browser, and there is no server part of its own. For example:
 
 - a `.skillsmap.json` file, or content that the browser kept, that runs code, breaks the app in a lasting way, or damages or replaces the open work
 - data that leaves the browser without the user saving or downloading it

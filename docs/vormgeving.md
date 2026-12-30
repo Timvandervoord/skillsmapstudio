@@ -1,6 +1,6 @@
-# Vormgeving SkillsMapStudio
+# Vormgeving SkillsMap Studio
 
-SkillsMapStudio volgt de huisstijl van Mind the Skills Gap: nachtblauw, oranje en lichtblauw, ronde uiteinden en veel
+SkillsMap Studio volgt de huisstijl van Mind the Skills Gap: nachtblauw, oranje en lichtblauw, ronde uiteinden en veel
 wit. Het verloop van de overstap staat in [plannen/huisstijl.md](plannen/huisstijl.md).
 
 De indeling lijkt op die van MetroMap Studio. Neem daar geen code uit over: die valt onder GPLv3 en dit project onder MIT.
@@ -57,7 +57,9 @@ Het design system heeft velden van 56 px en tekst van 18 px. Dat is te groot voo
 | Tekst in de handleiding | 18 px | 18 px |
 | Ruimte rond eilanden en werkblad | 24 px opzij, 16 px boven en onder | 8 px |
 
-Het werkblad gebruikt de volle breedte van het venster. Lopende tekst houdt een leesbare regellengte.
+Het werkblad gebruikt de volle breedte van het venster, ook de omschrijving onder de titel en de korte uitleg bij een
+onderdeel. Bij Skillsprofiel en Gapanalyse staat links de lijst en rechts het spinnenweb, dat bij scrollen in beeld blijft.
+Is het werkblad daarvoor te smal, bijvoorbeeld door het paneel, dan staat alles onder elkaar.
 
 Tekst, pictogrammen en knoppen op een breed scherm staan in `rem`, zodat ze meegroeien met de tekstgrootte van de
 gebruiker. De 44 px op een aanraakscherm, de marges en de rondingen staan vast in px.
@@ -74,7 +76,7 @@ gebruiker. De 44 px op een aanraakscherm, de marges en de rondingen staan vast i
 
 ```
 ( ◈ van Mind the Skills Gap                                                   )
-┌ ☰ SkillsMapStudio ─┐                       ┌ ↶ ↷ │ opslaan  export  hulp ┐
+┌ ☰ SkillsMap Studio ┐                       ┌ ↶ ↷ │ opslaan  export  hulp ┐
 └────────────────────┘                        └─────────────────────────────┘
   ┌───────────────────────────────────────────┐ ┌─ paneel ──────────────────┐
   │ Titel van de mapping                      │ │ Specificatie van de skill │
@@ -110,6 +112,11 @@ gebruiker. De 44 px op een aanraakscherm, de marges en de rondingen staan vast i
 - Niveaunummers staan bij hun ring, op een plek waar ze geen inschatting (lijn of markering) afdekken. Is die plek er
   niet, dan vervalt het nummer bij de ring. In de legenda staan altijd alle nummers, met naam en tint.
 - Exports gebruiken Arial, omdat een afbeelding geen lettertype van de app kan laden.
+
+- Op het scherm staat een compacte tekening, met kleinere straal en verhoudingsgewijs grotere namen. Afdruk, PNG en SVG
+  gebruiken de ruime tekening.
+- Op een breed maar laag venster (lager dan 880 px) is de cirkel nog kleiner, met even grote namen, zolang er niet meer dan 16
+  skills in het web staan. De kolom met het web heeft geen eigen scrollvak: is zij te hoog, dan blijft haar onderkant in beeld.
 
 ## Mapping en gapanalyse
 

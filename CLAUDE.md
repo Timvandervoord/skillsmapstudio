@@ -1,4 +1,4 @@
-# SkillsMapStudio
+# SkillsMap Studio
 
 Publieke open source webtool om voor elk vakgebied skillsmappings te maken en skillsgaps te tonen in een
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
@@ -32,7 +32,7 @@ Wijk hier niet van af zonder overleg met Tim.
 4. Niveaus zijn standaard 0 tot 5 en per mapping volledig aanpasbaar. Ga nergens uit van zes niveaus.
 5. Skills hebben een beschrijving en leeruitkomsten in ULO-format (R/V/K). Een niveau per leeruitkomst is optioneel.
 6. Uitvoer: skillsprofiel, gaprapport en spinnenweb. Geen Excel-import of -export in versie 1.
-7. De naam is SkillsMapStudio en het uiterlijk volgt de huisstijl van Mind the Skills Gap. Neem geen code over uit MetroMap Studio (GPLv3).
+7. De naam is SkillsMap Studio en het uiterlijk volgt de huisstijl van Mind the Skills Gap. Neem geen code over uit MetroMap Studio (GPLv3).
 8. Een koppeling met MetroMap Studio komt misschien later. Bouw er nu niets voor.
 9. De repository is publiek: `github.com/Timvandervoord/skillsmapstudio`.
 

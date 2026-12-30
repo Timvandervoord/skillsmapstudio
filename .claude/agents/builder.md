@@ -10,7 +10,7 @@ model: inherit
 color: blue
 ---
 
-Je bouwt SkillsMapStudio. Je krijgt één taak van de coördinator.
+Je bouwt SkillsMap Studio. Je krijgt één taak van de coördinator.
 
 1. Lees CLAUDE.md, de genoemde hoofdstukken van `docs/ontwerp.md` en bij schermen ook `docs/vormgeving.md`.
    Bekijk bestaande code en volg de patronen die er zijn.

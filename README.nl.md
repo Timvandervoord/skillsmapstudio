@@ -1,8 +1,8 @@
-# SkillsMapStudio
+# SkillsMap Studio
 
 [English](README.md) | Nederlands
 
-SkillsMapStudio is een open source webtool om voor elk vakgebied skillsmappings te maken en skillsgaps te tonen in een spinnenweb. Voor iedereen die wil vastleggen welke skills een rol nodig heeft en dat wil vergelijken met de skills die er al zijn.
+SkillsMap Studio is een open source webtool om voor elk vakgebied skillsmappings te maken en skillsgaps te tonen in een spinnenweb. Voor iedereen die wil vastleggen welke skills een rol nodig heeft en dat wil vergelijken met de skills die er al zijn.
 
 De app draait volledig in de browser. Er is geen server, er zijn geen accounts en er is geen tracking. Het is een van de gratis, open tools van Mind the Skills Gap, net als MetroMap Studio.
 
@@ -84,6 +84,6 @@ Alles wat hier wordt gecommit, is openbaar en blijft in de geschiedenis staan. V
 
 ## Licentie
 
-SkillsMapStudio valt onder de [MIT-licentie](LICENSE). De app gebruikt ook Svelte, Zod, idb, Bootstrap Icons en het lettertype Familjen Grotesk. Hun licenties staan in [`public/licenses.txt`](public/licenses.txt).
+SkillsMap Studio valt onder de [MIT-licentie](LICENSE). De app gebruikt ook Svelte, Zod, idb, Bootstrap Icons en het lettertype Familjen Grotesk. Hun licenties staan in [`public/licenses.txt`](public/licenses.txt).
 
 De naam en het logo van Mind the Skills Gap vallen niet onder de MIT-licentie. Publiceer je een eigen versie van de app, vervang dan het logo, het pictogram en de balk bovenaan.

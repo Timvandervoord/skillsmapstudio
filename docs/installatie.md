@@ -1,6 +1,6 @@
-# SkillsMapStudio installeren
+# SkillsMap Studio installeren
 
-SkillsMapStudio is een statische website: een map met bestanden die alles in de browser van de bezoeker doet. Er is geen
+SkillsMap Studio is een statische website: een map met bestanden die alles in de browser van de bezoeker doet. Er is geen
 database, geen server-programma van de app, geen account en niets om te bewaren op de server. Kies een van deze wegen:
 
 | Wat je wilt | Zie |
