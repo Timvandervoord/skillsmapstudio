@@ -8,7 +8,7 @@ vier sessies. De keuzes uit de eerdere plannen gelden hier ook.
 | A. Voorbeeldproject | klaar op 2026-12-30 |
 | B. Documentatie | klaar op 2026-12-30 |
 | C. Docker en release | klaar op 2026-12-30; de workflows draaien pas echt na de eerste push |
-| D. Eindcontrole en uitrol | automatische controles klaar; publiceren, uitrol en handwerk wachten op Tim. Tim heeft de poort bevestigd, die staat alleen in `CLAUDE.local.md` |
+| D. Eindcontrole en uitrol | automatische controles, publicatie en uitrol klaar; handwerk, groene tests op GitHub en de release staan open |
 
 ## Deel A: voorbeeldproject
 
@@ -124,7 +124,7 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 | E2e in Chromium, Firefox en WebKit | Geslaagd op macOS en in een Linux-container. macOS: 514 + 514, 486 (28 overgeslagen) en 479 (35 overgeslagen) |
 | axe zonder fouten, elk onderdeel, nl en en | Geslaagd, onderdeel van de e2e-tests, ook voor de handleiding |
 | Geen verzoeken naar andere adressen | Geslaagd, e2e-test "full tour" |
-| Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef; **op het echte webadres pas na de uitrol te controleren** |
+| Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef, en op 2026-12-30 op het echte webadres |
 | Starten en uitrollen met alleen de README | Stappen uitgevoerd, behalve `git clone` van GitHub; niet door een buitenstaander geprobeerd |
 | Publiceren na akkoord van Tim | Wacht op Tim |
 
@@ -133,8 +133,12 @@ Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, 
 
 ### Nog te doen, in deze volgorde
 
-Stand op 2026-12-30: stap 0 en 3 zijn gedaan, stap 4 volgt direct. Tim vroeg om publicatie vóór stap 1; stap 1 en 2 staan
-nog open. Het webadres voor stap 5 is nog niet gekozen; het eerder genoemde adres vervalt.
+Stand op 2026-12-30: stap 0 en 5 zijn gedaan. Stap 3 ook, behalve de controle van Verify: die wachtte door een storing bij GitHub.
+Tim vroeg om publicatie vóór stap 1; stap 1, 2 en 4 staan nog open. Maak de tag pas als Verify groen is.
+
+Uitgerold met `scripts/deploy.sh`, zie [installatie.md](../installatie.md#truenas-met-een-testversie). Op het echte adres kloppen het
+certificaat, het doorsturen naar HTTPS en de headers, en werken het voorbeeld, de gapanalyse en het spinnenweb. Lokaal slaagden op
+dezelfde dag de projectcontroles en e2e in Chromium en WebKit; Firefox van Playwright startte toen niet op de Mac.
 
 0. De huisstijl is op 2026-12-30 overgezet, zie [huisstijl.md](huisstijl.md). Voeg `feat/brand-style` samen met `main` als Tim akkoord is.
 1. Tim: de controles met de hand uit `docs/bouwplan.md`, met VoiceOver, echte Safari en Firefox, en een iPad of iPhone. Neem ook mee:

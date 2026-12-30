@@ -19,7 +19,7 @@ De app is in het Nederlands en het Engels.
 
 ## Gebruiken
 
-De app heeft nog geen openbaar webadres. Tot die tijd draai je hem [lokaal](#lokaal-draaien) of [host je hem zelf](#zelf-hosten). De handleiding hoort bij de app: kies **Handleiding** in het menu, of **Hulp** bovenaan.
+Open de app op [skillsmap.mindtheskillsgap.eu](https://skillsmap.mindtheskillsgap.eu/). Je kunt hem ook [lokaal draaien](#lokaal-draaien) of [zelf hosten](#zelf-hosten). De handleiding hoort bij de app: kies **Handleiding** in het menu, of **Hulp** bovenaan.
 
 **Het bestand op je computer is het echte bewaarexemplaar.** De app bewaart de geopende mapping ook in de browser, maar de browser kan dat zelf wissen. Kies **Opslaan** om een `.skillsmap.json`-bestand te maken. Het formaat staat in [`docs/bestandsformaat.md`](docs/bestandsformaat.md).
 
