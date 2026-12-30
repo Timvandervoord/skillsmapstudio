@@ -1,0 +1,14 @@
+# Example. Put a proxy that takes care of HTTPS in front of it.
+services:
+  skillsmapstudio:
+    build: .
+    image: skillsmapstudio
+    restart: unless-stopped
+    ports:
+      # Only reachable from this computer. Choose another port on the left if 8080 is in use.
+      - '127.0.0.1:8080:8080'
+    # The server stores nothing and needs no privileges.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

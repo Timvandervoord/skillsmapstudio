@@ -1,6 +1,7 @@
 import type { Plugin } from 'vite';
 
-const policy = [
+/** Also in the headers of the web server, see Caddyfile. */
+export const policy = [
   "default-src 'none'",
   "script-src 'self'",
   "style-src 'self'",

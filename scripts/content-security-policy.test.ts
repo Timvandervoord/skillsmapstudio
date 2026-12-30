@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build, createServer } from 'vite';
 import { describe, expect, it } from 'vitest';
+import { policy as builtPolicy } from './content-security-policy.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
@@ -30,6 +32,12 @@ describe('content security policy', () => {
       expect(html, name).toContain(tag);
       expect(html.indexOf(tag), name).toBeLessThan(html.search(/<(script|link|style)/));
     }
+  });
+
+  it('is also the header of the web server, which can forbid frames as well', () => {
+    const caddyfile = readFileSync(new URL('../Caddyfile', import.meta.url), 'utf8');
+    const headers = [...caddyfile.matchAll(/Content-Security-Policy\S*\s+"([^"]*)"/g)];
+    expect(headers.map(([, value]) => value)).toEqual([`${builtPolicy}; frame-ancestors 'none'`]);
   });
 
   it('is absent during development, because hot reloading needs what it forbids', async () => {

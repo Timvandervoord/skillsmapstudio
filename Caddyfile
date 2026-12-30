@@ -1,0 +1,46 @@
+{
+	# Nothing to change while it runs, and nothing to store: the container is read-only.
+	admin off
+	persist_config off
+	# The proxy in front of this server takes care of HTTPS, and of HSTS.
+	auto_https off
+	storage_check off
+	storage_clean_interval off
+}
+
+(headers) {
+	header {
+		# The rules of scripts/content-security-policy.ts, which also are in the pages themselves. A page
+		# cannot forbid frames itself. A test guards that both are the same.
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		# The app uses none of these. Printing, downloads and opening files need no permission here.
+		# Only names that Chromium knows, because it reports others as an error.
+		Permissions-Policy "accelerometer=(), autoplay=(), bluetooth=(), camera=(), clipboard-read=(), clipboard-write=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-create=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+		# Asks every time whether the file has changed, so that nobody keeps an old page after an update.
+		Cache-Control no-cache
+	}
+	# Apart from the others: removing waits until the response, which an error never reaches.
+	header -Server
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# In this order, because Caddy itself would let the general rule for the cache win.
+	route {
+		import headers
+		# The name of these files changes along with their content.
+		header /assets/* Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# With the headers again, because an error does not get all of them otherwise, and because a missing
+	# file must not stay in the cache.
+	handle_errors {
+		import headers
+		respond "{err.status_code} {err.status_text}"
+	}
+}

@@ -1,0 +1,18 @@
+# Only what the image needs. Everything else stays out, such as context/, .git and local settings.
+*
+!Caddyfile
+!LICENSE
+!.npmrc
+!package.json
+!package-lock.json
+!tsconfig*.json
+!svelte.config.js
+!vite.config.ts
+!index.html
+!manual.*.html
+!public/
+!src/
+!scripts/content-security-policy.ts
+**/.DS_Store
+**/.env*
+**/CLAUDE.local*
