@@ -19,3 +19,4 @@ The first release.
 - The brand style of Mind the Skills Gap.
 - A Docker image with Caddy and strict security headers.
 - A script that deploys a test version and a public version on TrueNAS.
+- The license is the GNU Affero General Public License, version 3 or later. Earlier commits were published under the MIT License.

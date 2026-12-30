@@ -16,7 +16,7 @@ draaien. De regels staan in CLAUDE.md en in `docs/ontwerp.md`, hoofdstuk 8 en 10
 - Komt er inhoud van een mapping in logs of foutmeldingen terecht?
 
 **Afhankelijkheden, Docker en CI**
-- Is elke nieuwe afhankelijkheid nodig, onderhouden en qua licentie te combineren met MIT? Wat zegt `npm audit`?
+- Is elke nieuwe afhankelijkheid nodig, onderhouden en qua licentie te combineren met AGPL-3.0-or-later? Wat zegt `npm audit`?
 - Zijn GitHub Actions vastgezet op commit-hash met minimale rechten? Draait de container niet als root?
 
 **Openbaarheid**

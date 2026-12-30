@@ -43,7 +43,7 @@ zijn alleen voorbeelden: niets in de tool is gebonden aan LLO [T].
 | React + TypeScript, statische site | Meeste bijdragers | Meer code en bibliotheken | Afgevallen |
 | JavaScript zonder bouwstap | Eenvoudige start | Slecht onderhoudbaar bij deze omvang | Afgevallen |
 
-Licentie: MIT [T]. De naam en het logo van Mind the Skills Gap vallen daarbuiten [V].
+Licentie: GNU AGPL, versie 3 of later [T, 2026-12-30; daarvoor MIT]. De naam en het logo van Mind the Skills Gap vallen daarbuiten [V].
 
 ## 3. Begrippen
 

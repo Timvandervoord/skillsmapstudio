@@ -23,7 +23,7 @@ LABEL org.opencontainers.image.title="SkillsMap Studio" \
       org.opencontainers.image.documentation="https://github.com/Timvandervoord/skillsmapstudio" \
       org.opencontainers.image.vendor="" \
       org.opencontainers.image.version="" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="AGPL-3.0-or-later"
 # A number, so that a platform can see that this is not root
 USER 10001:10001
 EXPOSE 8080

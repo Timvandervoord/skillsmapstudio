@@ -1,5 +1,15 @@
-SkillsMap Studio is available under the MIT License. The name and the logo of Mind the Skills Gap are
-not covered by that license.
+SkillsMap Studio
+Copyright (C) 2026 Tim van der Voord
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU
+Affero General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. It is distributed without any warranty; without even
+the implied warranty of merchantability or fitness for a particular purpose.
+
+License: https://www.gnu.org/licenses/agpl-3.0.html
+Source code: https://github.com/Timvandervoord/skillsmapstudio
+
+The name and the logo of Mind the Skills Gap are not covered by that license.
 
 The built app contains the software and fonts below, each under its own license.
 

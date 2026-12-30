@@ -3,7 +3,7 @@
 SkillsMap Studio volgt de huisstijl van Mind the Skills Gap: nachtblauw, oranje en lichtblauw, ronde uiteinden en veel
 wit. Het verloop van de overstap staat in [plannen/huisstijl.md](plannen/huisstijl.md).
 
-De indeling lijkt op die van MetroMap Studio. Neem daar geen code uit over: die valt onder GPLv3 en dit project onder MIT.
+De indeling lijkt op die van MetroMap Studio. Neem daar geen code uit over; dat is een vaste keuze, en die code valt onder een andere licentie (GPLv3).
 
 ## Kleur
 
@@ -70,7 +70,7 @@ gebruiker. De 44 px op een aanraakscherm, de marges en de rondingen staan vast i
   Gap**". Hij scrolt mee, zodat hij geen werkruimte kost. Hij wordt niet afgedrukt.
 - **Beeldmerk:** twee lijnen met een gat ertussen, die samen verdergaan. Teken het niet na, draai het niet en verander de
   verhouding niet. Kleiner dan 24 px gebruik je de versie zonder stations; dat is ook de favicon.
-- Het logo en de naam Mind the Skills Gap vallen niet onder de MIT-licentie. Dat staat in de README.
+- Het logo en de naam Mind the Skills Gap vallen niet onder de licentie van de app. Dat staat in de README.
 
 ## Opbouw
 

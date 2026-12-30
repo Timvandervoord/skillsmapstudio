@@ -29,7 +29,7 @@ Ontwerp: 10. Vormgeving: Basis en Opbouw.
 - Mappen uit het ontwerp, met ESLint-regels voor de richting van afhankelijkheden.
 - Lege app met eilanden, werkblad, dock, taalkeuze nl/en en de CSP in de build, met de variabelen uit vormgeving.md.
 - GitHub Actions: `npm ci`, `npm run verify`, `npm audit --omit=dev`. Acties vastgezet op commit-hash, minimale rechten.
-- `LICENSE` (MIT, op naam van Tim van der Voord), basis-README.
+- `LICENSE` (op naam van Tim van der Voord; eerst MIT, sinds 2026-12-30 AGPL-3.0-or-later), basis-README.
 
 **Klaar als:**
 - `npm run verify` slaagt op een schone checkout.

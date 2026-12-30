@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Create skills maps for any field and show skills gaps in a radar chart, entirely in the browser.",
   "private": true,
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "engines": {
     "node": "^24.11.0"

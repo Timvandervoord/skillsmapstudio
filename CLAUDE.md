@@ -25,7 +25,7 @@ controles met de hand, groene tests op GitHub en release 1.0.0, zie "Nog te doen
 
 Wijk hier niet van af zonder overleg met Tim.
 
-1. Statische site met Svelte 5 en TypeScript. MIT-licentie.
+1. Statische site met Svelte 5 en TypeScript. Licentie: AGPL-3.0-or-later (tot 2026-12-30 MIT).
 2. Gegevens blijven in de browser. Bewaren en heropenen gaat via een bestand op de computer van de gebruiker.
    Een serverversie kan later komen; bouw er nu niets voor behalve de scheiding tussen `core` en `platform`.
 3. De tool is generiek. Geen LLO-termen in code, standaardwaarden of vertalingen; alleen in het losse voorbeeldproject.

@@ -25,4 +25,4 @@ Everything you commit becomes public and stays in the history. Do not add person
 
 To keep your own email address out of the history, you can use the noreply address that GitHub gives you.
 
-By contributing, you agree that your work is available under the [MIT License](LICENSE).
+By contributing, you agree that your work is available under the [GNU Affero General Public License](LICENSE), version 3 or later.

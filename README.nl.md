@@ -84,6 +84,10 @@ Alles wat hier wordt gecommit, is openbaar en blijft in de geschiedenis staan. V
 
 ## Licentie
 
-SkillsMap Studio valt onder de [MIT-licentie](LICENSE). De app gebruikt ook Svelte, Zod, idb, Bootstrap Icons en het lettertype Familjen Grotesk. Hun licenties staan in [`public/licenses.txt`](public/licenses.txt).
+Copyright (C) 2026 Tim van der Voord
 
-De naam en het logo van Mind the Skills Gap vallen niet onder de MIT-licentie. Publiceer je een eigen versie van de app, vervang dan het logo, het pictogram en de balk bovenaan.
+SkillsMap Studio is vrije software onder de [GNU Affero General Public License](LICENSE), versie 3 of, naar keuze, een latere versie. Je mag de app gebruiken, aanpassen en delen. Deel je de app, aangepast of niet, dan moet je de broncode onder dezelfde licentie aanbieden. Dat geldt ook als je anderen een aangepaste versie via een netwerk laat gebruiken. Er is geen garantie. Wat je met de app maakt, zoals mappings en rapporten, is van jou.
+
+De app gebruikt ook Svelte, Zod, idb, Bootstrap Icons en het lettertype Familjen Grotesk. Hun licenties staan in [`public/licenses.txt`](public/licenses.txt).
+
+De naam en het logo van Mind the Skills Gap vallen niet onder deze licentie. Publiceer je een eigen versie van de app, vervang dan het logo, het pictogram en de balk bovenaan, en laat de links naar de broncode in het menu en in `public/licenses.txt` naar jouw versie wijzen.
