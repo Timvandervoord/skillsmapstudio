@@ -41,6 +41,11 @@ export function addRole(
   return succeed({ ...map, roles: [...map.roles, role] });
 }
 
+/**
+ * Changes the name, the description or both, and leaves the ratings as they are.
+ *
+ * @throws when the role does not exist
+ */
 export function updateRole(
   map: SkillsMap,
   roleId: Id,

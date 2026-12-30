@@ -19,10 +19,12 @@ export interface OperationError {
 /** The new document. The original never changes, and both share the parts that are the same. */
 export type OperationResult = { ok: true; map: SkillsMap } | { ok: false; error: OperationError };
 
+/** The result of an operation that gave a new document. */
 export function succeed(map: SkillsMap): OperationResult {
   return { ok: true, map };
 }
 
+/** The result of a refused operation. The key `field` is absent when it is not given, not undefined. */
 export function fail(code: OperationErrorCode, field?: string) {
   const error: OperationError = field === undefined ? { code } : { code, field };
   return { ok: false as const, error };
@@ -72,6 +74,7 @@ export function replaceItem<Item extends { id: Id }>(items: readonly Item[], ite
   return items.map((candidate) => (candidate.id === item.id ? item : candidate));
 }
 
+/** Gives the list without the item with this id. A list that does not have it stays the same. */
 export function withoutItem<Item extends { id: Id }>(items: readonly Item[], id: Id): Item[] {
   return items.filter((candidate) => candidate.id !== id);
 }

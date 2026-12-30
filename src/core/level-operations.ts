@@ -62,6 +62,12 @@ export function addLevel(
   return succeed({ ...map, levels: insertItem(map.levels, { id, ...checked.fields }, rank) });
 }
 
+/**
+ * Changes the name, the descriptions or both. The place of the level stays the same, so no rating or
+ * learning outcome changes.
+ *
+ * @throws when the level does not exist
+ */
 export function updateLevel(
   map: SkillsMap,
   levelId: Id,

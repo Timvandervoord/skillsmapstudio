@@ -1,62 +1,29 @@
 # SkillsMapStudio
 
+English | [Nederlands](README.nl.md)
+
 SkillsMapStudio is an open source web tool for making skills maps in any field and showing skills gaps in a radar chart. It is meant for anyone who wants to describe which skills a role needs and compare that with the skills that are already there.
 
 The app runs entirely in the browser. There is no server, there are no accounts and there is no tracking. It belongs to the same set of tools as MetroMap Studio.
 
-## Status
+## What it does
 
-SkillsMapStudio is in development. What you can do now, in Dutch or English:
+The app is in Dutch and English.
 
-- open an example mapping, about roles in lifelong learning, to explore the app
-- start a mapping and give it a title and a description
-- add, rename, reorder and remove skills
-- open the specification of a skill, to read it or to edit its description and learning outcomes
-- write a learning outcome as rows for responsibility, skill and knowledge, with an example sentence for each row, and optionally give it a level
-- change the levels: a new mapping has six, from 0 to 5, and you can rename, add, reorder and remove them, with 2 to 11 levels in a mapping
-- add, rename, describe and remove roles
-- choose the current and desired level for each skill and role in a table, or leave it as not rated yet, which is not the same as level 0
-- see the skills profile of a role: its current or desired level for each skill, the learning outcomes up to that level, and a radar chart
-- compare the current with the desired level of a role, or a role with another role, and see the gap for each skill, the total gap and the missing learning outcomes
-- see the comparison in a radar chart and download it as a PNG or SVG image
-- print a skills profile or a gap report, or save it as a PDF
-- save the mapping as a file, open it again and make a copy
-- undo and redo up to 50 steps
-- close or reload the page and go on where you left off, because the browser keeps your work automatically
+- List skills and describe them with learning outcomes, written as rows for responsibility, skill and knowledge.
+- Put roles next to the skills and choose a current and a desired level for each. Not rated is not the same as level 0.
+- Use your own scale of 2 to 11 levels. A new mapping has six, from 0 to 5.
+- See the skills profile of a role, and the gap between two situations: the same role now and later, or a current role and a new one.
+- Show the result in a radar chart, download it as PNG or SVG, and print a report or save it as a PDF.
+- Open an example mapping, about roles in lifelong learning, to explore the app.
 
-What does not work yet:
+## Using it
 
-- the manual: the buttons **Manual** and **Help** are visible but disabled
+The app is meant to run at <https://mapping.skillfort.eu>. The manual is part of the app: choose **Manual** in the menu, or **Help** at the top. It is also at <https://mapping.skillfort.eu/manual.en.html> and, in Dutch, at <https://mapping.skillfort.eu/manual.nl.html>.
 
-## Reading the skills profile and the gap analysis
+**The file on your computer is the copy to rely on.** The app also keeps the open mapping in your browser, but the browser can delete that by itself. Choose **Save** to make a `.skillsmap.json` file. The format is described in [`docs/bestandsformaat.md`](docs/bestandsformaat.md) (in Dutch).
 
-- **Not rated is not level 0.** The line in the radar chart is interrupted at a skill without a rating. In the gap analysis, the gap of a skill is not known if one of the two sides has no rating, and the skill does not count in the total gap.
-- **Higher than needed is not a gap.** It counts as 0 and does not make up for a gap in another skill.
-- **Learning outcomes without a level are listed separately.** Without a level, the app cannot tell whether they belong to the profile or to the gap.
-- **The radar chart needs at least 3 skills.** With fewer, you still get the list or the table.
-- **You can leave skills out of the radar chart.** Your choice applies to both radar charts. The list, the table and the total gap are always about all skills.
-
-## Printing and exporting
-
-- **Print**, under **Skills profile** and **Gap analysis**, prints a report of what you chose there. To make a PDF, choose to save as PDF in the print window of the browser.
-- **Download PNG** and **Download SVG**, under **Gap analysis**, save the radar chart as an image.
-- **Export**, at the top, has all of this together: **Print skills profile**, **Print gap report**, **Radar chart as PNG** and **Radar chart as SVG**. It uses the choices you made under **Skills profile** and **Gap analysis**, and shows them. The images are of the radar chart of the gap analysis.
-- **Printing with the browser itself**, such as with Ctrl+P or Cmd+P, gives the same report as **Print** if there is one for the part that is open. Otherwise it prints that part as you see it, without the buttons. A table with many roles can then be too wide for the paper.
-- **Folding does not change a report.** Learning outcomes that you folded on the screen are still on paper. Skills that are not rated are in the report too, and it says so.
-- **Only the gap report has a radar chart.** It leaves out the skills that you left out on the screen.
-
-## Where your work is
-
-**The file on your computer is the copy to rely on.** Choose **Save** to make it. Its name ends in `.skillsmap.json`. The top of the page shows whether your latest changes are in a file; on a narrow screen, an icon on the **Save** button shows this.
-
-- **Automatic saving:** the app also keeps the open mapping in your browser, one mapping at a time. The browser can delete this by itself, for example when it needs space, and it is gone when you clear the data of the site. So save your work as a file too.
-- **A second tab:** only the first tab keeps work automatically. A second tab shows a notice and does not overwrite the work of the first one. What you do there is lost when you close or reload it without saving it as a file.
-- **Saving again:** this depends on the browser.
-  - If the browser lets the app write to files (the File System Access API), **Save** writes to the same file again. After a reload, the app asks for a place again.
-  - Otherwise, every **Save** downloads a new file. The app cannot see whether the download succeeded, so check that the file is there.
-- **Images:** a PNG or SVG of the radar chart is always a new download. It is not a copy of your work, because the app cannot open it again.
-
-The app has only been tested in Chromium so far. Safari and Firefox have not been fully tested yet.
+The app is tested automatically in Chromium, Firefox and the WebKit of Playwright. It has not been tested in Safari itself yet.
 
 ## Run it locally
 
@@ -71,13 +38,25 @@ npm run dev
 
 Open the address that `npm run dev` prints. Press Ctrl+C to stop.
 
-The end-to-end tests need a browser, which you install once:
+## Host it yourself
+
+With Git and Docker with Compose:
 
 ```bash
-npx playwright install chromium
+git clone https://github.com/Timvandervoord/skillsmapstudio.git
+cd skillsmapstudio
+docker compose up -d --build
 ```
 
-After that, `npm run verify` runs every check. The workflow in `.github/workflows/verify.yml` runs the same command for pull requests and pushes to `main`, and then `npm audit --omit=dev`.
+The app is then at <http://localhost:8080>, reachable from that computer only. For other people, put a reverse proxy in front of it that provides **HTTPS**; without HTTPS the app does not work properly on an address other than `localhost`. [`docs/installatie.md`](docs/installatie.md) (in Dutch) has the proxy settings, how to use your own web server, how to update and go back, and how to check the result.
+
+## Development
+
+The end-to-end tests need browsers, which you install once:
+
+```bash
+npx playwright install chromium firefox webkit
+```
 
 | Command                | What it does                                                                                  |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
@@ -89,11 +68,13 @@ After that, `npm run verify` runs every check. The workflow in `.github/workflow
 | `npm run format`       | Formats the files with Prettier                                                               |
 | `npm run format:check` | Checks the formatting without changing anything                                               |
 | `npm run test:unit`    | Runs the unit tests with Vitest                                                               |
-| `npm run test:e2e`     | Tests the build in Chromium with Playwright; run `npm run build` first                        |
+| `npm run test:e2e`     | Tests the build with Playwright in the three browsers; run `npm run build` first              |
 | `npm run check:public` | Checks that Git tracks nothing private                                                        |
 | `npm run verify`       | Runs `check:public`, `format:check`, `typecheck`, `lint`, `test:unit`, `build` and `test:e2e` |
 
-## Code layout
+The end-to-end tests use port 4273 and the next one. Set `E2E_PORT` to use others, for example `E2E_PORT=4300 npm run test:e2e`.
+
+### Code layout
 
 ```
 src/core/       data model, calculations, layout of the radar chart and file format, in pure TypeScript
@@ -102,6 +83,7 @@ src/state/      the open mapping, undo and redo, saving and opening, choices for
 src/ui/         Svelte components
 src/i18n/       texts in Dutch and English
 src/examples/   the example mapping in Dutch and English, only used by ui
+manual.*.html   the manual, built along with the app
 scripts/        build plugin and repository checks
 tests/e2e/      end-to-end tests; unit tests sit next to the code as *.test.ts
 ```
@@ -110,18 +92,11 @@ Dependencies go one way: `ui → state → platform → core`. A layer may use e
 
 The design, the visual style and the build plan are in [`docs/`](docs/). These are internal documents, written in Dutch.
 
-## Keep private files out
+## Contributing and security
 
-Everything that is committed here becomes public and stays in the history, even after it is deleted. So do not add confidential files, personal data, passwords or keys, and use invented examples.
+See [CONTRIBUTING.md](CONTRIBUTING.md), and [SECURITY.md](SECURITY.md) to report a vulnerability. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-`npm run check:public` helps to catch mistakes. It looks at what is in the Git index, so also at files that are staged but not committed yet, and fails on:
-
-- the folder `context/`, local settings and `.env` files
-- Office, PDF and database files, archives and keys
-- symbolic links and submodules
-- email addresses that are not on a short list (in `public/licenses.txt`, the address in the license of idb is allowed too), private IP addresses, paths of home folders, private keys and npm credentials
-
-It cannot recognise every secret, and it does not look at older commits. Check `git status` yourself before you commit.
+Everything that is committed here becomes public and stays in the history, so do not add private files. `npm run check:public` helps to catch mistakes.
 
 ## License
 

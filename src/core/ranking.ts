@@ -20,6 +20,10 @@ export interface RoleSide {
 
 export type LevelRanking = ReadonlyMap<Id, RankedLevel>;
 
+/**
+ * Looks up every level with its rank at once. Make it again after a change of the levels, because a
+ * rank is a position and is never stored.
+ */
 export function rankLevels({ levels }: Pick<SkillsMap, 'levels'>): LevelRanking {
   return new Map(levels.map((level, rank) => [level.id, { level, rank }]));
 }
@@ -49,6 +53,10 @@ export function rankOutcomes(ranking: LevelRanking, skill: Skill): RankedOutcome
     .sort((first, second) => first.rank - second.rank);
 }
 
+/**
+ * Gives the learning outcomes without a level, in their own order. They are listed apart, because
+ * nobody can tell whether they belong to a level.
+ */
 export function listOutcomesWithoutLevel(skill: Skill): LearningOutcome[] {
   return skill.outcomes.filter(({ levelId }) => levelId === null);
 }

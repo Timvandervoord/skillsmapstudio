@@ -70,6 +70,7 @@ export async function readFile(file: File): Promise<ReadResult> {
   }
 }
 
+/** The result of a file action that did not work. Cancelling is not a failure. */
 export function failed<Code extends string>(error: Code): Failed<Code> {
   return { status: 'failed', error };
 }
