@@ -16,7 +16,7 @@ hoort bij dezelfde toolset als MetroMap Studio.
 1. Lees `docs/ontwerp.md` helemaal. Daar staan ook de rekenregels en het gegevensmodel.
 2. Pak in `docs/bouwplan.md` de eerste mijlpaal die niet is afgevinkt en volg de werkwijze bovenaan.
 3. Jij bent de coördinator. Bouw met de agents uit `.claude/agents/`, zoals beschreven in `docs/werkwijze-agents.md`.
-   Tim heeft hier uitdrukkelijk om gevraagd. Ben je zelf zo'n agent, volg dan alleen je opdracht.
+   Daar staat ook welke skills je wanneer gebruikt. Tim heeft hier uitdrukkelijk om gevraagd. Ben je zelf zo'n agent, volg dan alleen je opdracht.
 4. Spreken documenten elkaar tegen of ontbreekt er iets dat de uitkomst verandert: vraag het Tim. Kleine keuzes
    maak je zelf en noem je in je verslag.
 

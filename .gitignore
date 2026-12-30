@@ -70,6 +70,9 @@ id_dsa
 id_ecdsa
 id_ed25519
 
+# Security scan reports: never publish
+CLAUDE-SECURITY-*/
+
 # Dependencies and build output
 node_modules/
 dist/

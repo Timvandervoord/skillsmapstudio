@@ -32,6 +32,36 @@ Zo keurt niemand zijn eigen werk goed.
 6. Aan het einde van de mijlpaal werkt `docs-writer` de documentatie bij.
 7. De coördinator draait zelf `npm run verify`, controleert de criteria en commit.
 
+## Skills
+
+Agents kunnen zelf geen skills aanroepen. Wat ze nodig hebben, staat onder `skills:` in hun bestand en wordt bij de
+start geladen. De skills komen uit plugins op de computer van de ontwikkelaar. Ontbreekt er een, dan werkt de agent zonder.
+
+| Wie | Skill | Waarvoor |
+|---|---|---|
+| `builder` | `svelte:svelte-core-bestpractices`, `svelte:svelte-code-writer` | Svelte 5 schrijven en controleren |
+| `builder` | `superpowers:systematic-debugging` | Eerst de oorzaak van een fout vinden |
+| `reviewer` | `svelte:svelte-core-bestpractices` | Naslag bij het beoordelen |
+| `tester` | `design:accessibility-review` | Nalopen wat axe niet ziet |
+
+De coördinator roept deze skills zelf aan:
+
+| Wanneer | Skill |
+|---|---|
+| Nieuw gedrag dat nog niet in het ontwerp staat | `superpowers:brainstorming`; het besluit komt in `docs/ontwerp.md` |
+| Nieuwe of gewijzigde schermteksten | `design:ux-copy`, voordat `builder` begint |
+| Vóór "klaar" en vóór een commit | `superpowers:verification-before-completion` |
+| Einde van een mijlpaal | `code-review` op de hele diff, naast `reviewer` |
+| Mijlpaal 7, vóór publicatie | `claude-security:claude-security` op de hele repository, naast `security-reviewer` |
+| Mijlpaal 7, vóór de uitrol | `engineering:deploy-checklist`, met een stap om terug te gaan naar het vorige image |
+
+- CLAUDE.md, het ontwerp, de vormgeving en deze werkwijze gaan voor op elke skill.
+- Plannen staan in `docs/plannen/`, ook als een skill een andere map noemt.
+- `builder` blijft de enige die `src/` wijzigt. Gebruik `svelte-file-editor`, `feature-dev` en
+  `superpowers:subagent-driven-development` hier niet: die brengen een eigen werkwijze mee.
+- Gebruik geen skills die zelf een stijl kiezen, zoals `frontend-design` en `taste-skill`. Het uiterlijk ligt vast.
+- Een beveiligingsrapport komt nooit in git; `.gitignore` sluit de map `CLAUDE-SECURITY-*` uit.
+
 ## Regels
 
 - **Eén schrijver tegelijk.** Agents die schrijven draaien na elkaar. Uitzondering: `tester` in `tests/e2e/`
