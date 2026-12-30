@@ -5,8 +5,8 @@ vier sessies. De keuzes uit de eerdere plannen gelden hier ook.
 
 | Deel | Status |
 |---|---|
-| A. Voorbeeldproject | bezig |
-| B. Documentatie | nog niet begonnen |
+| A. Voorbeeldproject | klaar op 2026-12-30 |
+| B. Documentatie | volgende stap |
 | C. Docker en release | nog niet begonnen |
 | D. Eindcontrole en uitrol | nog niet begonnen; Tim heeft de poort bevestigd, die staat alleen in `CLAUDE.local.md` |
 
@@ -55,6 +55,9 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 - Het voorbeeld opent in de taal van de interface, met nieuwe id's, en telt als nieuw document zonder wijzigingen. Bij werk dat
   niet in een bestand staat, vraagt de app eerst of de gebruiker wil opslaan.
 - De nummers van thema's en leeruitkomsten gaan niet mee in de namen.
+- Automatisch bewaren onthoudt de status `new`, `saved` of `unsaved` in plaats van `inFile`. Zo telt een ongewijzigd voorbeeld na
+  herladen nog als nieuw. Oude opslag wordt niet omgezet, omdat de app nog niet was gepubliceerd.
+- Een ander onderdeel en een andere mapping beginnen bovenaan; zie hoofdstuk 6 van het ontwerp.
 - Kleine herstellingen in de bron: dubbele spaties, "ontwikkel vragen", "Volwassenen Didactiek", en een losse titel die bij 7.3 is
   blijven staan. "Past toe" wordt werkwoord "Past" met vervoeging "toe". Verder blijft de tekst zoals hij is.
 
@@ -66,3 +69,12 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 | Aantallen en gaps | Unittest: 13 skills, 7 rollen, 39 leeruitkomsten, 3 zonder niveau, gaps 10 en 8 |
 | Openen via Start en menu | E2e in beide talen, ook met niet-opgeslagen werk en met alleen het toetsenbord |
 | Geen LLO-termen elders | Controle met zoeken in `src/` |
+
+### Voor de volgende delen
+
+- **B:** de knoppen Handleiding (menu) en Hulp (eiland) zijn nog uitgeschakeld en horen bij de gebruikershandleiding.
+- **B:** `src/i18n` noemt het voorbeeld niet; de teksten ervan staan alleen in `src/examples/`.
+- **D:** `code-review` op `core`, `platform` en `state` staat nog open; die hoort bij het einde van de mijlpaal.
+- **D:** het voorbeeld is alleen in Chromium bekeken. Neem het mee in Firefox, WebKit, Safari en met VoiceOver.
+- **Voor Tim, geen fout:** rapporten en afbeeldingen melden niet dat de huidige niveaus verzonnen zijn; dat staat alleen in de
+  omschrijving. De titel begint wel met "Voorbeeld:".

@@ -207,6 +207,8 @@ Desktop eerst (vanaf 1024 px), goed bruikbaar op tablet, leesbaar vanaf 360 px [
 **Opbouw:** twee eilanden bovenin (menu en acties), een werkblad en een dock onderin met de onderdelen **Skills**,
 **Mapping**, **Skillsprofiel**, **Gapanalyse** en **Niveaus**. Plaats, kleuren en maten staan in
 [vormgeving.md](vormgeving.md).
+Een ander onderdeel en een andere mapping beginnen bovenaan. Na Kopie maken blijft de gebruiker op dezelfde plek,
+en bij de terugknop bepaalt de browser de plek [O].
 
 **Start** (nog geen mapping): Nieuwe mapping, Bestand openen, Voorbeeld bekijken. Ook staat hier kort dat alles in
 de browser blijft, en het advies om rollen of persona's te gebruiken in plaats van namen van mensen [V].
@@ -331,6 +333,7 @@ src/platform/  Browser: bestanden, IndexedDB, tabbladslot, export van PNG en SVG
 src/state/     Toestand van de app: document, geschiedenis, bewaarstatus.
 src/ui/        Svelte-componenten.
 src/i18n/      nl en en.
+src/examples/  De voorbeeldmapping als bestand, in nl en en. Alleen ui gebruikt deze map.
 ```
 
 Richting van afhankelijkheden: `ui → state → platform → core`. Een laag mag alles rechts ervan gebruiken en niets
