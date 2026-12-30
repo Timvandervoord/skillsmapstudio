@@ -27,10 +27,26 @@ Zo keurt niemand zijn eigen werk goed.
    - bij de mijlpalen 0, 2, 5 en 7;
    - bij wijzigingen aan openen, opslaan, exporteren, CSP, afhankelijkheden, Docker of GitHub Actions;
    - vóór elke push naar een publieke plek.
-5. De coördinator beoordeelt de bevindingen. `builder` herstelt wat klopt, daarna kijkt de melder opnieuw.
+5. De coördinator wacht tot alle controles van deze ronde klaar zijn, beoordeelt de bevindingen en geeft ze in één
+   opdracht aan `builder`. Die herstelt wat klopt. Daarna kijkt elke melder opnieuw, alleen naar de eigen bevindingen,
+   de wijziging en wat die kan raken.
    Na 3 rondes zonder oplossing gaat het probleem met een voorstel naar Tim.
 6. Aan het einde van de mijlpaal werkt `docs-writer` de documentatie bij.
 7. De coördinator draait zelf `npm run verify`, controleert de criteria en commit.
+
+## Zuinig met tokens
+
+Bij elke stap wordt het hele gesprek opnieuw gelezen. Een gesprek wordt daardoor per stap duurder naarmate het langer duurt.
+
+- **Eén sessie per afgeronde taak of samenhangende groep taken.** Begin ook voor een los onderwerp een nieuwe sessie.
+- **Het plan draagt de kennis over.** Zet voor het einde van een sessie in `docs/plannen/mijlpaal-N.md` wat klaar is,
+  welke besluiten zijn genomen en wat de volgende stap is.
+- **Lees gericht.** Geef agents hoofdstukken en bestanden, geen hele map. Vraag een kort verslag met bewijs.
+- **Modellen:** `docs-writer` draait op Sonnet, de andere agents op het model van de hoofdsessie.
+- **Hier wordt niet op bespaard:** test-eerst werken, een onafhankelijke `reviewer` en `npm run verify`.
+
+Verdeling van mijlpaal 7, elk in een eigen sessie: voorbeeldproject, documentatie, Docker en release, eindcontrole
+met uitrol.
 
 ## Skills
 
@@ -51,8 +67,8 @@ De coördinator roept deze skills zelf aan:
 | Nieuw gedrag dat nog niet in het ontwerp staat | `superpowers:brainstorming`; het besluit komt in `docs/ontwerp.md` |
 | Nieuwe of gewijzigde schermteksten | `design:ux-copy`, voordat `builder` begint |
 | Vóór "klaar" en vóór een commit | `superpowers:verification-before-completion` |
-| Einde van een mijlpaal | `code-review` op de hele diff, naast `reviewer` |
-| Mijlpaal 7, vóór publicatie | `claude-security:claude-security` op de hele repository, naast `security-reviewer` |
+| Einde van een mijlpaal die `core`, `platform` of `state` raakt | `code-review` op de diff van die mappen, naast `reviewer` |
+| Mijlpaal 7, vóór publicatie | `claude-security:claude-security` op de code voor openen, bewaren en exporteren; `security-reviewer` doet de rest |
 | Mijlpaal 7, vóór de uitrol | `engineering:deploy-checklist`, met een stap om terug te gaan naar het vorige image |
 
 - CLAUDE.md, het ontwerp, de vormgeving en deze werkwijze gaan voor op elke skill.

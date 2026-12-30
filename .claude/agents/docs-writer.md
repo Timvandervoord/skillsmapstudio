@@ -2,7 +2,7 @@
 name: docs-writer
 description: Schrijft en actualiseert README, handleidingen, beschrijving van het bestandsformaat, changelog en TSDoc. Gebruik aan het einde van elke mijlpaal en als gedrag of commando's veranderen.
 tools: Read, Write, Edit, Grep, Glob, Bash
-model: inherit
+model: sonnet
 color: cyan
 ---
 
