@@ -6,9 +6,9 @@ vier sessies. De keuzes uit de eerdere plannen gelden hier ook.
 | Deel | Status |
 |---|---|
 | A. Voorbeeldproject | klaar op 2026-12-30 |
-| B. Documentatie | bezig, gestart op 2026-12-30 |
-| C. Docker en release | nog niet begonnen |
-| D. Eindcontrole en uitrol | nog niet begonnen; Tim heeft de poort bevestigd, die staat alleen in `CLAUDE.local.md` |
+| B. Documentatie | klaar op 2026-12-30 |
+| C. Docker en release | klaar op 2026-12-30; de workflows draaien pas echt na de eerste push |
+| D. Eindcontrole en uitrol | automatische controles klaar; publiceren, uitrol en handwerk wachten op Tim. Tim heeft de poort bevestigd, die staat alleen in `CLAUDE.local.md` |
 
 ## Deel A: voorbeeldproject
 
@@ -112,4 +112,32 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 
 - E2e in Chromium (root en submap), Firefox en WebKit (root), volledig parallel.
 - `code-review` op `core`, `platform` en `state`, en een beveiligingscontrole van de code en alle commits.
+- Beveiligingscontrole van de hele geschiedenis tot en met `03d4eba`: akkoord, en ook tot en met `02b85ae`. Tim heeft op 2026-12-30 bevestigd dat de naam
+  Interactive Map Studio openbaar mag zijn.
+- Push alleen `main`, niet `--all`. `.github/hooks/` hoort bij een hulpmiddel op Tims computer en komt niet in git.
 - Alleen Tim kan: VoiceOver, echte Safari, echte apparaten, publiceren op GitHub en de uitrol.
+
+### Bewijs per criterium
+
+| Criterium | Stand |
+|---|---|
+| E2e in Chromium, Firefox en WebKit | Geslaagd op macOS en in een Linux-container. macOS: 514 + 514, 486 (28 overgeslagen) en 479 (35 overgeslagen) |
+| axe zonder fouten, elk onderdeel, nl en en | Geslaagd, onderdeel van de e2e-tests, ook voor de handleiding |
+| Geen verzoeken naar andere adressen | Geslaagd, e2e-test "full tour" |
+| Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef; **op `mapping.skillfort.eu` pas na de uitrol te controleren** |
+| Starten en uitrollen met alleen de README | Stappen uitgevoerd, behalve `git clone` van GitHub; niet door een buitenstaander geprobeerd |
+| Publiceren na akkoord van Tim | Wacht op Tim |
+
+Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, PDF-pagina's en de tekstgrootte van WebKit. De grens van
+100 ms geldt niet in WebKit op Linux, dat ook zonder app zo lang nodig heeft om te tekenen.
+
+### Nog te doen, in deze volgorde
+
+1. Tim: de controles met de hand uit `docs/bouwplan.md`, met VoiceOver, echte Safari en Firefox, en een iPad of iPhone. Neem ook mee:
+   200% tekst in Safari, en de keuzelijsten op een aanraakscherm, want die zijn voor Safari aangepast.
+2. Tim beslist of `claude-security` uit `docs/werkwijze-agents.md` nog nodig is. Die scan is niet gedraaid; `security-reviewer` heeft
+   openen, bewaren en exporteren wel met kwaadaardige bestanden geprobeerd.
+3. Na akkoord: repository aanmaken, alleen `main` pushen, en private vulnerability reporting, secret scanning, push protection en
+   meldingen over kwetsbare pakketten aanzetten. Daarna kijken of Verify op GitHub groen is.
+4. Datum van 1.0.0 in `CHANGELOG.md` zetten en de tag `v1.0.0` maken. Controleer de zip en het sha256-bestand van de release.
+5. Uitrol met `engineering:deploy-checklist` en `CLAUDE.local.md`, en daarna de headers op het echte adres controleren.

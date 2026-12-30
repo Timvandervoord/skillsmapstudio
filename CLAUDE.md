@@ -4,8 +4,8 @@ Publieke open source webtool om voor elk vakgebied skillsmappings te maken en sk
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
 hoort bij dezelfde toolset als MetroMap Studio.
 
-**Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 is deel A (voorbeeldproject) klaar. Volgende stap: deel B
-(documentatie), zie `docs/plannen/mijlpaal-7.md`.**
+**Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 zijn deel A, B en C en de automatische eindcontrole klaar. Open:
+controles met de hand, publiceren en uitrol, zie "Nog te doen" in `docs/plannen/mijlpaal-7.md`.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`
@@ -75,7 +75,8 @@ src/i18n/       nl.ts, en.ts
 src/examples/   voorbeeldmapping in nl en en, alleen gebruikt door ui; de enige plek met LLO-termen
 tests/e2e/      Playwright; unittests staan naast de code als *.test.ts
 manual.*.html   gebruikershandleiding in nl en en, gewone pagina's in de build
-docs/           ontwerp, bouwplan, handleidingen
+docs/           ontwerp, bouwplan, installatie, bestandsformaat
+Dockerfile      image met Caddy (Caddyfile, compose.yaml), gecontroleerd door scripts/check-image.sh
 context/        voorbeeldmateriaal, komt nooit in git
 ```
 
