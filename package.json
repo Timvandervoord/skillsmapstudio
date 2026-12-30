@@ -1,6 +1,6 @@
 {
   "name": "skillsmapstudio",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Create skills maps for any field and show skills gaps in a radar chart, entirely in the browser.",
   "private": true,
   "license": "MIT",
