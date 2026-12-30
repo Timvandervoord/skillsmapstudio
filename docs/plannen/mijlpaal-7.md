@@ -6,7 +6,7 @@ vier sessies. De keuzes uit de eerdere plannen gelden hier ook.
 | Deel | Status |
 |---|---|
 | A. Voorbeeldproject | klaar op 2026-12-30 |
-| B. Documentatie | volgende stap |
+| B. Documentatie | bezig, gestart op 2026-12-30 |
 | C. Docker en release | nog niet begonnen |
 | D. Eindcontrole en uitrol | nog niet begonnen; Tim heeft de poort bevestigd, die staat alleen in `CLAUDE.local.md` |
 
@@ -78,3 +78,38 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 - **D:** het voorbeeld is alleen in Chromium bekeken. Neem het mee in Firefox, WebKit, Safari en met VoiceOver.
 - **Voor Tim, geen fout:** rapporten en afbeeldingen melden niet dat de huidige niveaus verzonnen zijn; dat staat alleen in de
   omschrijving. De titel begint wel met "Voorbeeld:".
+
+## Deel B: documentatie
+
+### Keuzes
+
+- De gebruikershandleiding zit in de app als twee gewone pagina's, `manual.nl.html` en `manual.en.html`, die Vite meebouwt. Zo
+  werkt zij zonder netwerkverzoek, ook op een eigen server, hoort zij altijd bij de gebruikte versie en krijgt zij dezelfde CSP.
+  Er is geen tweede versie in `docs/`; de README verwijst ernaar. Geen Markdown-bibliotheek en geen bouwstap erbij.
+- **Handleiding** (menu) opent de pagina bovenaan, **Hulp** (eiland) bij het hoofdstuk van het geopende onderdeel. Beide zijn een
+  link naar een nieuw tabblad, zodat het werk blijft staan. Ze volgen de taal van de interface en werken ook zonder mapping.
+- De hoofdstukken hebben in beide talen dezelfde id's: `start`, `skills`, `mapping`, `profile`, `gaps`, `levels`, `saving`,
+  `export` en `problems`. Vijf daarvan zijn de namen van de onderdelen in `src/state/section.ts`.
+- De handleiding gebruikt verzonnen voorbeelden, geen LLO-termen, en precies de woorden van het scherm.
+
+### Taken
+
+1. `builder`: pagina's, opmaak, knoppen Handleiding en Hulp, en een unittest dat elk onderdeel in beide talen een hoofdstuk heeft.
+2. `docs-writer`: inhoud van de handleiding, README en `README.nl.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md` en
+   `docs/bestandsformaat.md`, met een voorbeeld dat een unittest door `parseSkillsMap` haalt.
+3. `reviewer` en `tester`: inhoud tegen het scherm, axe, 360 px, toetsenbord en afdrukken van de handleiding.
+
+## Deel C: Docker en release
+
+- Dockerfile in twee stappen: bouwen met Node 24, leveren met Caddy als gewone gebruiker op poort 8080, met alleen-lezen
+  bestandssysteem. Basisimages vast op versie en digest. `compose.yaml` als voorbeeld, met een verzonnen poort.
+- De CSP staat op één plek. Een test bewaakt dat de header in de Caddyfile gelijk is aan de meta-tag, plus `frame-ancestors 'none'`.
+- Bestanden in `assets/` mogen lang in de cache, de HTML niet; anders ziet een gebruiker na een uitrol een oude pagina.
+- Releaseworkflow op een tag `v*`: verify, daarna een zip van de build met een checksum bij een release op GitHub.
+- `docs/installatie.md` beschrijft Docker, een gewone webserver en teruggaan naar de vorige versie.
+
+## Deel D: eindcontrole
+
+- E2e in Chromium (root en submap), Firefox en WebKit (root), volledig parallel.
+- `code-review` op `core`, `platform` en `state`, en een beveiligingscontrole van de code en alle commits.
+- Alleen Tim kan: VoiceOver, echte Safari, echte apparaten, publiceren op GitHub en de uitrol.

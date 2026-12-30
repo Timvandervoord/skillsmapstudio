@@ -143,7 +143,7 @@
       <Logo />
       <span class="name visually-hidden-when-narrow">SkillsMapStudio</span>
     </div>
-    <Actions {session} />
+    <Actions {session} {section} />
   </header>
   <Notices {session} />
   {#if map}

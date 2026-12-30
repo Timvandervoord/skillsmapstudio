@@ -260,6 +260,9 @@ klappen en beginnen uitgeklapt; in de afdruk staat altijd alles [T].
 **Exporteren** (eiland rechts): een klein menu met alle uitvoer bij elkaar: skillsprofiel afdrukken, gaprapport afdrukken, en
 PNG en SVG van het spinnenweb [T]. Het gebruikt de keuzes van de schermen Skillsprofiel en Gapanalyse en laat zien welke dat zijn [O].
 
+**Handleiding en Hulp:** de handleiding is een eigen pagina per taal die bij de app hoort en in een nieuw tabblad opent. Handleiding
+(menu) begint bovenaan, Hulp (eiland rechts) bij het hoofdstuk van het geopende onderdeel [O].
+
 **Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
 
 Verplaatsen gaat met knoppen, niet met slepen. Verwijderen vraagt alleen om bevestiging als er gegevens meegaan,

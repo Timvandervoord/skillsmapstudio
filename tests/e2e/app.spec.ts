@@ -84,7 +84,7 @@ test('keeps the section in the address', async ({ page }) => {
   await expectSection(page, 'Levels');
 });
 
-test('disables what comes later, and what needs a mapping when there is none', async ({ page }) => {
+test('disables only what needs a mapping or a change when there is none', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'New mapping' })).toBeEnabled();
   await expect(page.getByRole('button', { name: 'View the example' })).toBeEnabled();
@@ -92,14 +92,14 @@ test('disables what comes later, and what needs a mapping when there is none', a
   const always = ['New', 'Open', 'Example'];
   await menuButton(page).click();
   for (const name of always) await expect(button(name)).toBeEnabled();
-  const never = ['Undo', 'Redo', 'Help', 'Manual'];
+  const needChange = ['Undo', 'Redo'];
   const needMapping = ['Save', 'Make a copy', 'Export'];
-  for (const name of [...needMapping, ...never]) await expect(button(name)).toBeDisabled();
+  for (const name of [...needMapping, ...needChange]) await expect(button(name)).toBeDisabled();
 
   await button('New').click();
   await menuButton(page).click();
   for (const name of [...always, ...needMapping]) await expect(button(name)).toBeEnabled();
-  for (const name of never) await expect(button(name)).toBeDisabled();
+  for (const name of needChange) await expect(button(name)).toBeDisabled();
 });
 
 for (const [locale, language, title] of [
@@ -162,6 +162,8 @@ test('operates the menu with only the keyboard', async ({ page }) => {
     await expect(page.getByRole('button', { name, exact: true })).toBeFocused();
   }
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: /^Manual/ })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(sourceCode).toBeFocused();
   await expect(sourceCode).toHaveAccessibleName(/opens in a new tab/);
   await page.keyboard.press('Tab');
@@ -178,7 +180,7 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   // An open menu must not cover the next element that gets focus.
   await page.keyboard.press('Space');
   await expect(sourceCode).toBeVisible();
-  for (let step = 0; step < 9; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 10; step += 1) await page.keyboard.press('Tab');
   await expect(sourceCode).toBeHidden();
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeFocused();
 });

@@ -10,6 +10,7 @@ export default defineConfig({
     assetsInlineLimit: 0,
     // The polyfill uses fetch, which the policy forbids, and every supported browser preloads itself.
     modulePreload: { polyfill: false },
+    rolldownOptions: { input: ['index.html', 'manual.nl.html', 'manual.en.html'] },
   },
   plugins: [svelte(), contentSecurityPolicy()],
   test: {

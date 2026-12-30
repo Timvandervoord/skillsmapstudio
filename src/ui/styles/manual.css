@@ -1,0 +1,188 @@
+/* The manual: plain pages next to the app. Besides ordinary elements, a chapter can use:
+   - <strong> for words on the screen and <kbd> for keys;
+   - <ol> for steps;
+   - <div class="warning"> for what can cost someone work. Its text has to say that it is a warning;
+   - <div class="table" role="region" aria-labelledby="(id of the caption)" tabindex="0"> around a
+     table, so that it scrolls in its own box, also with the keyboard. */
+@import './base.css';
+
+html {
+  /* No islands or dock here */
+  scroll-padding-block: 0;
+}
+
+header {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  max-width: calc(var(--text-width) + 2 * var(--sheet-padding));
+  margin-inline: auto;
+  padding: var(--page-margin-block) var(--page-margin-inline);
+}
+
+header > span {
+  font-weight: var(--font-weight-semibold);
+}
+
+.sheet {
+  display: block;
+  max-width: calc(var(--text-width) + 2 * var(--sheet-padding));
+  margin-bottom: var(--page-margin-block);
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--font-size-start);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+h3 {
+  margin: var(--space-6) 0 0;
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+nav {
+  margin-top: var(--space-6);
+}
+
+nav h2 {
+  font-size: var(--font-size-section);
+}
+
+nav ul {
+  margin-top: var(--space-2);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-size);
+}
+
+.sheet a {
+  color: var(--color-accent-hover);
+}
+
+section {
+  margin-top: var(--space-8);
+  scroll-margin-top: var(--space-4);
+}
+
+section :is(p, ul, ol, .table, .warning) {
+  margin: var(--space-3) 0 0;
+}
+
+section :is(ul, ol) {
+  padding-inline-start: var(--space-6);
+}
+
+section ul {
+  list-style: disc;
+}
+
+section li {
+  margin-top: var(--space-1);
+}
+
+strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+kbd {
+  padding: 0 var(--space-1);
+  font: inherit;
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+  background-color: var(--color-hover);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--space-1);
+}
+
+.warning {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-accent-tint);
+  border-inline-start: var(--space-1) solid var(--color-accent);
+  border-radius: var(--radius-button);
+}
+
+.warning > :first-child {
+  margin-top: 0;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+}
+
+caption {
+  padding-bottom: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  vertical-align: top;
+  border: 1px solid var(--color-divider);
+}
+
+th {
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--color-hover);
+}
+
+@media print {
+  body {
+    font-size: 11pt;
+  }
+
+  header {
+    display: none;
+  }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+  }
+
+  nav a {
+    min-height: 0;
+  }
+
+  .table {
+    overflow: visible;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  caption {
+    break-after: avoid;
+  }
+
+  tr,
+  .warning {
+    break-inside: avoid;
+  }
+}

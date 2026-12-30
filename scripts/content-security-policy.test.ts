@@ -7,21 +7,29 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const policy =
   "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'";
 
-async function buildIndexHtml(): Promise<string> {
+/** The built pages by name. */
+async function buildPages(): Promise<Record<string, string>> {
   const result = await build({ root, logLevel: 'silent', build: { write: false } });
   if (!('output' in result)) throw new Error('Expected a single build result');
-  const page = result.output.find((file) => file.fileName === 'index.html');
-  if (page?.type !== 'asset') throw new Error('The build has no index.html');
-  // Vite writes the quotes of the policy as character references, which browsers read as quotes.
-  return page.source.toString().replaceAll('&#39;', "'");
+  return Object.fromEntries(
+    result.output.flatMap((file) =>
+      file.type === 'asset' && file.fileName.endsWith('.html')
+        ? // Vite writes the quotes of the policy as character references, which browsers read as quotes.
+          [[file.fileName, file.source.toString().replaceAll('&#39;', "'")]]
+        : [],
+    ),
+  );
 }
 
 describe('content security policy', () => {
-  it('is in the built page, literally and before anything that it must control', async () => {
-    const html = await buildIndexHtml();
+  it('is in every built page, literally and before anything that it must control', async () => {
+    const pages = await buildPages();
+    expect(Object.keys(pages).sort()).toEqual(['index.html', 'manual.en.html', 'manual.nl.html']);
     const tag = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
-    expect(html).toContain(tag);
-    expect(html.indexOf(tag)).toBeLessThan(html.search(/<(script|link|style)/));
+    for (const [name, html] of Object.entries(pages)) {
+      expect(html, name).toContain(tag);
+      expect(html.indexOf(tag), name).toBeLessThan(html.search(/<(script|link|style)/));
+    }
   });
 
   it('is absent during development, because hot reloading needs what it forbids', async () => {

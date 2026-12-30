@@ -1,14 +1,17 @@
 <script lang="ts">
+  import type { Section } from '../state/section';
   import type { Session } from '../state/session.svelte';
   import ExportMenu from './ExportMenu.svelte';
   import Icon from './Icon.svelte';
   import { ignoreHeldEnter, onFirstClick } from './single-press';
-  import { getTexts } from './texts';
+  import { getTexts, languageSetting } from './texts';
 
-  let { session }: { session: Session } = $props();
+  let { session, section }: { session: Session; section: Section } = $props();
 
   const texts = $derived(getTexts().actions);
   const status = $derived(session.document.status);
+  /** The manual has a chapter for every section, and one for starting. */
+  const chapter = $derived(session.document.map ? section : 'start');
 
   /** Leaving a field would already take back a refused text, and undo then takes one step more. */
   function keepFocus(event: MouseEvent): void {
@@ -71,9 +74,16 @@
     <span class="visually-hidden-when-narrow">{texts.save}</span>
   </button>
   <ExportMenu {session} />
-  <button class="control" type="button" title={texts.help} disabled>
+  <a
+    class="control"
+    href="./manual.{languageSetting.current}.html#{chapter}"
+    target="_blank"
+    rel="noopener noreferrer"
+    title={texts.help}
+  >
     <Icon name="question-circle" /><span class="visually-hidden-when-narrow">{texts.help}</span>
-  </button>
+    <span class="visually-hidden">{getTexts().menu.opensInNewTab}</span>
+  </a>
 </div>
 
 <style>

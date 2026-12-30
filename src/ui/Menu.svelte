@@ -72,9 +72,16 @@
         </button>
       </li>
       <li>
-        <button class="control" type="button" disabled>
+        <a
+          class="control"
+          href="./manual.{languageSetting.current}.html"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Icon name="book" />{texts.manual}
-        </button>
+          <span class="visually-hidden">{texts.opensInNewTab}</span>
+          <span class="external"><Icon name="box-arrow-up-right" /></span>
+        </a>
       </li>
       <li>
         <a
