@@ -626,7 +626,7 @@ for (const [locale, viewport] of [
 
     test('is accessible and fits', async ({ page }) => {
       await page.goto('./');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('SkillsMapStudio');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('SkillsMap Studio');
       await expectAccessible(page);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

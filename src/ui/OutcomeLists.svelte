@@ -4,6 +4,7 @@
   import type { LearningOutcome } from '../core/schema';
   import { formatLevel } from './describe-level';
   import { getVisibleTitle } from './document-texts';
+  import FoldableOutcome from './FoldableOutcome.svelte';
   import RowTable from './RowTable.svelte';
   import { getTexts } from './texts';
 
@@ -14,9 +15,17 @@
     /** What it says when no learning outcome has a level. */
     noOutcomes: string;
     whyWithoutLevel: string;
+    /** Whether the rows of each learning outcome are folded away at first. On paper they never are. */
+    folds?: boolean;
   }
 
-  let { outcomes, outcomesWithoutLevel, noOutcomes, whyWithoutLevel }: Props = $props();
+  let {
+    outcomes,
+    outcomesWithoutLevel,
+    noOutcomes,
+    whyWithoutLevel,
+    folds = false,
+  }: Props = $props();
 </script>
 
 {#if outcomes.length > 0}
@@ -26,7 +35,7 @@
     {/each}
   </ul>
 {:else}
-  <p class="secondary message">{noOutcomes}</p>
+  <p class="secondary">{noOutcomes}</p>
 {/if}
 {#if outcomesWithoutLevel.length > 0}
   <h5>{getTexts().gapAnalysis.withoutLevel}</h5>
@@ -39,15 +48,19 @@
 {/if}
 
 {#snippet item(outcome: LearningOutcome, ranked?: RankedLevel)}
-  <li>
-    <p class="title">{getVisibleTitle(outcome.title, getTexts().specification)}</p>
-    {#if ranked}
-      <p class="secondary">{getTexts().specification.level}: {formatLevel(ranked)}</p>
-    {/if}
-    {#if outcome.rows.length > 0}
-      <RowTable rows={outcome.rows} />
-    {/if}
-  </li>
+  {#if folds}
+    <FoldableOutcome {outcome} {ranked} />
+  {:else}
+    <li>
+      <p class="title">{getVisibleTitle(outcome.title, getTexts().specification)}</p>
+      {#if ranked}
+        <p class="secondary">{getTexts().specification.level}: {formatLevel(ranked)}</p>
+      {/if}
+      {#if outcome.rows.length > 0}
+        <RowTable rows={outcome.rows} />
+      {/if}
+    </li>
+  {/if}
 {/snippet}
 
 <style>
@@ -70,10 +83,6 @@
 
   .title {
     font-weight: var(--font-weight-medium);
-  }
-
-  .message {
-    padding-inline-start: var(--message-indent, 0);
   }
 
   .secondary {

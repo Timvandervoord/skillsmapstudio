@@ -86,7 +86,6 @@
   }
 
   .intro {
-    max-width: var(--text-width);
     margin-top: var(--space-1);
     color: var(--color-ink-muted);
   }

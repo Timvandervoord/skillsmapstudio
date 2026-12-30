@@ -15,7 +15,7 @@
 </script>
 
 <h3>{texts.skills}</h3>
-<p class="hint">{getTexts().gapAnalysis.hint}</p>
+<p class="hint">{texts.hint}</p>
 
 <ul>
   {#each skills as { skill, level, outcomes, outcomesWithoutLevel } (skill.id)}
@@ -46,6 +46,7 @@
         {outcomesWithoutLevel}
         noOutcomes={describeNoOutcomes(skill, getTexts())}
         whyWithoutLevel={texts.whyWithoutLevel}
+        folds
       />
     {/snippet}
   {/each}

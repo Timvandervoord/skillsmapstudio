@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { workshop, workshopLevelId } from '../../src/core/fixtures/workshop';
 import type { SkillsMap } from '../../src/core/schema';
-import { openFile } from './helpers';
+import { openFile, unfoldAll } from './helpers';
 
 const longName = 'Gereedschapsonderhoud en werkvoorbereiding';
 
@@ -25,6 +25,7 @@ test('makes every field name bold, but not a choice with a checkbox', async ({ p
   await openFile(page, map);
   await page.getByRole('button', { name: longName, exact: true }).click();
   const panel = page.getByRole('complementary', { name: longName });
+  await unfoldAll(panel);
   await expect(panel.getByRole('textbox', { name: 'Title' })).toBeVisible();
   for (const name of ['skills', 'gaps', 'levels']) {
     await page.goto(`./#${name}`);
@@ -41,6 +42,7 @@ test('gives a warning at a field the weight of an error', async ({ page }) => {
   await openFile(page, map);
   await page.getByRole('button', { name: longName, exact: true }).click();
   const panel = page.getByRole('complementary', { name: longName });
+  await unfoldAll(panel);
   await expect(panel.getByRole('textbox', { name: 'Title' })).toBeVisible();
   await expect(panel.getByText(/^A learning outcome on the lowest level/)).toHaveCSS(
     'font-weight',

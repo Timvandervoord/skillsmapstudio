@@ -67,22 +67,27 @@
   {/snippet}
 
   {#if map && sides && result?.ok}
-    <RadarPart
-      {session}
-      chart={describeGapChart(map, sides, visibleSkills, getTexts())}
-      texts={texts.chart}
-      withDownloads
-    />
     <GapTable {session} {sides} {roleNames} />
     <MissingOutcomes analysis={result.analysis} skills={sortedSkills} />
   {/if}
+
+  {#snippet chart()}
+    {#if map && sides && result?.ok}
+      <RadarPart
+        {session}
+        chart={describeGapChart(map, sides, visibleSkills, getTexts())}
+        texts={texts.chart}
+        withDownloads
+      />
+    {/if}
+  {/snippet}
 </ResultSection>
 
 <style>
   .sides {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--gap-choice-width), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--gap-side-width), 100%), 1fr));
     gap: var(--space-4) var(--space-6);
-    max-width: var(--text-width);
+    max-width: calc(2 * var(--text-width) + var(--space-6));
   }
 </style>

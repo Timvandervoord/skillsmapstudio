@@ -333,6 +333,14 @@ export function expectSameContent(text: string, map: SkillsMap): void {
   expect(JSON.parse(text)).toEqual({ ...map, updatedAt: expect.any(String) });
 }
 
+/** Unfolds everything in this item, or in the lists of this area, one after the other. */
+export async function unfoldAll(area: Locator): Promise<void> {
+  const inList = area.page().getByRole('listitem').getByRole('button');
+  const folded = area.getByRole('button', { expanded: false }).and(inList);
+  // What unfolds can have more to unfold in it.
+  while ((await folded.count()) > 0) await folded.first().click();
+}
+
 export function measureOverflow(page: Page): Promise<number> {
   return page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

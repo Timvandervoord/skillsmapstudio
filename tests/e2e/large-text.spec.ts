@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
-import { workshop } from '../../src/core/fixtures/workshop';
-import { measureOverflow, openFile, startMapping, tabTo } from './helpers';
+import { measureOverflow, openFile, startMapping, tabTo, unfoldAll } from './helpers';
+import { workshopWithRows } from './printing';
 import { test } from './text-size';
 
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Menu' });
@@ -26,7 +26,7 @@ for (const { width, textSize } of [
       test.use({ locale, textSize, viewport: { width, height: 800 } });
 
       test('never scrolls sideways', async ({ page }) => {
-        await openFile(page, workshop);
+        await openFile(page, workshopWithRows);
         for (const name of sections) {
           await page.getByRole('navigation').getByRole('link', { name, exact: true }).click();
           await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
@@ -35,6 +35,8 @@ for (const { width, textSize } of [
           if ((await button.count()) === 0) continue;
           await button.click();
           expect(await measureOverflow(page), `${name}, with the skills to choose from`).toBe(0);
+          await unfoldAll(page.getByRole('main'));
+          expect(await measureOverflow(page), `${name}, unfolded`).toBe(0);
         }
       });
     });

@@ -57,9 +57,9 @@
 
   const { panel, printing } = session;
   const pageTitle = $derived.by(() => {
-    if (!map) return 'SkillsMapStudio';
+    if (!map) return 'SkillsMap Studio';
     if (printing.report) return describeReport(printing.report, map.title, getTexts());
-    return `${getTexts().sections[section].name} – SkillsMapStudio`;
+    return `${getTexts().sections[section].name} – SkillsMap Studio`;
   });
   const hasRoomForPanel = new MediaQuery('(width >= 80rem)');
   /** Whether the panel lies on top of the sheet, so that nobody can use the sheet. */
@@ -144,7 +144,7 @@
     <div class="islands">
       <div class="app-name island">
         <Menu {session} />
-        <span class="name visually-hidden-when-narrow">SkillsMapStudio</span>
+        <span class="name visually-hidden-when-narrow">SkillsMap Studio</span>
       </div>
       <Actions {session} {section} />
     </div>

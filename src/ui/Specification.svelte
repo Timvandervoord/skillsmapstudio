@@ -27,7 +27,8 @@
   const texts = $derived(getTexts().specification);
   const panel = $derived(session.panel);
   const headingId = $props.id();
-  const folded = new SvelteSet<Id>();
+  /** The learning outcomes that the user unfolded. All start folded, so that they are all in view. */
+  const unfolded = new SvelteSet<Id>();
   const feedback = untrack(() => new Feedback<SpecificationChange>(session));
 
   let element: HTMLElement;
@@ -118,9 +119,9 @@
     {#key panel.isEditing}
       <svelte:boundary>
         {#if panel.isEditing}
-          <SpecificationEditor {session} {map} {skill} {folded} {feedback} />
+          <SpecificationEditor {session} {map} {skill} {unfolded} {feedback} />
         {:else}
-          <SpecificationReader {map} {skill} {folded} />
+          <SpecificationReader {map} {skill} {unfolded} />
         {/if}
         {#snippet failed()}
           <p>{getTexts().broken.work}</p>

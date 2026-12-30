@@ -2,9 +2,12 @@ import {
   type AxisName,
   type AxisRatings,
   createRadarChart,
+  maximumAxesWithHorizontalNames,
+  type NameProportions,
   type Position,
   type RadarAxis,
   type RadarChart,
+  spaciousNames,
 } from './radar-chart';
 import { placeRankNumbers } from './rank-numbers';
 import type { Level } from './schema';
@@ -90,7 +93,53 @@ export const markerSize: Readonly<{ radius: number; lineWidth: number }> = {
   lineWidth: 3,
 };
 
-const radius = 300;
+/**
+ * The compact one fits next to a list on a screen, and has larger names for its size. The low one is
+ * the same for a low window, with a smaller chart between those names.
+ */
+export type ChartSize = 'spacious' | 'compact' | 'low';
+
+interface ChartScale {
+  radius: number;
+  names: Readonly<NameProportions>;
+  rankFontSize: number;
+  largestMarkerScale: number;
+}
+
+/** With more, names of three lines would stand too far from their axis in a compact or low chart. */
+const maximumAxesWithLongNames = { compact: 16, low: 8 };
+/** With more, the names need as much height around a low chart as around a compact one. */
+const maximumAxesInLowChart = 16;
+
+function chooseScale(size: ChartSize, count: number): ChartScale {
+  if (size === 'spacious') {
+    return { radius: 300, names: spaciousNames, rankFontSize: 11, largestMarkerScale: 1 };
+  }
+  const details = { rankFontSize: 12, largestMarkerScale: 0.8 };
+  if (size === 'low' && count <= maximumAxesInLowChart) {
+    // The same names as in a compact chart, relative to a smaller radius
+    const lowNames = {
+      largestFontSize: 0.095,
+      horizontalReach: 2.334,
+      largestWidth: 1.41,
+      rotatedWidth: 0.65,
+      horizontalLines: count <= maximumAxesWithLongNames.low ? 3 : 2,
+    };
+    return { radius: 140, names: lowNames, ...details };
+  }
+  const names = {
+    largestFontSize: 0.07,
+    horizontalReach: 1.72,
+    largestWidth: 0.9,
+    rotatedWidth: 0.65,
+    horizontalLines: count <= maximumAxesWithLongNames.compact ? 3 : 2,
+  };
+  if (count <= maximumAxesWithHorizontalNames) return { radius: 190, names, ...details };
+  // A name that follows its axis needs a long line, because it shares that with another text.
+  const longNames = { ...names, largestFontSize: 0.0895, rotatedWidth: 1.13 };
+  return { radius: 150, names: longNames, ...details };
+}
+
 const margin = 24;
 const gap = 8;
 const lineHeight = 1.4;
@@ -107,21 +156,27 @@ const titleFont: TextFont = { size: 22, isBold: true };
 const sideFont: TextFont = { size: 15, isBold: false };
 const headingFont: TextFont = { size: 14, isBold: true };
 const levelFont: TextFont = { size: 13, isBold: false };
-const rankFont: TextFont = { size: 11, isBold: true };
 
 /**
  * Calculates where everything in the image of a chart stands: above each other the title, one or
  * both lines, the chart and the levels. Every text gets its own room, and is cut off when it is longer.
  */
-export function layOutChart(content: ChartContent, measure: MeasureText): ChartLayoutResult {
+export function layOutChart(
+  content: ChartContent,
+  measure: MeasureText,
+  size: ChartSize = 'spacious',
+): ChartLayoutResult {
   const { levels, skills } = content;
-  const result = createRadarChart(skills, levels.length, radius);
+  const scale = chooseScale(size, skills.length);
+  const { radius, names: proportions, rankFontSize, largestMarkerScale } = scale;
+  const rankFont: TextFont = { size: rankFontSize, isBold: true };
+  const result = createRadarChart(skills, levels.length, radius, proportions);
   if (!result.ok) return result;
   const { chart } = result;
 
   const names = chart.axes.map((axis) => placeName(axis, chart, content.unrated, measure));
   const reach = findReach(names, chart, measure);
-  const width = 2 * Math.ceil(measureNameReach(chart) + margin);
+  const width = 2 * Math.ceil(measureNameReach(chart, radius) + margin);
   const cut = (text: string, font: TextFont, maximumWidth: number) =>
     fitOnLine(text, font, maximumWidth, measure);
 
@@ -166,7 +221,10 @@ export function layOutChart(content: ChartContent, measure: MeasureText): ChartL
   });
 
   // Markers of neighbours touch when an axis gets less than 18 pixels, halfway the chart.
-  const markerScale = Math.min(1, Math.max(0.4, (Math.PI * radius) / skills.length / 18));
+  const markerScale = Math.min(
+    largestMarkerScale,
+    Math.max(0.4, (Math.PI * radius) / skills.length / 18),
+  );
   const numbers = levels.map((_, rank) => String(rank));
   const numberPlaces = placeRankNumbers(
     chart,
@@ -178,6 +236,8 @@ export function layOutChart(content: ChartContent, measure: MeasureText): ChartL
       marker: (markerSize.radius + markerSize.lineWidth / 2 + edgeWidth) * markerScale + numberGap,
       line: toLineWidth / 2 + edgeWidth + numberGap,
     },
+    // The spacious chart is also on paper and in images, where the numbers have to keep their places.
+    size === 'spacious' ? [] : names.map(({ connector }) => connector),
   );
 
   return {
@@ -308,7 +368,7 @@ function connect(start: Position, end: Position): [Position, Position] {
 }
 
 /** How far names go from the centre to the side at most, so that the width does not follow them. */
-function measureNameReach({ axes }: RadarChart): number {
+function measureNameReach({ axes }: RadarChart, radius: number): number {
   return Math.max(
     ...axes.map(({ name }) =>
       name.maximumLines === 1

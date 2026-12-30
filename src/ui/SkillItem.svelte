@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Skill } from '../core/schema';
+  import { hasVisibleText } from '../core/visible-text';
   import { findNewPosition } from '../state/skill-list';
   import type { Session } from '../state/session.svelte';
   import { describeRefusal, type Refusal as RefusalReason } from './describe-refusal';
@@ -87,6 +88,9 @@
       </div>
     {/if}
   </div>
+  {#if hasVisibleText(skill.description)}
+    <p class="description">{skill.description}</p>
+  {/if}
   <div class="buttons">
     <button
       bind:this={renameButton}
@@ -164,5 +168,43 @@
   .buttons {
     display: flex;
     flex-wrap: wrap;
+  }
+
+  /* Below the name and the buttons. A long one is cut off, and complete in the specification. */
+  .description {
+    display: -webkit-box;
+    flex: 1 0 100%;
+    order: 1;
+    min-width: 0;
+    margin-bottom: var(--space-1);
+    overflow: hidden;
+    color: var(--color-ink-muted);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* In columns: the name, the description and the buttons */
+  @container (width >= 48rem) {
+    li {
+      display: grid;
+      grid-template-columns: clamp(14rem, 28%, 22rem) minmax(0, 1fr) auto;
+      gap: 0 var(--space-4);
+    }
+
+    /* The first line of a long name stands on the same height as the description and the buttons */
+    .name > .control {
+      padding-block: calc((var(--control-size) - 1lh) / 2);
+    }
+
+    .description {
+      order: 0;
+      margin-block: calc((var(--control-size) - 1lh) / 2);
+    }
+
+    .buttons {
+      grid-column: 3;
+    }
   }
 </style>

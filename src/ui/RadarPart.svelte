@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { MediaQuery } from 'svelte/reactivity';
   import { layOutChart } from '../core/chart-layout';
   import type { Session } from '../state/session.svelte';
   import { measureChartText } from './chart-font';
@@ -21,7 +22,11 @@
   const texts = $derived(getTexts().radarChart);
   const { chartChoices } = $derived(session);
   const { content, description } = $derived(chart);
-  const result = $derived(layOutChart(content, measureChartText));
+  /** A window where a compact chart next to a list does not fit between the islands and the dock. */
+  const isLow = new MediaQuery('(width >= 80rem) and (height < 55rem)');
+  const result = $derived(
+    layOutChart(content, measureChartText, isLow.current ? 'low' : 'compact'),
+  );
   // Also when all of them are in the chart, or too few to draw it.
   const selection = $derived(
     describeSelection(content.skills.length, session.document.map?.skills.length ?? 0, getTexts()),
@@ -45,6 +50,7 @@
   <div
     class="box"
     style:--chart-width="{result.layout.width / 16}rem"
+    style:--chart-ratio={result.layout.width / result.layout.height}
     bind:clientWidth={boxWidth}
     {...scrolling}
   >
@@ -71,18 +77,29 @@
     color: var(--color-ink-muted);
   }
 
-  /* The edge shows that the chart goes on, when it does not fit */
+  /* The edge shows that the chart goes on, when it does not fit. Next to a list, it gets as large as the
+     height allows. Otherwise it has its own size. */
   .box {
+    --own-height: calc(var(--chart-width) / var(--chart-ratio));
     box-sizing: content-box;
-    max-width: min(var(--chart-width), 100% - 2px);
+    width: 100%;
+    max-width: min(
+      clamp(
+        0.83 * var(--chart-width),
+        var(--chart-height, var(--own-height)) * var(--chart-ratio),
+        1.4 * var(--chart-width)
+      ),
+      100% - 2px
+    );
     overflow-x: auto;
     border: 1px solid var(--color-track);
     border-radius: var(--radius-block);
   }
 
-  /* Smaller than this, the names would be hard to read */
+  /* Smaller than this, the names would be hard to read. One pixel less than the smallest box: browsers
+     round both widths apart, and a chart that fits would else still scroll by a part of a pixel. */
   .chart {
-    min-width: calc(var(--chart-width) * 0.85);
+    min-width: calc(var(--chart-width) * 0.83 - 1px);
   }
 
   .chart > :global(svg) {

@@ -8,21 +8,21 @@
 
   interface Props {
     outcome: LearningOutcome;
-    /** The learning outcomes that the user folded away. */
-    folded: SvelteSet<Id>;
+    /** The learning outcomes that show more than their title. */
+    unfolded: SvelteSet<Id>;
     /** What stands next to the title. */
     side: Snippet;
     children: Snippet;
   }
 
-  let { outcome, folded, side, children }: Props = $props();
+  let { outcome, unfolded, side, children }: Props = $props();
 
   const buttonId = $derived(`outcome-${outcome.id}`);
-  const isOpen = $derived(!folded.has(outcome.id));
+  const isOpen = $derived(unfolded.has(outcome.id));
 
   function toggle(): void {
-    if (isOpen) folded.add(outcome.id);
-    else folded.delete(outcome.id);
+    if (isOpen) unfolded.delete(outcome.id);
+    else unfolded.add(outcome.id);
   }
 </script>
 

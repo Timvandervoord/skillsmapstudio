@@ -296,7 +296,7 @@ test('prints from another part, with the choices of the user', async ({ page }) 
   // Largest gap first: 3, 2 and 1
   expect(gaps).toMatch(/Gap 3: .*Gap 2: .*Gap 1: /);
 
-  await expect(page).toHaveTitle('Levels – SkillsMapStudio');
+  await expect(page).toHaveTitle('Levels – SkillsMap Studio');
   await expect(page.locator('article')).toHaveCount(0);
   await expect(exportButton(page)).toBeFocused();
   await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');

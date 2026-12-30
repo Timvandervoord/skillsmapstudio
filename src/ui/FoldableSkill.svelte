@@ -1,4 +1,4 @@
-<!-- A skill in a list, of which the learning outcomes can be folded away. -->
+<!-- A skill in a list, of which the learning outcomes are folded away at first. -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import type { Skill } from '../core/schema';
@@ -20,7 +20,7 @@
   const label = $derived(getTexts().specification.outcomes);
   const id = $props.id();
 
-  let isOpen = $state(true);
+  let isOpen = $state(false);
 </script>
 
 <li data-skill={skill.id}>
@@ -55,8 +55,7 @@
   li {
     display: grid;
     grid-template-columns: var(--control-size) minmax(0, 1fr);
-    max-width: var(--outcome-list-width);
-    padding-block: var(--space-3);
+    padding-block: var(--space-1);
     border-top: 1px solid var(--color-track);
     overflow-wrap: anywhere;
   }
@@ -71,18 +70,27 @@
     grid-column: 2;
   }
 
+  /* The summary stands next to the name when there is room, and otherwise below it */
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    align-items: baseline;
+  }
+
+  h4 {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+
+  .header > p {
+    padding-bottom: var(--space-1);
+  }
+
   /* In line with the name, which has room around it because it can be a button */
   .header > p,
   .content {
-    padding-inline-start: var(--space-3);
-  }
-
-  @media (width < 48rem) {
-    .content {
-      grid-column: 1 / -1;
-      /* Keeps a short message in line with the name, where the rest needs the width */
-      --message-indent: var(--control-size);
-    }
+    padding-inline-start: var(--item-name-padding);
   }
 
   h4 {

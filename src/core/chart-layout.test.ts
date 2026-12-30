@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type ChartContent,
   type ChartLayout,
+  type ChartSize,
   type ChartText,
   exampleWidth,
   layOutChart,
@@ -46,8 +47,8 @@ function createContent(count: number, change: Partial<ChartContent> = {}, name =
   return content;
 }
 
-function layOut(content: ChartContent): ChartLayout {
-  const result = layOutChart(content, measure);
+function layOut(content: ChartContent, size?: ChartSize): ChartLayout {
+  const result = layOutChart(content, measure, size);
   if (!result.ok) throw new Error(result.error.code);
   return result.layout;
 }
@@ -94,57 +95,108 @@ function areApart(first: Box, second: Box): boolean {
 
 const counts = [...Array.from({ length: 22 }, (_, index) => index + 3), 25, 50, 200];
 
-describe.each(counts)('a chart with %i skills and the longest names', (count) => {
-  const layout = layOut(createContent(count, { selection: `${count} of 200 skills` }));
-  const boxes = [...layout.texts, ...layout.rankNumbers].map(getBox);
+const sizes: ChartSize[] = ['spacious', 'compact', 'low'];
+const cases = sizes.flatMap((size) => counts.map((count) => ({ size, count })));
 
-  it('has everything inside the image', () => {
-    const { width, height } = layout;
-    for (const { x, y } of [
-      ...boxes.flatMap(({ corners }) => corners),
-      ...layout.swatches,
-      ...layout.connectors.flat(),
-    ]) {
-      expect(x).toBeGreaterThanOrEqual(0);
-      expect(x).toBeLessThanOrEqual(width);
-      expect(y).toBeGreaterThanOrEqual(0);
-      expect(y).toBeLessThanOrEqual(height);
-    }
-  });
+describe.each(cases)(
+  'a $size chart with $count skills and the longest names',
+  ({ size, count }) => {
+    const layout = layOut(createContent(count, { selection: `${count} of 200 skills` }), size);
+    const boxes = [...layout.texts, ...layout.rankNumbers].map(getBox);
 
-  it('has no text on top of another text', () => {
-    boxes.forEach((box, index) => {
-      for (const other of boxes.slice(index + 1)) expect(areApart(box, other)).toBe(true);
-    });
-  });
-
-  it('has no text on top of the examples in the legend', () => {
-    const { from, to } = layout.examples;
-    if (!from || !to) throw new Error('An example is missing');
-    const examples = [
-      ...layout.swatches.map((corner) => ({ ...corner, ...swatchSize })),
-      ...[from, to].map(({ x, y }) => ({ x, y, width: exampleWidth, height: 0 })),
-    ].map(({ x, y, width, height }): Box => {
-      const right = { x: x + width, y };
-      const corners = [{ x, y }, right, { x, y: y + height }, { ...right, y: y + height }];
-      return { corners, rotation: 0 };
-    });
-    for (const example of examples) {
-      for (const box of boxes) expect(areApart(box, example)).toBe(true);
-    }
-  });
-
-  it('leads from every axis to its own name, not through another one', () => {
-    expect(layout.connectors).toHaveLength(count);
-    for (const [start, end] of layout.connectors) {
-      const middle = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 };
-      for (const point of [middle, end]) {
-        const dot = { corners: [point], rotation: 0 };
-        for (const box of boxes) expect(areApart(box, dot)).toBe(true);
+    it('has everything inside the image', () => {
+      const { width, height } = layout;
+      for (const { x, y } of [
+        ...boxes.flatMap(({ corners }) => corners),
+        ...layout.swatches,
+        ...layout.connectors.flat(),
+      ]) {
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(x).toBeLessThanOrEqual(width);
+        expect(y).toBeGreaterThanOrEqual(0);
+        expect(y).toBeLessThanOrEqual(height);
       }
-      expect(Math.hypot(end.x - start.x, end.y - start.y)).toBeLessThan(75);
-    }
+    });
+
+    it('has no text on top of another text', () => {
+      boxes.forEach((box, index) => {
+        for (const other of boxes.slice(index + 1)) expect(areApart(box, other)).toBe(true);
+      });
+    });
+
+    it('has no text on top of the examples in the legend', () => {
+      const { from, to } = layout.examples;
+      if (!from || !to) throw new Error('An example is missing');
+      const examples = [
+        ...layout.swatches.map((corner) => ({ ...corner, ...swatchSize })),
+        ...[from, to].map(({ x, y }) => ({ x, y, width: exampleWidth, height: 0 })),
+      ].map(({ x, y, width, height }): Box => {
+        const right = { x: x + width, y };
+        const corners = [{ x, y }, right, { x, y: y + height }, { ...right, y: y + height }];
+        return { corners, rotation: 0 };
+      });
+      for (const example of examples) {
+        for (const box of boxes) expect(areApart(box, example)).toBe(true);
+      }
+    });
+
+    it('leads from every axis to its own name, not through another one', () => {
+      expect(layout.connectors).toHaveLength(count);
+      for (const [start, end] of layout.connectors) {
+        const middle = { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 };
+        for (const point of [middle, end]) {
+          const dot = { corners: [point], rotation: 0 };
+          for (const box of boxes) expect(areApart(box, dot)).toBe(true);
+        }
+        expect(Math.hypot(end.x - start.x, end.y - start.y)).toBeLessThan(75);
+      }
+    });
+  },
+);
+
+describe('a compact chart', () => {
+  it.each([3, 13, 16, 24, 25, 60])('has large names in a small image, with %i skills', (count) => {
+    const { width, chart } = layOut(createContent(count), 'compact');
+    // At the smallest width on the screen, a name still has letters of 11 pixels.
+    expect((chart.nameFontSize * 583) / width).toBeGreaterThanOrEqual(11);
   });
+
+  it('has the same width for any number of skills and any length of the names', () => {
+    const widths = [3, 13, 24, 25, 60].flatMap((count) =>
+      [long, 'Baking'].map((name) => layOut(createContent(count, {}, name), 'compact').width),
+    );
+    expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(40);
+  });
+
+  it('keeps the text that a skill is not rated, also when its name follows the axis', () => {
+    const texts = readTexts(layOut(createContent(60), 'compact'));
+    const unrated = texts.filter((text) => text.includes('not rated yet'));
+    expect(unrated).toHaveLength(15);
+    for (const text of unrated) expect(text).toMatch(/^W+… – not rated yet$/);
+  });
+});
+
+describe('a low chart', () => {
+  it.each([3, 8, 13, 16])('is lower and as wide as a compact one, with %i skills', (count) => {
+    const [low, compact] = (['low', 'compact'] as const).map((size) =>
+      layOut(createContent(count), size),
+    );
+    if (!low || !compact) throw new Error('A chart is missing');
+    expect(low.height).toBeLessThanOrEqual(compact.height - 75);
+    expect(Math.abs(low.width - compact.width)).toBeLessThan(5);
+    expect(low.chart.nameFontSize).toBeCloseTo(compact.chart.nameFontSize, 1);
+  });
+
+  it('is the same as a compact one with more skills, where the names decide the height', () => {
+    const content = createContent(24);
+    expect(layOut(content, 'low')).toEqual(layOut(content, 'compact'));
+  });
+});
+
+it('is spacious unless the other size is asked for', () => {
+  const content = createContent(13);
+  expect(layOut(content)).toEqual(layOut(content, 'spacious'));
+  expect(layOut(content).chart.nameFontSize).toBe(13.5);
 });
 
 const readTexts = ({ texts }: ChartLayout) => texts.map(({ text }) => text);
@@ -199,7 +251,11 @@ it('has smaller markers only when there are many', () => {
 
 describe('the numbers of the levels', () => {
   /** With ranks from low to high and back, so that lines go everywhere. */
-  function layOutRanks(ranks: [number | null, number | null][], levelCount: number) {
+  function layOutRanks(
+    ranks: [number | null, number | null][],
+    levelCount: number,
+    size?: ChartSize,
+  ) {
     const map = createScale(
       levelCount,
       ranks.map(([current, desired]) => ({ current, desired })),
@@ -210,7 +266,8 @@ describe('the numbers of the levels', () => {
       { roleId: roleA, side: 'desired' },
     );
     if (!analysed.ok) throw new Error(analysed.error.code);
-    return layOut(createContent(3, { levels: map.levels, skills: analysed.analysis.skills }));
+    const content = createContent(3, { levels: map.levels, skills: analysed.analysis.skills });
+    return layOut(content, size);
   }
 
   // Half the width of what is drawn, with the edge
@@ -263,6 +320,33 @@ describe('the numbers of the levels', () => {
     if (count <= 13) expect(missing).toBe(0);
   });
 
+  // Prints and images that users have already must not change.
+  it('keep their places in a spacious chart with many skills', () => {
+    const { rankNumbers, centre } = layOutRanks(zigzag(100, 3), 3);
+    const places = rankNumbers.map(({ text, x, y }) => [
+      text,
+      Math.round(x - centre.x),
+      Math.round(y - centre.y),
+    ]);
+    expect(places).toEqual([
+      ['0', -22, -39],
+      ['1', -87, -168],
+      ['2', -16, -296],
+    ]);
+  });
+
+  // The rings of a triangle are the closest together, so one number may have no place there.
+  it.each([
+    [3, 5],
+    [4, 6],
+    [6, 6],
+    [13, 6],
+  ])('never cover a rating in a compact chart with %i skills', (count, minimum) => {
+    const layout = layOutRanks(zigzag(count, 6), 6, 'compact');
+    expect(layout.rankNumbers.length).toBeGreaterThanOrEqual(minimum);
+    for (const number of layout.rankNumbers) expect(coversRating(layout, number)).toBe(false);
+  });
+
   it('stand to the left of the first axis, also beside a ring that a line follows', () => {
     const everywhere = (rank: number) =>
       Array.from({ length: 8 }, (): [number, number] => [rank, rank]);
@@ -288,19 +372,20 @@ describe('the numbers of the levels', () => {
     [3, 4, 6, 8, 13, 24, 50, 200].flatMap((count) =>
       [6, 11].flatMap((levels) =>
         // With 200 skills in turn, the lines leave almost no room for a number.
-        (count > 50 ? [zigzag] : [zigzag, alternate]).map((plan) => ({
-          count,
-          levels,
-          name: plan.name,
-          plan,
-        })),
+        (count > 50 ? [zigzag] : [zigzag, alternate]).flatMap((plan) =>
+          sizes.map((size) => ({ count, levels, name: plan.name, plan, size })),
+        ),
       ),
     ),
   )(
-    'are clearly closest to their own ring, with $count skills, $levels levels and $name',
-    ({ count, levels, plan }) => {
-      const { rankNumbers, centre, chart } = layOutRanks(plan(count, levels), levels);
-      expect(rankNumbers.length).toBeGreaterThanOrEqual(levels / 3);
+    'are clearly closest to their own ring, in a $size chart with $count skills, $levels levels and $name',
+    ({ count, levels, plan, size }) => {
+      const { rankNumbers, centre, chart } = layOutRanks(plan(count, levels), levels, size);
+      // With this many skills, the lines in a compact chart can leave no room for a number. The rings
+      // of a low chart are closer together, so there fewer numbers have a place.
+      if (size === 'spacious' || count < 50) {
+        expect(rankNumbers.length).toBeGreaterThanOrEqual(levels / (size === 'low' ? 4 : 3));
+      }
       for (const number of rankNumbers) {
         const { corners } = getBox(number);
         const x = corners.reduce((sum, corner) => sum + corner.x, 0) / 4 - centre.x;

@@ -40,6 +40,7 @@
             {outcomesWithoutLevel}
             noOutcomes={texts.noneMissing}
             whyWithoutLevel={texts.whyWithoutLevel}
+            folds
           />
         {/snippet}
       </FoldableSkill>
@@ -51,7 +52,7 @@
   .name {
     display: block;
     hyphens: auto;
-    padding: calc((var(--control-size) - 1lh) / 2) var(--space-3);
+    padding: calc((var(--control-size) - 1lh) / 2) var(--item-name-padding);
   }
 
   p {

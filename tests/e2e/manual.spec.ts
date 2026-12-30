@@ -63,7 +63,7 @@ for (const variant of variants) {
       const manual = await openLink(context, page, variant.manual);
 
       await expect(manual).toHaveURL(new RegExp(`/manual\\.${variant.language}\\.html$`));
-      await expect(manual).toHaveTitle(`${variant.heading} – SkillsMapStudio`);
+      await expect(manual).toHaveTitle(`${variant.heading} – SkillsMap Studio`);
       await expect(manual.locator('html')).toHaveAttribute('lang', variant.language);
       await expect(manual.getByRole('heading', { level: 1 })).toHaveText(variant.heading);
       await expect(manual.locator('meta[http-equiv="Content-Security-Policy"]')).toBeAttached();

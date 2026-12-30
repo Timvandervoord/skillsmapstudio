@@ -15,7 +15,9 @@ import {
   saveFile,
   startMapping,
   tabTo,
+  unfoldAll,
 } from './helpers';
+import { workshopWithRows } from './printing';
 import { expectSide, readChart } from './read-chart';
 
 /** Every test here also fails on an error, or on something that the security policy stops. */
@@ -77,9 +79,10 @@ async function expectChoice(page: Page, role: string, rating: string): Promise<v
   await expect(choice(page, 'Rating').getByRole('option', { selected: true })).toHaveText(rating);
 }
 
-/** Checks the whole text for each skill, so that nothing too much is there either. */
+/** Unfolds every skill and checks the whole text for each, so that nothing too much is there either. */
 async function expectProfile(page: Page, skills: Record<string, string>): Promise<void> {
   await expect(main(page).getByRole('heading', { level: 4 })).toHaveText(Object.keys(skills));
+  await unfoldAll(main(page));
   for (const [name, text] of Object.entries(skills)) {
     await expect(item(page, name)).toHaveText(`${name} ${text}`, { useInnerText: true });
   }
@@ -216,6 +219,7 @@ test('starts with the standard choices again after a refresh, with the same work
   await fold(page, 'Planning').click();
   await page.reload();
   await expectChoice(page, 'Planner', 'Desired');
+  await expect(fold(page, 'Planning')).toHaveAttribute('aria-expanded', 'false');
   await expectProfile(page, plannerDesired);
 });
 
@@ -328,7 +332,7 @@ test('explains that a mapping with 2 skills is too small for a chart', async ({ 
   );
   await expect(chart(page)).toHaveCount(0);
   await expect(main(page)).toContainText(
-    'A radar chart needs at least 3 skills. The list below does show the levels.',
+    'A radar chart needs at least 3 skills. The list does show the levels.',
   );
   await expect(chooser(page)).toHaveCount(0);
   await expectProfile(page, {
@@ -344,6 +348,8 @@ test('opens a skill to edit, follows every change, and undoes it', async ({ page
   await skill.click();
   await expect(panel(page)).toHaveAccessibleName('Planning');
   await expect(skill).toHaveAttribute('aria-current', 'true');
+  await unfoldAll(item(page, 'Planning'));
+  await unfoldAll(panel(page));
   const level = panel(page).getByRole('combobox', { name: 'Level', exact: true });
   await level.selectOption({ label: '3 Independent' });
   await expect(item(page, 'Planning')).toHaveText(
@@ -384,6 +390,7 @@ test('follows the mapping, and undo keeps the focus in the sheet', async ({ page
     .selectOption({ label: '0 Unfamiliar' });
   await goTo(page, 'Skills profile');
   await choice(page, 'Rating').selectOption({ label: 'Current' });
+  await unfoldAll(item(page, 'Reporting'));
   await expect(item(page, 'Reporting')).toHaveText(`Reporting Level: 0 Unfamiliar ${none}`, {
     useInnerText: true,
   });
@@ -455,6 +462,7 @@ for (const { section, skill, outcome, summaryText } of [
   test(`folds the learning outcomes of one skill in the ${section}`, async ({ page }) => {
     await openFile(page, workshop);
     await goTo(page, section);
+    await fold(page, 'Purchasing').click();
     const other = item(page, 'Purchasing').getByText('Places an order');
     const content = item(page, skill).getByText(outcome, { exact: true });
     const toggle = fold(page, skill);
@@ -469,50 +477,54 @@ for (const { section, skill, outcome, summaryText } of [
       await expect(item(page, skill)).toHaveText(`${skill} ${summaryText}`, { useInnerText: true });
       await expect(other).toBeVisible();
     };
+    await expectFolded();
+    await toggle.click();
     await expectOpen();
+    await expectAccessible(page);
     await toggle.click();
     await expectFolded();
     await expectAccessible(page);
-    await toggle.click();
-    await expectOpen();
     // Not dblclick(): at the end of the page, folding moves the button away from the mouse.
     await toggle.click();
     await toggle.click();
-    await expectOpen();
+    await expectFolded();
 
     // The same with only the keyboard
     await page.getByRole('heading', { level: 2 }).click();
     await tabTo(page, toggle);
     await page.keyboard.press('Enter');
-    await expectFolded();
+    await expectOpen();
     await expect(toggle).toBeFocused();
     await page.keyboard.press('Space');
-    await expectOpen();
-    await page.keyboard.press('Space');
     await expectFolded();
+    await page.keyboard.press('Space');
+    await expectOpen();
     await expect(toggle).toBeFocused();
     await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');
     expectSameContent(await saveFile(page), workshop);
   });
 }
 
-test('keeps a skill folded with another role, a change and another order', async ({ page }) => {
+test('keeps a skill unfolded with another role, a change and another order', async ({ page }) => {
   await openProfile(page, workshop);
   await fold(page, 'Planning').click();
   await choice(page, 'Role').selectOption({ label: 'Supervisor' });
-  await expect(item(page, 'Planning')).toHaveText('Planning Level: 4 Leading', {
-    useInnerText: true,
-  });
-  await expect(fold(page, 'Handling complaints')).toHaveAttribute('aria-expanded', 'true');
+  await expect(item(page, 'Planning')).toHaveText(
+    'Planning Level: 4 Leading Plans for a team Level: 4 Leading',
+    { useInnerText: true },
+  );
+  await expect(fold(page, 'Handling complaints')).toHaveAttribute('aria-expanded', 'false');
   await button(page, 'Planning').click();
+  await unfoldAll(panel(page));
   await panel(page).getByRole('textbox', { name: 'Title', exact: true }).fill('Plans ahead');
-  await expect(fold(page, 'Planning')).toHaveAttribute('aria-expanded', 'false');
+  await expect(fold(page, 'Planning')).toHaveAttribute('aria-expanded', 'true');
+  await expect(item(page, 'Planning')).toContainText('Plans ahead');
 
   await goTo(page, 'Gap analysis');
   await fold(page, 'Purchasing').click();
   await button(page, 'Largest gap first').click();
-  await expect(fold(page, 'Purchasing')).toHaveAttribute('aria-expanded', 'false');
-  await expect(fold(page, 'Handling complaints')).toHaveAttribute('aria-expanded', 'true');
+  await expect(fold(page, 'Purchasing')).toHaveAttribute('aria-expanded', 'true');
+  await expect(fold(page, 'Handling complaints')).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('works with only the keyboard', async ({ page }) => {
@@ -527,7 +539,6 @@ test('works with only the keyboard', async ({ page }) => {
     choice(page, 'Rating'),
     page.getByRole('link', { name: 'Choose levels under Mapping' }),
     button(page, 'Print'),
-    chooser(page),
     fold(page, 'Handling complaints'),
     button(page, 'Handling complaints'),
     fold(page, 'Planning'),
@@ -543,6 +554,19 @@ test('works with only the keyboard', async ({ page }) => {
   await expect(panel(page)).toHaveAccessibleName('Reporting');
   await page.keyboard.press('Escape');
   await expect(button(page, 'Reporting')).toBeFocused();
+  // Next to the panel the chart scrolls, and that takes a place in the order until the next drawing.
+  await expect(page.getByRole('group', { name: 'Radar chart, scrolls sideways' })).toHaveCount(0);
+  for (const field of [
+    fold(page, 'Purchasing'),
+    button(page, 'Purchasing'),
+    fold(page, 'Managing stock'),
+    button(page, 'Managing stock'),
+    // The chart comes last, also where it stands next to the list.
+    chooser(page),
+  ]) {
+    await pressTab(page);
+    await expect(field).toBeFocused();
+  }
   await tabTo(page, choice(page, 'Role'), 'Shift+Tab');
   await page.keyboard.type('Sup');
   await expectChoice(page, 'Supervisor', 'Current');
@@ -588,6 +612,7 @@ test('shows HTML in names, titles and rows as text', async ({ page }) => {
   // Two roles with the same name have a number.
   await expect(summary(page)).toContainText(`Profile of ${markup} (1), desired`);
   // The skill, its level, the title, its level, the verb and the sentence
+  await unfoldAll(item(page, markup));
   await expect(item(page, markup)).toContainText(markup);
   expect((await item(page, markup).innerText()).split(markup)).toHaveLength(7);
   await expect(chart(page).locator('title')).toHaveText(markup);
@@ -646,6 +671,7 @@ test('shows every skill of a full mapping', async ({ page }) => {
   await expect(main(page).getByRole('heading', { level: 4 })).toHaveCount(limits.skills);
   await expect(summary(page)).toContainText('28 skills are not rated yet.');
   await expect(main(page)).toContainText('With this many skills, the radar chart is hard to read.');
+  await fold(page, 'Skill 199').click();
   await expect(item(page, 'Skill 199')).toHaveText(
     'Skill 199 Level: 3 Level 3 Outcome 199 Level: 3 Level 3',
     { useInnerText: true },
@@ -684,10 +710,12 @@ for (const { locale, section, gaps, desired, unrated, fold: foldLabel, close } o
         expect(await measureOverflow(page)).toBe(0);
       };
 
-      test('is accessible and fits, also when folded', async ({ page }) => {
-        await openFile(page, workshop);
+      test('is accessible and fits, folded and unfolded', async ({ page }) => {
+        await openFile(page, workshopWithRows);
         await goTo(page, section);
         await expect(summary(page)).toContainText(desired);
+        await expectGood(page);
+        await unfoldAll(main(page));
         await expectGood(page);
         await main(page).getByRole('combobox').nth(1).selectOption({ index: 0 });
         await expect(item(page, 'Reporting')).toContainText(unrated);
@@ -700,14 +728,16 @@ for (const { locale, section, gaps, desired, unrated, fold: foldLabel, close } o
         await goTo(page, gaps);
         await button(page, `${foldLabel}Purchasing`).click();
         await expectGood(page);
+        await unfoldAll(main(page));
+        await expectGood(page);
       });
 
       test('fits with long names', async ({ page }) => {
         await openFile(page, {
-          ...workshop,
+          ...workshopWithRows,
           levels: workshop.levels.map((level) => ({ ...level, name: long })),
           roles: workshop.roles.map((role) => ({ ...role, name: long })),
-          skills: workshop.skills.map((skill) => ({
+          skills: workshopWithRows.skills.map((skill) => ({
             ...skill,
             name: skill.id === workshopIds.planning ? skill.name : long,
             outcomes: skill.outcomes.map((outcome) => ({
@@ -720,6 +750,8 @@ for (const { locale, section, gaps, desired, unrated, fold: foldLabel, close } o
         await goTo(page, section);
         await expectGood(page);
         await button(page, `${foldLabel}Planning`).click();
+        await expectGood(page);
+        await unfoldAll(main(page));
         await expectGood(page);
       });
     });

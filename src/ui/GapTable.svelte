@@ -131,9 +131,8 @@
   }
 
   table {
-    --other-widths: calc(
-      var(--gap-gap-width) + 2 * var(--gap-level-width) + var(--gap-status-width)
-    );
+    --level-width: var(--gap-level-width);
+    --other-widths: calc(var(--gap-gap-width) + 2 * var(--level-width) + var(--gap-status-width));
     table-layout: fixed;
     width: 100%;
     hyphens: auto;
@@ -151,6 +150,13 @@
 
   col.status {
     width: var(--gap-status-width);
+  }
+
+  /* All columns fit with this width too, which keeps a name such as "2 Basic skills" on one line */
+  @container (width >= 38.75rem) {
+    table {
+      --level-width: var(--gap-level-width-wide);
+    }
   }
 
   /* Narrower than all columns together. The table then scrolls past the skills, and the edge runs

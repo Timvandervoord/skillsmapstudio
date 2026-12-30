@@ -25,12 +25,12 @@
     document: OpenDocument;
     map: SkillsMap;
     outcome: LearningOutcome;
-    folded: SvelteSet<Id>;
+    unfolded: SvelteSet<Id>;
     feedback: Feedback<SpecificationChange>;
     onremove: () => void;
   }
 
-  let { document, map, outcome, folded, feedback, onremove }: Props = $props();
+  let { document, map, outcome, unfolded, feedback, onremove }: Props = $props();
 
   const texts = $derived(getTexts().specification);
   const addButtonId = $derived(`add-row-${outcome.id}`);
@@ -61,7 +61,7 @@
   }
 </script>
 
-<OutcomeSection {outcome} {folded}>
+<OutcomeSection {outcome} {unfolded}>
   {#snippet side()}
     <button
       class="control"

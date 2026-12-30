@@ -15,7 +15,9 @@ import {
   saveFile,
   startMapping,
   tabTo,
+  unfoldAll,
 } from './helpers';
+import { workshopWithRows } from './printing';
 
 /** Every test here also fails on an error that only shows in the console. */
 const test = base.extend<{ pageErrors: string[] }>({
@@ -88,12 +90,13 @@ async function expectRows(page: Page, rows: Row[]): Promise<void> {
 }
 
 /**
- * Checks the whole text below the heading for each skill with a gap, so that nothing too much is
+ * Unfolds every skill and checks the whole text below the heading for each skill with a gap, so that nothing too much is
  * there either.
  */
 async function expectMissing(page: Page, skills: Record<string, string>): Promise<void> {
   const names = Object.keys(skills);
   await expect(main(page).getByRole('heading', { level: 4 })).toHaveText(names);
+  await unfoldAll(main(page));
   for (const [name, text] of Object.entries(skills)) {
     const heading = page.getByRole('heading', { level: 4, name, exact: true });
     const item = main(page).getByRole('listitem').filter({ has: heading });
@@ -347,7 +350,9 @@ test('follows a change of a learning outcome, a name and a level at once', async
   const planning = main(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { level: 4, name: 'Planning' }) });
+  await unfoldAll(planning);
   await button(page, 'Planning').click();
+  await unfoldAll(panel(page));
   const level = panel(page).getByRole('combobox', { name: 'Level', exact: true });
   await level.selectOption({ label: '3 Independent' });
   // The role already has this level, so the learning outcome is not missing any more.
@@ -393,6 +398,7 @@ test('follows a change of a learning outcome, a name and a level at once', async
   // The name, both ratings, and then the title: the analysis follows every step.
   for (let step = 0; step < 3; step += 1) await undo(page);
   await expectRows(page, plannerToSupervisor);
+  await unfoldAll(planning);
   await expect(planning).toContainText('Plans ahead');
   await undo(page);
   await expect(planning).toContainText('Plans for a team');
@@ -442,6 +448,7 @@ test('follows undo and redo of a removed skill, and keeps the focus', async ({ p
   await undo(page);
   await expectRows(page, plannerToDesired);
   await expect(totals(page)).toContainText('Total gap: 3 levels');
+  await button(page, 'Learning outcomes: Purchasing').click();
   await expect(main(page)).toContainText('Places an order');
 
   // The row with the focus disappears. Something in the sheet has to have the focus then.
@@ -567,6 +574,7 @@ test('shows HTML in names, titles and rows as text', async ({ page }) => {
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { level: 4, name: markup }) });
   // The skill, both levels, the title, its level, the verb and the sentence
+  await unfoldAll(item);
   await expect(item).toContainText(markup);
   expect((await item.innerText()).split(markup)).toHaveLength(8);
   await expect(page.locator('img, [onerror]')).toHaveCount(0);
@@ -582,12 +590,15 @@ test('works with only the keyboard', async ({ page }) => {
     choice(page, 'To', 'Rating'),
     page.getByRole('link', { name: chooseLevels, exact: true }),
     button(page, 'Print'),
+    order(page, 'As in the skills list'),
+    order(page, 'Largest gap first'),
+    ...workshop.skills.map(({ name }) => button(page, name)),
+    button(page, 'Learning outcomes: Handling complaints'),
+    button(page, 'Learning outcomes: Purchasing'),
+    // The chart comes last, also where it stands next to the table.
     button(page, 'Download PNG'),
     button(page, 'Download SVG'),
     button(page, 'Skills in the radar chart'),
-    order(page, 'As in the skills list'),
-    order(page, 'Largest gap first'),
-    button(page, 'Handling complaints'),
   ]) {
     await pressTab(page);
     await expect(field).toBeFocused();
@@ -707,7 +718,7 @@ for (const { locale, section, close } of [
           expect(await measureOverflow(page)).toBe(0);
         };
         const long = 'Onderhoudswerkzaamhedencoördinatie'.repeat(6).slice(0, limits.nameLength);
-        const map = changeRole(workshop, workshopIds.planner, { name: long });
+        const map = changeRole(workshopWithRows, workshopIds.planner, { name: long });
         await openFile(page, {
           ...map,
           levels: map.levels.map((level) => ({ ...level, name: long })),
@@ -718,6 +729,8 @@ for (const { locale, section, close } of [
           })),
         });
         await goTo(page, section);
+        await expectGood();
+        await unfoldAll(main(page));
         await expectGood();
         await button(page, 'Planning').click();
         await expectGood();

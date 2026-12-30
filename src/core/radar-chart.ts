@@ -89,16 +89,29 @@ export const maximumAxesWithHorizontalNames = 24;
 /** The lowest level is a ring instead of the centre, so that lines stay readable there. */
 const innerShare = 0.2;
 
-/** All sizes of the names are relative to the radius of the chart. */
+/** The room for the names around a chart. All sizes are relative to its radius. */
+export interface NameProportions {
+  largestFontSize: number;
+  /** From the centre to the side. A name can be wider where it starts closer to the centre. */
+  horizontalReach: number;
+  largestWidth: number;
+  /** Of a name that follows its axis. */
+  rotatedWidth: number;
+  horizontalLines: number;
+}
+
+export const spaciousNames: Readonly<NameProportions> = {
+  largestFontSize: 0.045,
+  horizontalReach: 1.67,
+  largestWidth: 0.9,
+  rotatedWidth: 0.8,
+  horizontalLines: 3,
+};
+
+/** Relative to the radius of the chart. */
 const nameDistance = 1.07;
-const largestFontSize = 0.045;
-/** From the centre to the side. A name can be wider where it starts closer to the centre. */
-const horizontalNameReach = 1.67;
-const largestNameWidth = 0.9;
-const rotatedNameWidth = 0.8;
 /** Relative to the font size. */
 const lineHeight = 1.25;
-const horizontalNameLines = 3;
 
 /** Which side of a chart a profile has the look of. */
 export const profileChartSides = {
@@ -124,12 +137,14 @@ export function listProfileRatings({ side, skills }: SkillsProfile): AxisRatings
  * @param skills one for each axis, in this order
  * @param levelCount how many levels the mapping has
  * @param radius the distance from the centre to the ring of the highest level. Names are outside it.
+ * @param proportions of the names around it
  * @returns the error `too-few-axes` with less than three skills, which cannot form a shape
  */
 export function createRadarChart(
   skills: readonly AxisRatings[],
   levelCount: number,
   radius: number,
+  proportions: Readonly<NameProportions> = spaciousNames,
 ): RadarChartResult {
   const count = skills.length;
   if (count < minimumAxes) return { ok: false, error: { code: 'too-few-axes' } };
@@ -145,7 +160,7 @@ export function createRadarChart(
     });
     return { points: points.filter((point) => point !== null), lines: connectPoints(points) };
   };
-  const { fontSize, placeName } = arrangeNames(count, radius);
+  const { fontSize, placeName } = arrangeNames(count, radius, proportions);
 
   return {
     ok: true,
@@ -204,25 +219,33 @@ interface NameArrangement {
   placeName: (index: number, angle: number) => AxisName;
 }
 
-function arrangeNames(count: number, radius: number): NameArrangement {
+function arrangeNames(
+  count: number,
+  radius: number,
+  proportions: Readonly<NameProportions>,
+): NameArrangement {
   return count <= maximumAxesWithHorizontalNames
-    ? arrangeHorizontalNames(count, radius)
-    : arrangeRotatedNames(count, radius);
+    ? arrangeHorizontalNames(count, radius, proportions)
+    : arrangeRotatedNames(count, radius, proportions);
 }
 
 /**
  * Names on the same half of the circle never share a height, so that each can use its full width.
  * Near the top and bottom the circle is too flat for that, and names move away from the chart.
  */
-function arrangeHorizontalNames(count: number, radius: number): NameArrangement {
+function arrangeHorizontalNames(
+  count: number,
+  radius: number,
+  { largestFontSize, horizontalReach, largestWidth: widthShare, horizontalLines }: NameProportions,
+): NameArrangement {
   const fontSize = radius * largestFontSize;
-  const height = (horizontalNameLines + 1) * fontSize * lineHeight;
+  const height = (horizontalLines + 1) * fontSize * lineHeight;
   const distance = radius * nameDistance;
   const heights = spreadHeights(count, distance + height / 2, height);
 
   // The names straight above and below fit between their neighbours, which start here.
   const neighbour = distance * Math.sin((2 * Math.PI) / count);
-  const largestWidth = radius * largestNameWidth;
+  const largestWidth = radius * widthShare;
   const centredWidth = Math.min(largestWidth, 2 * (neighbour - fontSize / 2));
 
   return {
@@ -232,7 +255,7 @@ function arrangeHorizontalNames(count: number, radius: number): NameArrangement 
       const shared = {
         rotation: 0,
         height,
-        maximumLines: horizontalNameLines,
+        maximumLines: horizontalLines,
         verticalShare: (1 - y / distance) / 2,
       };
       if (index === 0 || index * 2 === count) {
@@ -243,7 +266,7 @@ function arrangeHorizontalNames(count: number, radius: number): NameArrangement 
       // Both halves are the same, and only the right one is in the list.
       const position = Math.min(index, count - index) - 1;
       const anchor = index * 2 < count ? 'start' : 'end';
-      const width = Math.min(largestWidth, radius * horizontalNameReach - Math.abs(x));
+      const width = Math.min(largestWidth, radius * horizontalReach - Math.abs(x));
       return { ...shared, x, y: heights[position] ?? y, anchor, width };
     },
   };
@@ -272,7 +295,11 @@ function spreadHeights(count: number, distance: number, minimumDifference: numbe
 }
 
 /** Each name stays inside its own slice of the circle, which is narrowest where the name starts. */
-function arrangeRotatedNames(count: number, radius: number): NameArrangement {
+function arrangeRotatedNames(
+  count: number,
+  radius: number,
+  { largestFontSize, rotatedWidth }: NameProportions,
+): NameArrangement {
   const distance = radius * nameDistance;
   const sliceHeight = 2 * distance * Math.tan(Math.PI / count);
   const fontSize = Math.min(radius * largestFontSize, sliceHeight / lineHeight);
@@ -284,7 +311,7 @@ function arrangeRotatedNames(count: number, radius: number): NameArrangement {
         ...findPosition(angle, distance),
         anchor: pointsLeft ? 'end' : 'start',
         rotation: pointsLeft ? angle - 180 : angle,
-        width: radius * rotatedNameWidth,
+        width: radius * rotatedWidth,
         height: fontSize * lineHeight,
         maximumLines: 1,
         verticalShare: 0.5,

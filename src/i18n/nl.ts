@@ -59,7 +59,7 @@ export const nl: Texts = {
     insecure: {
       heading: 'De app werkt niet op dit adres',
       explanation:
-        'SkillsMapStudio heeft een beveiligde verbinding nodig. Open de app via een adres dat begint met https://. Beheer je deze site zelf? Zorg dan dat de site via https bereikbaar is.',
+        'SkillsMap Studio heeft een beveiligde verbinding nodig. Open de app via een adres dat begint met https://. Beheer je deze site zelf? Zorg dan dat de site via https bereikbaar is.',
     },
   },
   mapping: {
@@ -122,7 +122,8 @@ export const nl: Texts = {
     kind: 'Inschatting',
   },
   profile: {
-    intro: 'Bekijk welke niveaus en leeruitkomsten bij een rol horen.',
+    intro:
+      'Alles wat bij één rol hoort: het niveau per skill en alle leeruitkomsten tot en met dat niveau. Wat nog ontbreekt, zie je bij Gapanalyse.',
     needs: {
       skills: { reason: 'Er zijn nog geen skills.', link: 'Voeg ze toe bij Skills' },
       roles: { reason: 'Er zijn nog geen rollen.', link: 'Voeg ze toe bij Mapping' },
@@ -137,10 +138,11 @@ export const nl: Texts = {
       summary: 'Toont het niveau per skill.',
       unratedGap: 'De lijn heeft een gat bij een skill die nog niet is ingeschat.',
       tooFewSkills:
-        'Voor een spinnenweb zijn minstens 3 skills nodig. De lijst hieronder toont de niveaus wel.',
-      chooseHint: 'In de lijst hieronder staan altijd alle skills.',
+        'Voor een spinnenweb zijn minstens 3 skills nodig. De lijst toont de niveaus wel.',
+      chooseHint: 'In de lijst staan altijd alle skills.',
     },
     skills: 'Niveau en leeruitkomsten per skill',
+    hint: 'Klik op het pijltje om de leeruitkomsten te zien, of op de naam om de specificatie te openen.',
     noOutcomes: 'Deze skill heeft nog geen leeruitkomsten.',
     noOutcomesToLevel: 'Deze skill heeft geen leeruitkomsten tot en met dit niveau.',
     whyWithoutLevel: 'Zonder niveau is niet bekend of deze leeruitkomsten bij dit profiel horen.',
@@ -167,7 +169,8 @@ export const nl: Texts = {
     hideAll: 'Alles weglaten',
   },
   gapAnalysis: {
-    intro: 'Vergelijk wat een rol nu kan met wat nodig is, voor dezelfde rol of voor een andere.',
+    intro:
+      'Vergelijk wat een rol nu kan met wat nodig is, voor dezelfde rol of voor een andere. Je ziet per skill de gap en de leeruitkomsten die nog ontbreken. Alles wat bij één rol hoort, staat bij Skillsprofiel.',
     needs: {
       skills: {
         reason: 'Er zijn nog geen skills om te vergelijken.',
@@ -196,7 +199,7 @@ export const nl: Texts = {
       summary: 'Vergelijkt het niveau per skill.',
       unratedGap: 'Een lijn heeft een gat bij een skill die nog niet is ingeschat.',
       tooFewSkills:
-        'Voor een spinnenweb zijn minstens 3 skills nodig. De tabel hieronder toont de uitkomst wel.',
+        'Voor een spinnenweb zijn minstens 3 skills nodig. De tabel toont de uitkomst wel.',
       chooseHint: 'De tabel en de totale gap blijven altijd over alle skills gaan.',
     },
     table: 'Gap per skill',
@@ -333,7 +336,7 @@ export const nl: Texts = {
   notices: {
     label: 'Meldingen',
     'other-tab':
-      'SkillsMapStudio staat al open in een ander tabblad, en alleen dat tabblad bewaart werk automatisch. Wat je hier doet, ben je kwijt als je deze pagina sluit of ververst zonder het op te slaan als bestand. Is het andere tabblad dicht? Sla dan eerst op en laad daarna deze pagina opnieuw.',
+      'SkillsMap Studio staat al open in een ander tabblad, en alleen dat tabblad bewaart werk automatisch. Wat je hier doet, ben je kwijt als je deze pagina sluit of ververst zonder het op te slaan als bestand. Is het andere tabblad dicht? Sla dan eerst op en laad daarna deze pagina opnieuw.',
     'no-tab-lock':
       'Deze browser kan niet zien of de app ook in een ander tabblad openstaat. Daarom wordt je werk niet automatisch bewaard. Sla het op als bestand.',
     'off-until-reload':
@@ -366,13 +369,13 @@ export const nl: Texts = {
       file: {
         heading: 'Wil je dit bestand openen?',
         'newer-minor-version':
-          'Het bestand is gemaakt met een nieuwere versie van SkillsMapStudio. Sla je het hier op, dan wordt het een bestand van deze versie.',
+          'Het bestand is gemaakt met een nieuwere versie van SkillsMap Studio. Sla je het hier op, dan wordt het een bestand van deze versie.',
         'unknown-fields':
           'In het bestand staan gegevens die deze versie niet kent. Je ziet ze hier niet, en ze verdwijnen uit het bestand als je hier opslaat.',
       },
       browser: {
         heading: 'Wil je de mapping openen die de browser heeft bewaard?',
-        'newer-minor-version': 'Deze is gemaakt met een nieuwere versie van SkillsMapStudio.',
+        'newer-minor-version': 'Deze is gemaakt met een nieuwere versie van SkillsMap Studio.',
         'unknown-fields':
           'Er staan gegevens in die deze versie niet kent. Die verdwijnen als je de mapping hier opent. Kies je Annuleren, dan kun je eerst alles als bestand opslaan.',
       },
@@ -463,19 +466,19 @@ export const nl: Texts = {
       causes: {
         'too-large': `Het bestand is groter dan ${maximumSize}. Meer kan de app niet openen. Kies een kleiner bestand.`,
         'invalid-encoding':
-          'Dit is geen bestand van SkillsMapStudio. Kies een bestand waarvan de naam eindigt op .skillsmap.json.',
+          'Dit is geen bestand van SkillsMap Studio. Kies een bestand waarvan de naam eindigt op .skillsmap.json.',
         'not-allowed':
           'De browser gaf geen toestemming om het bestand te openen. Probeer het opnieuw.',
         'read-failed':
           'Het bestand kon niet worden gelezen. Controleer of het nog bestaat en of je het mag openen, en probeer het opnieuw.',
         'invalid-json':
-          'Het bestand is beschadigd of niet compleet, of het is geen bestand van SkillsMapStudio. Kies een ander bestand of een eerdere versie van dit bestand.',
+          'Het bestand is beschadigd of niet compleet, of het is geen bestand van SkillsMap Studio. Kies een ander bestand of een eerdere versie van dit bestand.',
         'wrong-format':
-          'Dit is geen bestand van SkillsMapStudio. Kies een bestand waarvan de naam eindigt op .skillsmap.json.',
+          'Dit is geen bestand van SkillsMap Studio. Kies een bestand waarvan de naam eindigt op .skillsmap.json.',
         'invalid-version':
           'In het bestand staat niet goed met welke versie het is gemaakt. Kies een eerdere versie van dit bestand.',
         'newer-version':
-          'Het bestand is gemaakt met een nieuwere versie van SkillsMapStudio, die deze versie niet kan lezen. Open het met de nieuwste versie van de app.',
+          'Het bestand is gemaakt met een nieuwere versie van SkillsMap Studio, die deze versie niet kan lezen. Open het met de nieuwste versie van de app.',
         'unsupported-version':
           'Het bestand is gemaakt met een oude versie die de app niet meer kan lezen. Kies een nieuwere versie van dit bestand.',
         'invalid-value':

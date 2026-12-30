@@ -77,7 +77,8 @@ const variants = [
     desired: 'Gewenst',
     table: 'Gap per skill',
     unratedStatus: 'Niet ingeschat',
-    totals: ['Totale gap: 10 niveaus', 'Totale gap: 8 niveaus'],
+    totals: ['Totale gap: 11 niveaus', 'Totale gap: 8 niveaus'],
+    allRated: 'Alle skills zijn ingeschat.',
     oneUnrated: '1 skill is nog niet ingeschat en telt niet mee.',
   },
   {
@@ -118,7 +119,8 @@ const variants = [
     desired: 'Desired',
     table: 'Gap for each skill',
     unratedStatus: 'Not rated',
-    totals: ['Total gap: 10 levels', 'Total gap: 8 levels'],
+    totals: ['Total gap: 11 levels', 'Total gap: 8 levels'],
+    allRated: 'All skills are rated.',
     oneUnrated: '1 skill is not rated yet and does not count.',
   },
 ] as const;
@@ -247,11 +249,13 @@ for (const texts of variants) {
             .selectOption({ label: kind });
         }
         await expect(totals).toContainText(texts.totals[index] ?? 'missing');
-        await expect(totals).toContainText(texts.oneUnrated);
+        // The first role is rated everywhere, and the other one has a skill without a rating.
+        const unratedCount = index;
+        await expect(totals).toContainText(unratedCount === 0 ? texts.allRated : texts.oneUnrated);
         // A row for the headings and one for each skill
         await expect(table.getByRole('row')).toHaveCount(14);
         await expect(table.getByRole('row').filter({ hasText: texts.unratedStatus })).toHaveCount(
-          1,
+          unratedCount,
         );
       }
       const { from, to } = await readChart(page);

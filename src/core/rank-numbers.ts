@@ -34,22 +34,37 @@ const largestShift = 1 / 2.7;
  * nearest free place on its ring, or just beside it.
  *
  * @param sizes of the number of each level, from low to high
+ * @param connectors the lines from the axes to the names, which stay free too
  * @returns the middle of each number, or nothing for a number that has no free place nearby
  */
 export function placeRankNumbers(
   chart: RadarChart,
   sizes: readonly Size[],
   reach: RatingReach,
+  connectors: readonly [Position, Position][],
 ): (Position | null)[] {
   const isFree = (place: Position, size: Size) =>
-    ![chart.from, chart.to].some((ratings) => isCovering(place, size, ratings, reach));
+    ![chart.from, chart.to].some((ratings) => isCovering(place, size, ratings, reach)) &&
+    !connectors.some(([start, end]) => crossesBox(start, end, place, size, 0));
+  /** Rings can be closer to each other than the height of a number. */
+  const isApart = (place: Position, size: Size, others: readonly (Position | null)[]) =>
+    others.every((other, otherRank) => {
+      const { width, height } = sizes[otherRank] ?? size;
+      return (
+        !other ||
+        Math.abs(place.x - other.x) >= (size.width + width) / 2 ||
+        Math.abs(place.y - other.y) >= (size.height + height) / 2
+      );
+    });
   const columns = listColumns(chart);
 
   let best: { column: Column; places: (Position | null)[]; count: number } | undefined;
   for (const column of columns) {
-    const places = sizes.map(
-      (size, rank) => column(rank, size).find((place) => isFree(place, size)) ?? null,
-    );
+    const places: (Position | null)[] = [];
+    sizes.forEach((size, rank) => {
+      const isPossible = (place: Position) => isFree(place, size) && isApart(place, size, places);
+      places.push(column(rank, size).find(isPossible) ?? null);
+    });
     const count = places.filter((place) => place !== null).length;
     if (!best || count > best.count) best = { column, places, count };
     if (count === sizes.length) return places;
@@ -63,21 +78,12 @@ export function placeRankNumbers(
     const [ideal] = chosen(rank, size);
     if (places[rank] || !ideal) return;
     const measureDetour = ({ x, y }: Position) => Math.hypot(x - ideal.x, y - ideal.y);
-    const isApart = (place: Position) =>
-      places.every((other, otherRank) => {
-        const { width, height } = sizes[otherRank] ?? size;
-        return (
-          !other ||
-          Math.abs(place.x - other.x) >= (size.width + width) / 2 ||
-          Math.abs(place.y - other.y) >= (size.height + height) / 2
-        );
-      });
     const [nearest] = columns
       .flatMap((column) => column(rank, size))
       .flatMap((place) => [place, ...listPlacesBeside(chart, place, size, reach)])
       .filter((place) => measureDetour(place) <= nearby)
       .sort((one, other) => measureDetour(one) - measureDetour(other))
-      .filter((place) => isApart(place) && isFree(place, size));
+      .filter((place) => isApart(place, size, places) && isFree(place, size));
     places[rank] = nearest ?? null;
   });
   return places;

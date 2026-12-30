@@ -170,7 +170,6 @@
 
 <style>
   .intro {
-    max-width: var(--text-width);
     margin-top: var(--space-4);
     color: var(--color-ink-muted);
   }

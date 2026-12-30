@@ -30,28 +30,34 @@
 
 <fieldset>
   <legend>{label}</legend>
-  <label for="{id}-role">{texts.role}</label>
-  <select
-    id="{id}-role"
-    class="text-field"
-    value={side.roleId}
-    onchange={({ currentTarget }) => onrole(currentTarget.value)}
-  >
-    {#each roleNames as [roleId, name] (roleId)}
-      <option value={roleId}>{name}</option>
-    {/each}
-  </select>
-  <label for="{id}-kind">{texts.kind}</label>
-  <select
-    id="{id}-kind"
-    class="text-field"
-    value={side.side}
-    onchange={({ currentTarget }) => chooseKind(currentTarget.value)}
-  >
-    {#each kinds as kind (kind)}
-      <option value={kind}>{kindNames[kind]}</option>
-    {/each}
-  </select>
+  <div class="fields">
+    <div>
+      <label for="{id}-role">{texts.role}</label>
+      <select
+        id="{id}-role"
+        class="text-field"
+        value={side.roleId}
+        onchange={({ currentTarget }) => onrole(currentTarget.value)}
+      >
+        {#each roleNames as [roleId, name] (roleId)}
+          <option value={roleId}>{name}</option>
+        {/each}
+      </select>
+    </div>
+    <div>
+      <label for="{id}-kind">{texts.kind}</label>
+      <select
+        id="{id}-kind"
+        class="text-field"
+        value={side.side}
+        onchange={({ currentTarget }) => chooseKind(currentTarget.value)}
+      >
+        {#each kinds as kind (kind)}
+          <option value={kind}>{kindNames[kind]}</option>
+        {/each}
+      </select>
+    </div>
+  </div>
 </fieldset>
 
 <style>
@@ -64,6 +70,22 @@
 
   legend {
     padding: 0;
+  }
+
+  /* Next to each other where both fit, so that the result starts higher */
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+  }
+
+  .fields > div {
+    flex: 2 1 8.5rem;
+    min-width: 0;
+  }
+
+  .fields > div:first-child {
+    flex: 3 1 11rem;
   }
 
   label {

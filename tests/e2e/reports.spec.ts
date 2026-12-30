@@ -13,6 +13,7 @@ import {
   openFile,
   saveFile,
   startMapping,
+  unfoldAll,
 } from './helpers';
 import {
   createRow,
@@ -318,13 +319,20 @@ test('has everything on paper, also what is folded on the screen', async ({ page
     ['Gap analysis', 'Purchasing'],
   ] as const) {
     await goTo(page, section);
-    const { lines } = await printWithBrowser(page);
     const toggle = button(page, `Learning outcomes: ${skill}`);
-    await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect((await printWithBrowser(page)).lines).toEqual(lines);
+    await expect(main(page)).not.toContainText('Solves complaints');
+    const { lines } = await printWithBrowser(page);
+    const paper = lines.join(' ');
+    for (const text of ['Solves complaints', 'Places an order', 'the cause', 'opening hours'])
+      expect(paper).toContain(text);
     // Printing does not unfold it.
     await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    expect((await printWithBrowser(page)).lines).toEqual(lines);
+    await unfoldAll(main(page));
+    expect((await printWithBrowser(page)).lines).toEqual(lines);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   }
 });
 
@@ -415,7 +423,7 @@ for (const { section, title } of [
     expect(await readPrintCalls(page)).toEqual([printed, printed]);
 
     await expect(page.locator('article')).toHaveCount(0);
-    await expect(page).toHaveTitle(`${section} – SkillsMapStudio`);
+    await expect(page).toHaveTitle(`${section} – SkillsMap Studio`);
     // The other browsers do not print here but show the paper, and that hides the button.
     if (isChromium(page)) await expect(print).toBeFocused();
     await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');
@@ -452,10 +460,10 @@ test('prints the report in a browser that starts after it goes on with the page'
     await page.getByRole('button', { name }).click();
   };
   const expectOrdinaryPage = async () => {
-    await expect(page).toHaveTitle('Skills – SkillsMapStudio');
+    await expect(page).toHaveTitle('Skills – SkillsMap Studio');
     await expect(page.locator('article')).toHaveCount(0);
     const { title, lines } = await printWithBrowser(page);
-    expect(title).toBe('Skills – SkillsMapStudio');
+    expect(title).toBe('Skills – SkillsMap Studio');
     expect(lines).toContain('Managing stock');
     expect(lines).not.toContain('Gap report');
   };
@@ -496,7 +504,7 @@ test('has no report on paper for equal sides, and tells why', async ({ page }) =
   await expect(button(page, 'Print')).toHaveAccessibleDescription(new RegExp(`^${reason}`));
   await expect(main(page).getByText(reason)).toBeVisible();
   const { title, lines } = await printWithBrowser(page);
-  expect(title).toBe('Gap analysis – SkillsMapStudio');
+  expect(title).toBe('Gap analysis – SkillsMap Studio');
   expect(lines.join(' ')).toContain(reason);
   expect(lines).not.toContain('Gap report');
   await choice(page, 'To', 'Rating').selectOption({ label: 'Desired' });
@@ -511,7 +519,7 @@ test('has no button to print until there is something to report', async ({ page 
       await expect(main(page).getByText(reason)).toBeVisible();
       await expect(button(page, 'Print')).toHaveCount(0);
       const { title, lines } = await printWithBrowser(page);
-      expect(title).toBe(`${section} – SkillsMapStudio`);
+      expect(title).toBe(`${section} – SkillsMap Studio`);
       expect(lines.join(' ')).toContain(reason);
     }
   };
@@ -548,10 +556,10 @@ for (const width of [1440, 390]) {
     ] as const) {
       await goTo(page, section);
       const { title, lines, pages } = await printWithBrowser(page);
-      expect(title).toBe(`${section} – SkillsMapStudio`);
+      expect(title).toBe(`${section} – SkillsMap Studio`);
       expect(lines[0]).toBe('Workshop');
       expect(lines).toContain(section);
-      const others = [notice, 'Gap analysis', 'Export', 'SkillsMapStudio'];
+      const others = [notice, 'Gap analysis', 'Export', 'SkillsMap Studio'];
       for (const other of others) expect(lines.join(' ')).not.toContain(other);
       // From the PDF, because the name of a level is in a field.
       if (pages) {

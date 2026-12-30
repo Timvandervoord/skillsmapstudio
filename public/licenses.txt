@@ -1,4 +1,4 @@
-SkillsMapStudio is available under the MIT License. The name and the logo of Mind the Skills Gap are
+SkillsMap Studio is available under the MIT License. The name and the logo of Mind the Skills Gap are
 not covered by that license.
 
 The built app contains the software and fonts below, each under its own license.

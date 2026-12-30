@@ -29,7 +29,7 @@ const languageButton = (page: Page, name: 'NL' | 'EN') =>
 
 async function expectSection(page: Page, name: string): Promise<void> {
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(name);
-  await expect(page).toHaveTitle(`${name} – SkillsMapStudio`);
+  await expect(page).toHaveTitle(`${name} – SkillsMap Studio`);
   await expect(dock(page).locator('[aria-current="page"]')).toHaveAccessibleName(name);
 }
 

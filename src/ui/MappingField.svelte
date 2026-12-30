@@ -123,7 +123,6 @@
   }
 
   .description {
-    max-width: var(--text-width);
     margin-top: var(--space-2);
     color: var(--color-ink-muted);
   }

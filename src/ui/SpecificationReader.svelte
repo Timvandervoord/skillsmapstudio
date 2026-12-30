@@ -7,7 +7,8 @@
   import RowTable from './RowTable.svelte';
   import { getTexts } from './texts';
 
-  let { map, skill, folded }: { map: SkillsMap; skill: Skill; folded: SvelteSet<Id> } = $props();
+  let { map, skill, unfolded }: { map: SkillsMap; skill: Skill; unfolded: SvelteSet<Id> } =
+    $props();
 
   const texts = $derived(getTexts().specification);
   const hasDescription = $derived(hasVisibleText(skill.description));
@@ -20,7 +21,7 @@
   <h3>{texts.outcomes}</h3>
   <ul>
     {#each skill.outcomes as outcome (outcome.id)}
-      <OutcomeSection {outcome} {folded}>
+      <OutcomeSection {outcome} {unfolded}>
         {#snippet side()}
           <p class="level">
             {#if outcome.levelId !== null}{texts.level}:{/if}

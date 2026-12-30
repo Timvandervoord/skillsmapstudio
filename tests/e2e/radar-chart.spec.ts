@@ -216,7 +216,9 @@ test('keeps the chosen skills out of the document, until another one opens', asy
 test('explains that a mapping with 2 skills is too small for a chart', async ({ page }) => {
   await openGaps(page, createScale(6, [plan(1, 2), plan(2, 3)]));
   await expect(chart(page)).toHaveCount(0);
-  await expect(main(page)).toContainText('A radar chart needs at least 3 skills. The table below');
+  await expect(main(page)).toContainText(
+    'A radar chart needs at least 3 skills. The table does show the outcome.',
+  );
   await expect(chooser(page)).toHaveCount(0);
   await expect(button(page, 'Download PNG')).toHaveCount(0);
   await expect(table(page).getByRole('rowheader')).toHaveCount(2);

@@ -90,10 +90,19 @@
     flex: none;
   }
 
+  /* Its width decides where the descriptions stand, because the panel can take a part of the window */
   ol {
     margin: var(--space-4) 0 0;
     padding: 0;
     list-style: none;
+    container-type: inline-size;
+  }
+
+  /* A container cannot continue on the next page */
+  @media print {
+    ol {
+      container-type: normal;
+    }
   }
 
   .new {

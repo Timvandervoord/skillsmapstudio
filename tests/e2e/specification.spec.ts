@@ -18,6 +18,7 @@ import {
   skillNames,
   startMapping,
   tabTo,
+  unfoldAll,
   isWebKitOnLinux,
 } from './helpers';
 import { test as base } from './text-size';
@@ -264,11 +265,13 @@ test('keeps a specification with an R, S and K row after closing, loading and op
   await expect(content).toBeHidden();
   await button(page, 'Baking').click();
   await button(page, 'Done').click();
+  await unfoldAll(content);
   await expect(content).toMatchAriaSnapshot(filledSpecification);
 
   await page.reload();
   await button(page, 'Baking').click();
   await button(page, 'Done').click();
+  await unfoldAll(content);
   await expect(content).toMatchAriaSnapshot(filledSpecification);
 
   const text = await saveFile(page);
@@ -279,6 +282,7 @@ test('keeps a specification with an R, S and K row after closing, loading and op
   await downloadRoute.open(page, text, () => button(page, 'Open').click());
   await button(page, 'Baking').click();
   await button(page, 'Done').click();
+  await unfoldAll(content);
   await expect(content).toMatchAriaSnapshot(filledSpecification);
   // Extra columns with text are there without asking for them.
   await button(page, 'Edit').click();
@@ -480,6 +484,7 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
   );
   await openFile(page, changeBaking({ outcomes }));
   await button(page, 'Baking').click();
+  await button(page, 'Outcome 0').click();
 
   const addRow = button(page, 'Add a row').first();
   const tooManyRows = page.getByText('A learning outcome can have at most 50 rows.');
@@ -493,19 +498,23 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
   await expect(rowGroup(page, 51)).toHaveCount(0);
 
   const addOutcome = button(page, 'Add a learning outcome');
+  const allOutcomes = specification(page, 'Baking').getByRole('heading', { level: 4 });
   const tooManyOutcomes = page.getByText('A skill can have at most 50 learning outcomes.');
   await addOutcome.click();
-  await expect(field(page, 'Title')).toHaveCount(50);
+  await expect(allOutcomes).toHaveCount(50);
+  // Only the first and the new one are unfolded.
+  await expect(field(page, 'Title')).toHaveCount(2);
   await expect(tooManyRows).toBeHidden();
   await clickWithFocus(addOutcome);
   await expect(tooManyOutcomes).toBeInViewport({ ratio: 1 });
   await expect(addOutcome).toBeFocused();
-  await expect(field(page, 'Title')).toHaveCount(50);
+  await expect(allOutcomes).toHaveCount(50);
 });
 
 test('explains texts that are too long and a name that is empty', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
+  await unfoldAll(specification(page, 'Baking'));
   for (const { textField, before, text, reason } of [
     { textField: field(page, 'Name'), before: 'Baking', text: '', reason: 'Enter a name.' },
     {
@@ -552,6 +561,7 @@ test('shows a learning outcome on the lowest level with a warning', async ({ pag
   await expect(specification(page, 'Baking')).toContainText('Level: 0 None');
   await expect(specification(page, 'Baking')).toContainText('Learning outcome without a title');
   await button(page, 'Edit').click();
+  await unfoldAll(specification(page, 'Baking'));
   const level = select(page, 'Level');
   await expect(level).toHaveValue(ids.none);
   await expect(level.getByRole('option')).toHaveText(['No level', '0 None', '1 Some', '2 All']);
@@ -576,6 +586,7 @@ for (const count of [limits.minimumLevels, limits.levels]) {
     await button(page, 'Done').click();
     await expect(specification(page, 'Skill 0')).toContainText('Level: 1 Level 1');
     await button(page, 'Edit').click();
+    await unfoldAll(specification(page, 'Skill 0'));
     const expected = Array.from({ length: count - 1 }, (_, i) => `${i + 1} Level ${i + 1}`);
     await expect(select(page, 'Level').getByRole('option')).toHaveText(['No level', ...expected]);
     await select(page, 'Level').selectOption(levelId(count - 1));
@@ -617,6 +628,7 @@ for (const { width, height } of [
           .evaluate((element) => element.closest('[inert]') !== null);
       expect(await isInert('Done')).toBe(false);
       expect(await isInert('Rename: Baking')).toBe(true);
+      await unfoldAll(specification(page, 'Baking'));
       // Only Chromium shows a test what it gives to screen readers.
       if (isChromium(page)) {
         const browser = await page.context().newCDPSession(page);
@@ -807,7 +819,8 @@ test('hides the sheet on a small screen, and gives it back at the same place', a
 test('keeps the cursor behind a pasted text with more lines', async ({ page }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  const title = field(page, 'Title').first();
+  await button(page, 'Bakes bread').click();
+  const title = field(page, 'Title');
   await title.focus();
   await title.evaluate((element) => {
     if (element instanceof HTMLTextAreaElement) element.setSelectionRange(5, 5);
@@ -912,6 +925,10 @@ for (const { locale, words } of [
         await button(page, long).click();
         await expect(specification(page, long)).toBeFocused();
         await expect(field(page, words.description)).toHaveValue(long);
+        await expectAccessible(page);
+        expect(await measureOverflow(page)).toBe(0);
+        await unfoldAll(specification(page, long));
+        await expect(page.getByRole('group', { name: /^(Regel|Row) \d$/ })).toHaveCount(2);
         await expectAccessible(page);
         expect(await measureOverflow(page)).toBe(0);
         await button(page, words.done).click();

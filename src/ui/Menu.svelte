@@ -19,11 +19,13 @@
   ): Promise<void> {
     close();
     const previousId = session.document.map?.id;
+    const place = scrollY;
     await session.actions[action]();
-    // Another mapping starts at the top, but in a copy the user goes on in the same place.
-    if (action === 'copy' || session.document.map?.id === previousId) return;
+    if (session.document.map?.id === previousId) return;
     await tick();
-    scrollTo(0, 0);
+    // Another mapping starts at the top, but in a copy the user goes on in the same place. Safari loses
+    // that place, because a new container is empty until its width is known.
+    scrollTo(0, action === 'copy' ? place : 0);
   }
 </script>
 

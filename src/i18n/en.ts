@@ -94,7 +94,7 @@ export const en = {
     insecure: {
       heading: 'The app does not work at this address',
       explanation:
-        'SkillsMapStudio needs a secure connection. Open the app at an address that starts with https://. Do you manage this site? Then make it available over https.',
+        'SkillsMap Studio needs a secure connection. Open the app at an address that starts with https://. Do you manage this site? Then make it available over https.',
     },
   },
   mapping: {
@@ -161,7 +161,8 @@ export const en = {
     kind: 'Rating',
   },
   profile: {
-    intro: 'See which levels and learning outcomes belong to a role.',
+    intro:
+      'Everything that belongs to one role: the level for each skill and all learning outcomes up to that level. See Gap analysis for what is still missing.',
     needs: {
       skills: { reason: 'There are no skills yet.', link: 'Add them under Skills' },
       roles: { reason: 'There are no roles yet.', link: 'Add them under Mapping' },
@@ -173,10 +174,11 @@ export const en = {
     chart: {
       summary: 'Shows the level for each skill.',
       unratedGap: 'The line has a gap at a skill that is not rated yet.',
-      tooFewSkills: 'A radar chart needs at least 3 skills. The list below does show the levels.',
-      chooseHint: 'The list below always has all skills.',
+      tooFewSkills: 'A radar chart needs at least 3 skills. The list does show the levels.',
+      chooseHint: 'The list always has all skills.',
     },
     skills: 'Level and learning outcomes for each skill',
+    hint: 'Click the arrow to see the learning outcomes, or the name to open the specification.',
     noOutcomes: 'This skill has no learning outcomes yet.',
     noOutcomesToLevel: 'This skill has no learning outcomes up to and including this level.',
     whyWithoutLevel:
@@ -204,7 +206,8 @@ export const en = {
     hideAll: 'Hide all',
   },
   gapAnalysis: {
-    intro: 'Compare what a role can do now with what is needed, for the same role or another one.',
+    intro:
+      'Compare what a role can do now with what is needed, for the same role or another one. For each skill you see the gap and the learning outcomes that are still missing. See Skills profile for everything that belongs to one role.',
     needs: {
       skills: { reason: 'There are no skills to compare yet.', link: 'Add them under Skills' },
       roles: { reason: 'There are no roles to compare yet.', link: 'Add them under Mapping' },
@@ -226,7 +229,7 @@ export const en = {
     chart: {
       summary: 'Compares the level for each skill.',
       unratedGap: 'A line has a gap at a skill that is not rated yet.',
-      tooFewSkills: 'A radar chart needs at least 3 skills. The table below does show the outcome.',
+      tooFewSkills: 'A radar chart needs at least 3 skills. The table does show the outcome.',
       chooseHint: 'The table and the total gap are always about all skills.',
     },
     table: 'Gap for each skill',
@@ -369,7 +372,7 @@ export const en = {
   notices: {
     label: 'Notices',
     'other-tab':
-      'SkillsMapStudio is already open in another tab, and only that tab keeps work automatically. You lose what you do here if you close or reload this page without saving it as a file. Is the other tab closed? Then save first, and reload this page after that.',
+      'SkillsMap Studio is already open in another tab, and only that tab keeps work automatically. You lose what you do here if you close or reload this page without saving it as a file. Is the other tab closed? Then save first, and reload this page after that.',
     'no-tab-lock':
       'This browser cannot tell whether the app is open in another tab. That is why your work is not kept automatically. Save it as a file.',
     'off-until-reload':
@@ -402,13 +405,13 @@ export const en = {
       file: {
         heading: 'Open this file?',
         'newer-minor-version':
-          'The file was made with a newer version of SkillsMapStudio. If you save it here, it becomes a file of this version.',
+          'The file was made with a newer version of SkillsMap Studio. If you save it here, it becomes a file of this version.',
         'unknown-fields':
           'The file has information that this version does not know. You will not see it here, and it disappears from the file if you save here.',
       },
       browser: {
         heading: 'Open the mapping that the browser kept?',
-        'newer-minor-version': 'It was made with a newer version of SkillsMapStudio.',
+        'newer-minor-version': 'It was made with a newer version of SkillsMap Studio.',
         'unknown-fields':
           'It has information that this version does not know. That information disappears if you open it here. If you cancel, you can first save everything as a file.',
       },
@@ -503,18 +506,18 @@ export const en = {
       causes: {
         'too-large': `The file is larger than ${maximumSize}, the most that the app can open. Choose a smaller file.`,
         'invalid-encoding':
-          'This is not a file of SkillsMapStudio. Choose a file with a name that ends in .skillsmap.json.',
+          'This is not a file of SkillsMap Studio. Choose a file with a name that ends in .skillsmap.json.',
         'not-allowed': 'The browser did not allow the app to open the file. Try again.',
         'read-failed':
           'The file could not be read. Check that it still exists and that you may open it, and try again.',
         'invalid-json':
-          'The file is damaged or incomplete, or it is not a file of SkillsMapStudio. Choose another file, or an earlier version of this one.',
+          'The file is damaged or incomplete, or it is not a file of SkillsMap Studio. Choose another file, or an earlier version of this one.',
         'wrong-format':
-          'This is not a file of SkillsMapStudio. Choose a file with a name that ends in .skillsmap.json.',
+          'This is not a file of SkillsMap Studio. Choose a file with a name that ends in .skillsmap.json.',
         'invalid-version':
           'The file does not say correctly with which version it was made. Choose an earlier version of this file.',
         'newer-version':
-          'The file was made with a newer version of SkillsMapStudio, which this version cannot read. Open it with the newest version of the app.',
+          'The file was made with a newer version of SkillsMap Studio, which this version cannot read. Open it with the newest version of the app.',
         'unsupported-version':
           'The file was made with an old version that the app cannot read any more. Choose a newer version of this file.',
         'invalid-value':

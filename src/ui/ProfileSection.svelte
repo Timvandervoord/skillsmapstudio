@@ -58,17 +58,22 @@
   {/snippet}
 
   {#if map && profile}
-    <RadarPart
-      {session}
-      chart={describeProfileChart(map, profile, visibleSkills, getTexts())}
-      texts={texts.chart}
-    />
     <ProfileSkills {session} skills={profile.skills} />
   {/if}
+
+  {#snippet chart()}
+    {#if map && profile}
+      <RadarPart
+        {session}
+        chart={describeProfileChart(map, profile, visibleSkills, getTexts())}
+        texts={texts.chart}
+      />
+    {/if}
+  {/snippet}
 </ResultSection>
 
 <style>
   .fields {
-    max-width: calc(var(--text-width) / 2);
+    max-width: var(--text-width);
   }
 </style>

@@ -19,11 +19,11 @@
     session: Session;
     map: SkillsMap;
     skill: Skill;
-    folded: SvelteSet<Id>;
+    unfolded: SvelteSet<Id>;
     feedback: Feedback<SpecificationChange>;
   }
 
-  let { session, map, skill, folded, feedback }: Props = $props();
+  let { session, map, skill, unfolded, feedback }: Props = $props();
 
   const texts = $derived(getTexts().specification);
   const addButtonId = 'add-outcome';
@@ -34,6 +34,7 @@
     const id = createId();
     const result = session.document.change((current) => addOutcome(current, skillId, { id }));
     if (!result.ok) return feedback.refuse(addButtonId, result.error);
+    unfolded.add(id);
     feedback.tell({ code: 'outcomeAdded', count: skill.outcomes.length });
     void focusFirst(`title-${id}`);
   }
@@ -76,7 +77,7 @@
       document={session.document}
       {map}
       {outcome}
-      {folded}
+      {unfolded}
       {feedback}
       onremove={() => void remove(outcome, position)}
     />

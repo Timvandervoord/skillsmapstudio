@@ -21,7 +21,7 @@
 <main>
   <div class="heading">
     <Logo />
-    <h1>SkillsMap<wbr />Studio</h1>
+    <h1>SkillsMap Studio</h1>
   </div>
   <p>{texts.intro}</p>
   {#if needsSecureContext}

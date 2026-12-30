@@ -16,7 +16,7 @@ COPY --chmod=644 Caddyfile /etc/caddy/Caddyfile
 COPY --chmod=644 LICENSE /usr/share/licenses/skillsmapstudio/LICENSE
 COPY --from=build /app/dist /srv
 # Instead of the labels of Caddy itself
-LABEL org.opencontainers.image.title="SkillsMapStudio" \
+LABEL org.opencontainers.image.title="SkillsMap Studio" \
       org.opencontainers.image.description="Create skills maps for any field and show skills gaps in a radar chart, entirely in the browser." \
       org.opencontainers.image.url="https://github.com/Timvandervoord/skillsmapstudio" \
       org.opencontainers.image.source="https://github.com/Timvandervoord/skillsmapstudio" \

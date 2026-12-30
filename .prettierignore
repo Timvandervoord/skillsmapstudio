@@ -5,3 +5,6 @@ docs/
 
 # Written by npm
 package-lock.json
+
+# Skills from others, which are not part of this project
+.agents/
