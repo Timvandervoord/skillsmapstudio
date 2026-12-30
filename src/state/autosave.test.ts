@@ -7,8 +7,8 @@ let store: ReturnType<typeof createFakePlatform>['autosaves'];
 let current: AutosavedDocument | undefined;
 let autosave: Autosave;
 
-const one = { text: 'one', inFile: false };
-const two = { text: 'two', inFile: true };
+const one: AutosavedDocument = { text: 'one', status: 'unsaved' };
+const two: AutosavedDocument = { text: 'two', status: 'saved' };
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });

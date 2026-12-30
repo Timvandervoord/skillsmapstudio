@@ -181,7 +181,7 @@ test('offers another place when the file cannot be written again', async ({ page
 test('asks before opening a kept mapping of a newer version', async ({ page }) => {
   await downloadRoute.prepare(page);
   await page.goto('./');
-  await replaceAutosave(page, { text: newerExample, inFile: true });
+  await replaceAutosave(page, { text: newerExample, status: 'saved' });
   await page.reload();
   const question = page.getByRole('dialog', { name: 'Open the mapping that the browser kept?' });
   await expect(question).toContainText('information that this version does not know');

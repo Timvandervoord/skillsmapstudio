@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { version } from '../../package.json';
   import { languages } from '../core/language';
   import { languageNames } from '../i18n/index';
@@ -12,9 +13,17 @@
   const texts = $derived(getTexts().menu);
 
   /** Closes the menu first, so that the focus returns to its button after a question. */
-  function choose(action: 'create' | 'open' | 'copy', close: () => void): void {
+  async function choose(
+    action: 'create' | 'open' | 'copy' | 'openExample',
+    close: () => void,
+  ): Promise<void> {
     close();
-    void session.actions[action]();
+    const previousId = session.document.map?.id;
+    await session.actions[action]();
+    // Another mapping starts at the top, but in a copy the user goes on in the same place.
+    if (action === 'copy' || session.document.map?.id === previousId) return;
+    await tick();
+    scrollTo(0, 0);
   }
 </script>
 
@@ -53,7 +62,12 @@
         </button>
       </li>
       <li class="divided">
-        <button class="control" type="button" disabled>
+        <button
+          class="control"
+          type="button"
+          disabled={!session.isReady}
+          onclick={() => choose('openExample', close)}
+        >
           <Icon name="easel" />{texts.example}
         </button>
       </li>

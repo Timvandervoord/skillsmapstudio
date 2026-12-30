@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bakery } from '../core/fixtures/bakery';
+import { updateLevel } from '../core/level-operations';
 import { updateMapping } from '../core/mapping-operations';
 import { serialiseSkillsMap } from '../core/skills-map-file';
 import type { AutosavedDocument, AutosaveLoadResult } from '../platform/autosave-store';
@@ -30,6 +31,16 @@ async function wait(): Promise<void> {
   await vi.advanceTimersByTimeAsync(1000);
 }
 
+/** Starts with what the last automatic save kept. */
+async function visitAgain(): Promise<Session> {
+  const saved = platform.autosaves.save.mock.lastCall?.[0];
+  if (!saved) throw new Error('Expected a save');
+  store(saved);
+  const next = new Session(platform, () => testTexts);
+  await next.start();
+  return next;
+}
+
 describe('starting', () => {
   it('has no document the first time, and keeps the next one', async () => {
     const starting = session.start();
@@ -43,15 +54,12 @@ describe('starting', () => {
     await wait();
     expect(platform.autosaves.save).toHaveBeenCalledExactlyOnceWith({
       text: serialiseSkillsMap(session.document.map ?? bakery),
-      inFile: false,
+      status: 'new',
     });
   });
 
-  it.each([
-    [true, 'saved'],
-    [false, 'unsaved'],
-  ])('shows the document again, with in a file: %s', async (inFile, status) => {
-    store({ text: bakeryText, inFile });
+  it.each(['new', 'saved', 'unsaved'] as const)('shows a %s document again', async (status) => {
+    store({ text: bakeryText, status });
     await session.start();
     expect(session.document.map).toEqual(bakery);
     expect(session.document.status).toBe(status);
@@ -63,32 +71,38 @@ describe('starting', () => {
     await session.start();
     await session.actions.create();
     await wait();
-    const saved = platform.autosaves.save.mock.lastCall?.[0];
-    if (!saved) throw new Error('Expected a save');
-    store(saved);
-    const next = new Session(platform, () => testTexts);
-    await next.start();
+    const next = await visitAgain();
     expect(next.document.status).toBe('new');
   });
 
-  it('counts changed levels in an empty mapping as work', async () => {
-    const map = { ...bakery, title: '', description: '', skills: [], roles: [] };
-    store({ text: serialiseSkillsMap(map), inFile: false });
+  it.each([
+    ['an example', 'new', async () => {}],
+    [
+      'a changed example',
+      'unsaved',
+      async () => {
+        session.document.change((map) => updateMapping(map, { title: 'Shop' }));
+      },
+    ],
+    ['a saved example', 'saved', () => session.actions.save()],
+    ['a copy of an example', 'unsaved', () => session.actions.copy()],
+  ] as const)('counts %s as %s after another visit', async (_, status, act) => {
     await session.start();
-    expect(session.document.status).toBe('unsaved');
+    await session.actions.openExample();
+    await act();
+    await wait();
+    const next = await visitAgain();
+    expect(next.document.status).toBe(status);
   });
 
-  it.each([
-    ['a description', { description: 'Text' }],
-    ['skills', { skills: bakery.skills }],
-    ['roles', { roles: [{ ...bakery.roles[0], ratings: { current: {}, desired: {} } }] }],
-  ])('counts %s without a title as work, also when it was never changed', async (_, content) => {
-    const empty = { ...bakery, title: '', description: '', skills: [], roles: [] };
-    const map = { ...empty, updatedAt: bakery.createdAt, ...content };
-    store({ text: JSON.stringify(map), inFile: false });
+  it('counts a changed level in an otherwise empty mapping as work', async () => {
     await session.start();
-    expect(session.document.map).toEqual(map);
-    expect(session.document.status).toBe('unsaved');
+    await session.actions.create();
+    session.document.change((map) => updateLevel(map, map.levels[0]?.id ?? '', { name: 'None' }));
+    await wait();
+    const next = await visitAgain();
+    expect(next.document.map?.levels[0]?.name).toBe('None');
+    expect(next.document.status).toBe('unsaved');
   });
 
   it('counts a copy of a new mapping as work', async () => {
@@ -96,11 +110,7 @@ describe('starting', () => {
     await session.actions.create();
     await session.actions.copy();
     await wait();
-    const saved = platform.autosaves.save.mock.lastCall?.[0];
-    if (!saved) throw new Error('Expected a save');
-    store(saved);
-    const next = new Session(platform, () => testTexts);
-    await next.start();
+    const next = await visitAgain();
     expect(next.document.status).toBe('unsaved');
   });
 
@@ -110,7 +120,7 @@ describe('starting', () => {
     const starting = session.start();
     await session.actions.create();
     expect(session.document.map).toBeUndefined();
-    loading.release({ ok: true, document: { text: bakeryText, inFile: true } });
+    loading.release({ ok: true, document: { text: bakeryText, status: 'saved' } });
     await starting;
     expect(session.document.map).toEqual(bakery);
   });
@@ -122,7 +132,7 @@ describe('without the slot', () => {
     ['unavailable', 'no-tab-lock'],
   ] as const)('does not read or write when it is %s', async (slot, problem) => {
     platform.claimTabSlot.mockResolvedValue(slot);
-    store({ text: bakeryText, inFile: false });
+    store({ text: bakeryText, status: 'unsaved' });
     await session.start();
     expect(session.isReady).toBe(true);
     expect(session.document.map).toBeUndefined();
@@ -158,7 +168,7 @@ describe('when the storage fails', () => {
 describe('with an unreadable document', () => {
   it.each([
     ['the storage does not know it', { ok: false, error: 'unreadable', text: 'raw' }],
-    ['parsing refuses it', { ok: true, document: { text: 'raw', inFile: true } }],
+    ['parsing refuses it', { ok: true, document: { text: 'raw', status: 'saved' } }],
   ] as const)('first saves the raw text when %s', async (_, loaded) => {
     platform.autosaves.load.mockResolvedValue(loaded);
     const starting = session.start();
@@ -197,7 +207,7 @@ describe('with an unreadable document', () => {
   });
 
   it('does not trust the file any more when saving the text again fails', async () => {
-    store({ text: 'raw', inFile: false });
+    store({ text: 'raw', status: 'unsaved' });
     const starting = session.start();
     (await findQuestion(session.conversation, 'unreadable-document')).answer('save-text');
     let question = await findQuestion(session.conversation, 'unreadable-document');
@@ -220,7 +230,7 @@ describe('with an unreadable document', () => {
   });
 
   it('can go on without automatic saving, but only after saving the text failed', async () => {
-    store({ text: 'raw', inFile: false });
+    store({ text: 'raw', status: 'unsaved' });
     platform.files.save.mockResolvedValue({ status: 'failed', error: 'write-failed' });
     const starting = session.start();
     let question = await findQuestion(session.conversation, 'unreadable-document');
@@ -258,7 +268,7 @@ describe('with an unreadable document', () => {
   });
 
   it('asks before it leaves out what it does not know', async () => {
-    store({ text: bakeryText.replace('{', '{ "color": "red",'), inFile: false });
+    store({ text: bakeryText.replace('{', '{ "color": "red",'), status: 'unsaved' });
     const starting = session.start();
     const question = await findQuestion(session.conversation, 'open-warnings');
     expect(question).toMatchObject({ warnings: ['unknown-fields'], source: 'browser' });
@@ -269,7 +279,7 @@ describe('with an unreadable document', () => {
 
   it('can keep the text when the user does not want to leave anything out', async () => {
     const text = bakeryText.replace('{', '{ "color": "red",');
-    store({ text, inFile: false });
+    store({ text, status: 'unsaved' });
     const starting = session.start();
     (await findQuestion(session.conversation, 'open-warnings')).answer('cancel');
     (await findQuestion(session.conversation, 'unreadable-document')).answer('save-text');
@@ -282,7 +292,7 @@ describe('with an unreadable document', () => {
 
 describe('automatic saving', () => {
   beforeEach(async () => {
-    store({ text: bakeryText, inFile: true });
+    store({ text: bakeryText, status: 'saved' });
     await session.start();
   });
 
@@ -295,14 +305,14 @@ describe('automatic saving', () => {
     document.redo();
     await session.actions.save();
     await wait();
-    const saved = platform.autosaves.save.mock.calls.map(([{ text, inFile }]) => ({
+    const saved = platform.autosaves.save.mock.calls.map(([{ text, status }]) => ({
       title: text.includes('"Shop"') ? 'Shop' : 'Bakery',
-      inFile,
+      status,
     }));
     expect(saved).toEqual([
-      { title: 'Shop', inFile: false },
-      { title: 'Bakery', inFile: true },
-      { title: 'Shop', inFile: true },
+      { title: 'Shop', status: 'unsaved' },
+      { title: 'Bakery', status: 'saved' },
+      { title: 'Shop', status: 'saved' },
     ]);
   });
 });

@@ -2,15 +2,9 @@ import { limits } from '../core/limits';
 import type { OperationError, OperationResult } from '../core/operation';
 import type { SkillsMap } from '../core/schema';
 import { measureSkillsMap } from '../core/skills-map-file';
+import type { DocumentStatus } from '../platform/autosave-store';
 import { getCurrentTime } from './current-time';
 import { hasSameContent } from './document-comparison';
-
-/**
- * - `new`: made in the app and not changed, so there is nothing to lose.
- * - `saved`: the user has this version in a file.
- * - `unsaved`: there is work that is not in a file.
- */
-export type DocumentStatus = 'new' | 'saved' | 'unsaved';
 
 /** `replaced`: another document is open. `changed`: anything else, also when only the status changed. */
 export type DocumentChange = 'replaced' | 'changed';

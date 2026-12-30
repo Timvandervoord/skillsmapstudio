@@ -470,7 +470,7 @@ test.describe('when the browser kept something unreadable', () => {
   test('lets the user save the text, and only then start over', async ({ page }) => {
     await downloadRoute.prepare(page);
     await page.goto('./');
-    await replaceAutosave(page, { text: broken, inFile: false });
+    await replaceAutosave(page, { text: broken, status: 'unsaved' });
     await page.reload();
 
     await expect(question(page)).toBeVisible();
@@ -490,7 +490,7 @@ test.describe('when the browser kept something unreadable', () => {
     await expect(question(page)).toContainText('It is not certain that this works');
     await expect(question(page)).toContainText('The content was saved as a file');
     await expectAccessible(page);
-    expect(await readAutosave(page)).toEqual({ text: broken, inFile: false });
+    expect(await readAutosave(page)).toEqual({ text: broken, status: 'unsaved' });
 
     await page.keyboard.press('Enter');
     await expect(question(page)).toBeHidden();
@@ -503,7 +503,7 @@ test.describe('when the browser kept something unreadable', () => {
   test('keeps the text when saving it fails', async ({ page }) => {
     await pickerRoute.prepare(page);
     await page.goto('./');
-    await replaceAutosave(page, { text: broken, inFile: false });
+    await replaceAutosave(page, { text: broken, status: 'unsaved' });
     await page.reload();
     await page.evaluate(() => Object.assign(window.fakePickers, { write: 'break' }));
     await button(page, 'Save the content').click();
@@ -516,7 +516,7 @@ test.describe('when the browser kept something unreadable', () => {
     await title(page).fill('Something else');
     await page.reload();
     await expect(question(page)).toBeVisible();
-    expect(await readAutosave(page)).toEqual({ text: broken, inFile: false });
+    expect(await readAutosave(page)).toEqual({ text: broken, status: 'unsaved' });
   });
 
   test('starts over when there is no text at all', async ({ page }) => {

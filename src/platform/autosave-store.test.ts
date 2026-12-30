@@ -2,11 +2,11 @@ import 'fake-indexeddb/auto';
 import { IDBFactory, IDBObjectStore, IDBTransaction } from 'fake-indexeddb';
 import { openDB } from 'idb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createAutosaveStore } from './autosave-store';
+import { type AutosavedDocument, createAutosaveStore } from './autosave-store';
 
 const databaseName = 'skillsmapstudio';
-const first = { text: 'first', inFile: false };
-const second = { text: 'second', inFile: true };
+const first: AutosavedDocument = { text: 'first', status: 'unsaved' };
+const second: AutosavedDocument = { text: 'second', status: 'saved' };
 
 beforeEach(() => {
   vi.stubGlobal('indexedDB', new IDBFactory());
@@ -31,6 +31,12 @@ describe('with storage', () => {
     expect(await createAutosaveStore().load()).toEqual({ ok: true, document: second });
   });
 
+  it.each(['new', 'saved', 'unsaved'] as const)('keeps the status %s', async (status) => {
+    await createAutosaveStore().save({ text: 'text', status });
+    const document = { text: 'text', status };
+    expect(await createAutosaveStore().load()).toEqual({ ok: true, document });
+  });
+
   it('forgets the document', async () => {
     const store = createAutosaveStore();
     await store.save(first);
@@ -43,7 +49,9 @@ describe('with storage', () => {
     await Promise.all([
       store.save(second),
       store.clear(),
-      ...Array.from({ length: 20 }, (_, index) => store.save({ text: `${index}`, inFile: false })),
+      ...Array.from({ length: 20 }, (_, index) =>
+        store.save({ text: `${index}`, status: 'unsaved' }),
+      ),
       store.save(first),
     ]);
     expect(await store.load()).toEqual({ ok: true, document: first });
@@ -130,9 +138,10 @@ describe('with content that this app does not know', () => {
     [null, undefined],
     ['text', undefined],
     [{}, undefined],
-    [{ text: 1, inFile: true }, undefined],
+    [{ text: 1, status: 'saved' }, undefined],
     [{ text: 'text' }, 'text'],
-    [{ text: 'text', inFile: 'yes' }, 'text'],
+    [{ text: 'text', status: 'other' }, 'text'],
+    [{ text: 'text', status: true }, 'text'],
   ])('reports %j, with the text if there is one, and keeps it', async (value, text) => {
     await createAutosaveStore().save(first);
     const database = await openDB(databaseName);
@@ -206,7 +215,7 @@ describe('when the browser does not answer', () => {
     })();
 
     let result: unknown;
-    const slow = store.save({ text: 'slow', inFile: false }).then((value) => (result = value));
+    const slow = store.save({ text: 'slow', status: 'unsaved' }).then((value) => (result = value));
     await vi.advanceTimersByTimeAsync(29_000);
     expect(result).toBeUndefined();
     await vi.advanceTimersByTimeAsync(1_000);

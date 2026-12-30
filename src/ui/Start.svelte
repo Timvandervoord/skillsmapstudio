@@ -8,9 +8,10 @@
     hasAutosave: boolean;
     oncreate: () => void;
     onopen: () => void;
+    onexample: () => void;
   }
 
-  let { hasAutosave, oncreate, onopen }: Props = $props();
+  let { hasAutosave, oncreate, onopen, onexample }: Props = $props();
 
   const texts = $derived(getTexts().start);
 </script>
@@ -28,7 +29,7 @@
     <button class="button" type="button" onclick={onopen}>
       <Icon name="folder2-open" />{texts.openFile}
     </button>
-    <button class="button" type="button" disabled>
+    <button class="button" type="button" onclick={onexample}>
       <Icon name="easel" />{texts.example}
     </button>
   </div>

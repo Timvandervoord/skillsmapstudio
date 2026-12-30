@@ -1,6 +1,5 @@
 import { untrack } from 'svelte';
 import { createFileName } from '../core/file-name';
-import type { SkillsMap } from '../core/schema';
 import { parseSkillsMap, serialiseSkillsMap } from '../core/skills-map-file';
 import type { AutosavedDocument, AutosaveStore } from '../platform/autosave-store';
 import type { FileStore, SaveErrorCode } from '../platform/file-store';
@@ -110,7 +109,7 @@ export class Session {
     return result.error === 'unreadable' && this.#rescue(result.text);
   }
 
-  async #openAutosave({ text, inFile }: AutosavedDocument): Promise<boolean> {
+  async #openAutosave({ text, status }: AutosavedDocument): Promise<boolean> {
     const result = parseSkillsMap(text);
     if (!result.ok) return this.#rescue(text);
     const { map, warnings } = result;
@@ -123,8 +122,7 @@ export class Session {
       }));
       if (choice === 'cancel') return this.#rescue(text);
     }
-    if (inFile) this.document.replace(map, 'saved');
-    else this.document.replace(map, isUntouched(map) ? 'new' : 'unsaved');
+    this.document.replace(map, status);
     return true;
   }
 
@@ -164,13 +162,6 @@ export class Session {
 
   #createAutosave(): AutosavedDocument | undefined {
     const { map, status } = this.document;
-    return map && { text: serialiseSkillsMap(map), inFile: status === 'saved' };
+    return map && status && { text: serialiseSkillsMap(map), status };
   }
-}
-
-/** Recognises a new mapping from an earlier visit, in which there is no work to lose. */
-function isUntouched(map: SkillsMap): boolean {
-  const { title, description, skills, roles, createdAt, updatedAt } = map;
-  const isEmpty = title === '' && description === '' && skills.length === 0 && roles.length === 0;
-  return isEmpty && createdAt === updatedAt;
 }

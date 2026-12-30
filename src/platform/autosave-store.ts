@@ -1,11 +1,19 @@
 import { type DBSchema, type IDBPDatabase, type IDBPObjectStore, openDB } from 'idb';
 
+const documentStatuses = ['new', 'saved', 'unsaved'] as const;
+
+/**
+ * - `new`: made in the app and not changed, so there is nothing to lose.
+ * - `saved`: the user has this version in a file.
+ * - `unsaved`: there is work that is not in a file.
+ */
+export type DocumentStatus = (typeof documentStatuses)[number];
+
 /** The document that the browser keeps between visits. */
 export interface AutosavedDocument {
   /** As `serialiseSkillsMap` gives. Not checked: read it with `parseSkillsMap`. */
   text: string;
-  /** Whether the user also has this version in a file. */
-  inFile: boolean;
+  status: DocumentStatus;
 }
 
 /** `unavailable`: the browser blocks the storage or does not answer, or a newer app changed it. */
@@ -126,7 +134,7 @@ export function createAutosaveStore(): AutosaveStore {
       if (document === undefined || isAutosavedDocument(document)) return { ok: true, document };
       return { ok: false, error: 'unreadable', text: findText(document) };
     },
-    save: ({ text, inFile }) => change(async (documents) => documents.put({ text, inFile }, key)),
+    save: ({ text, status }) => change(async (documents) => documents.put({ text, status }, key)),
     clear: () => change(async (documents) => documents.delete(key)),
   };
 }
@@ -165,7 +173,7 @@ function isAutosavedDocument(value: unknown): value is AutosavedDocument {
     value !== null &&
     'text' in value &&
     typeof value.text === 'string' &&
-    'inFile' in value &&
-    typeof value.inFile === 'boolean'
+    'status' in value &&
+    documentStatuses.some((status) => status === value.status)
   );
 }

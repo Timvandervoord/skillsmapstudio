@@ -183,6 +183,54 @@ describe('opening', () => {
   });
 });
 
+describe('opening the example', () => {
+  const example = { ...bakery, createdAt: '2020-01-01T00:00:00.000Z' };
+
+  function useExample(text: string): void {
+    actions = new FileActions(document, files, conversation, () => ({
+      ...testTexts,
+      example: text,
+    }));
+  }
+
+  it('starts with a copy of its own, without work to lose', async () => {
+    useExample(serialiseSkillsMap(example));
+    const before = new Date().toISOString();
+    await actions.openExample();
+    const { map } = document;
+    expect(snapshot()).toMatchObject({ status: 'new', canUndo: false, canRedo: false });
+    expect(map?.title).toBe('Bakery');
+    expect(map?.skills.map(({ name }) => name)).toEqual(bakery.skills.map(({ name }) => name));
+    expect(map?.id).not.toBe(bakery.id);
+    expect(map?.skills[0]?.id).not.toBe(bakery.skills[0]?.id);
+    expect(map && map.createdAt >= before).toBe(true);
+    expect(map?.updatedAt).toBe(map?.createdAt);
+
+    await actions.openExample();
+    expect(document.map?.id).not.toBe(map?.id);
+  });
+
+  it('does not write to the file of the previous document', async () => {
+    const target = await openAndEdit();
+    document.undo();
+    await actions.openExample();
+    await actions.save();
+    expect(target.write).not.toHaveBeenCalled();
+    expect(files.save).toHaveBeenCalledOnce();
+  });
+
+  it('is a mistake in the app when the example is not valid, and changes nothing', async () => {
+    const target = await openAndEdit();
+    const before = snapshot();
+    useExample('{}');
+    await expect(actions.openExample()).rejects.toThrow('wrong-format');
+    expect(snapshot()).toEqual(before);
+    expect([conversation.question, conversation.notice]).toEqual([undefined, undefined]);
+    expect(conversation.isBusy).toBe(false);
+    expect(target.write).not.toHaveBeenCalled();
+  });
+});
+
 describe('saving', () => {
   it('asks for a place the first time, and then writes to the same file', async () => {
     const target = createFakeTarget();
@@ -354,7 +402,7 @@ describe('copying', () => {
 });
 
 describe('with unsaved work', () => {
-  const replacing = ['create', 'open', 'copy'] as const;
+  const replacing = ['create', 'open', 'openExample', 'copy'] as const;
 
   beforeEach(() => {
     files.open.mockResolvedValue({ status: 'done', text: otherText, target: undefined });
@@ -374,6 +422,7 @@ describe('with unsaved work', () => {
   it.each([
     ['create', 'replace'],
     ['open', 'replace'],
+    ['openExample', 'replace'],
     ['copy', 'copy'],
   ] as const)('%s tells that the next step is to %s', async (name, nextStep) => {
     await openAndEdit();
@@ -391,7 +440,7 @@ describe('with unsaved work', () => {
     (await findQuestion(conversation, 'unsaved-work')).answer('discard');
     await action;
     expect(document.map?.title).toBe(
-      { create: '', open: 'Library', copy: 'Copy of Changed' }[name],
+      { create: '', open: 'Library', openExample: 'Bakery', copy: 'Copy of Changed' }[name],
     );
     expect(document.map).not.toBe(map);
     expect(target.write).not.toHaveBeenCalled();

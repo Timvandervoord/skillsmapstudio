@@ -43,7 +43,7 @@
       printPage,
       claimTabSlot,
     },
-    () => createDocumentTexts(getTexts()),
+    () => createDocumentTexts(languageSetting.current),
   );
   void session.start();
   $effect(() => watchPage(session));
@@ -90,7 +90,9 @@
   }
 
   function showSection(): void {
+    const previous = section;
     hash = location.hash;
+    if (section !== previous) scrollTo(0, 0);
     printing.forget();
     uncoverSheet();
   }
@@ -167,6 +169,7 @@
       hasAutosave={!session.autosave.problem}
       oncreate={() => leaveStart(session.actions.create())}
       onopen={() => leaveStart(session.actions.open())}
+      onexample={() => leaveStart(session.actions.openExample())}
     />
   {:else}
     <main class="loading">{getTexts().start.loading}</main>

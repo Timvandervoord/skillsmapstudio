@@ -8,6 +8,7 @@ The app runs entirely in the browser. There is no server, there are no accounts 
 
 SkillsMapStudio is in development. What you can do now, in Dutch or English:
 
+- open an example mapping, about roles in lifelong learning, to explore the app
 - start a mapping and give it a title and a description
 - add, rename, reorder and remove skills
 - open the specification of a skill, to read it or to edit its description and learning outcomes
@@ -25,7 +26,7 @@ SkillsMapStudio is in development. What you can do now, in Dutch or English:
 
 What does not work yet:
 
-- the example and the manual: the buttons **View the example**, **Example**, **Manual** and **Help** are visible but disabled
+- the manual: the buttons **Manual** and **Help** are visible but disabled
 
 ## Reading the skills profile and the gap analysis
 
@@ -100,6 +101,7 @@ src/platform/   access to the browser: files, images, printing, storage and the 
 src/state/      the open mapping, undo and redo, saving and opening, choices for the results, reports
 src/ui/         Svelte components
 src/i18n/       texts in Dutch and English
+src/examples/   the example mapping in Dutch and English, only used by ui
 scripts/        build plugin and repository checks
 tests/e2e/      end-to-end tests; unit tests sit next to the code as *.test.ts
 ```

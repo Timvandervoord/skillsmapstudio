@@ -17,8 +17,10 @@ export interface DocumentTexts {
   rescueFileName: string;
   /** For a new mapping, from low to high. */
   levels: readonly LevelTexts[];
-  /** Never gives an empty text: a mapping without any text counts as new after another visit. */
+  /** For a copy of a document with this title, which can be empty. */
   createCopyTitle: (title: string) => string;
+  /** The text of a file with an example, which has to be valid. */
+  example: string;
 }
 
 /**
@@ -103,6 +105,24 @@ export class FileActions {
       // version, and writing it to that file would destroy the newer work.
       this.#document.replace(map, this.#hasWritten ? 'unsaved' : 'saved');
       this.#target = this.#hasWritten ? undefined : file.target;
+    });
+  }
+
+  /**
+   * Opens the example, which the user can change like any other mapping.
+   *
+   * @throws when the example is not valid, before anything changes
+   */
+  openExample(): Promise<void> {
+    return this.#run(async () => {
+      const result = parseSkillsMap(this.#getTexts().example);
+      if (!result.ok) throw new Error(`The example is not valid: ${result.error.code}`);
+      if (!(await this.#canReplace('replace'))) return;
+      // With new ids, because everybody starts with the same file.
+      const { title } = result.map;
+      const map = copySkillsMap(result.map, { title, now: getCurrentTime(), createId });
+      this.#document.replace(map, 'new');
+      this.#target = undefined;
     });
   }
 

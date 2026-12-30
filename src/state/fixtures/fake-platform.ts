@@ -1,4 +1,6 @@
 import { vi } from 'vitest';
+import { bakery } from '../../core/fixtures/bakery';
+import { serialiseSkillsMap } from '../../core/skills-map-file';
 import type { AutosaveStore } from '../../platform/autosave-store';
 import type { FileStore, FileTarget } from '../../platform/file-store';
 import type { ImageStore } from '../../platform/image-store';
@@ -33,6 +35,7 @@ export const testTexts: DocumentTexts = {
   rescueFileName: 'rescued',
   levels: [{ name: 'Low' }, { name: 'High', taskDescription: 'Hard' }],
   createCopyTitle: (title) => `Copy of ${title}`,
+  example: serialiseSkillsMap(bakery),
 };
 
 /** Gives an answer that the test decides on later. */

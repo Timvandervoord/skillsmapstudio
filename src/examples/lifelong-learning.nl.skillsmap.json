@@ -1,0 +1,1895 @@
+{
+  "format": "skills-map",
+  "formatVersion": {
+    "major": 1,
+    "minor": 0
+  },
+  "id": "33bf5b11-3ffe-4a6e-a358-690b29bcec59",
+  "title": "Voorbeeld: rollen in leven lang ontwikkelen",
+  "description": "Dit is een voorbeeld om de app mee te verkennen. Het gaat over rollen rond leven lang ontwikkelen (LLO). De gewenste niveaus komen uit een bestaande skillsmapping. De huidige niveaus van de projectleider en de docent zijn verzonnen. De andere rollen hebben nog geen huidige niveaus. De niveaus van de leeruitkomsten zijn een voorbeeldverdeling, en enkele leeruitkomsten hebben geen niveau.",
+  "createdAt": "2026-12-30T12:00:00.000Z",
+  "updatedAt": "2026-12-30T12:00:00.000Z",
+  "levels": [
+    {
+      "id": "7d662265-0e13-43a7-ad34-44144fd9810f",
+      "name": "Geen",
+      "taskDescription": "",
+      "personDescription": ""
+    },
+    {
+      "id": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+      "name": "Basiskennis",
+      "taskDescription": "Eenvoud, routine, herhaling",
+      "personDescription": "Gesprekspartner, geïnteresseerde, leerling"
+    },
+    {
+      "id": "337d687c-ce45-4550-ae9b-dc9f702415df",
+      "name": "Basisvaardig",
+      "taskDescription": "Routine, juiste standaarden en werkwijzen toepassen",
+      "personDescription": "Beginnend professional, vakman, werkt onder begeleiding"
+    },
+    {
+      "id": "1f409c85-6729-447c-9a14-8b57441d4683",
+      "name": "Competent",
+      "taskDescription": "Minder routine, ervaring vereist, probleemanalyse en oplossing",
+      "personDescription": "Ervaren professional, vakman, werkt zelfstandig, vakbekwaam"
+    },
+    {
+      "id": "b371af92-344a-4cb0-8514-52350769d6f2",
+      "name": "Ervaren",
+      "taskDescription": "Complex, niet standaard, vereist inzicht, ervaring en afwegingsvaardigheden",
+      "personDescription": "Koploper, beoordelaar, meesterschap, servicespecialist"
+    },
+    {
+      "id": "15a6c07e-1f48-4651-8386-76862c285979",
+      "name": "Expert",
+      "taskDescription": "Integratie van kennis en vaardigheden uit meerdere domeinen, innovatief, nieuwe oplossingen",
+      "personDescription": "Expert, vernieuwer, instructeur"
+    }
+  ],
+  "skills": [
+    {
+      "id": "62fc5ae4-d72e-4cd5-9b24-afdd9064e894",
+      "name": "Werken in LLO-ecosysteem",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "c5f46af8-bb3c-439e-9a45-5abf2e7062c8",
+          "title": "Reflecteert op eigen rol in het ecosysteem",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "6b2d0ce2-49da-4a48-a9e1-2187e72d04fc",
+              "type": "responsibility",
+              "verb": "Reflecteert",
+              "object": "op de eigen rol, motivatie en ambitie",
+              "preposition": "binnen",
+              "context": "het skills- en LLO-ecosysteem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "495a02af-9baa-4ca1-ab20-3b22da245e17",
+              "type": "skill",
+              "verb": "Duiden",
+              "object": "van de eigen toegevoegde waarde in het skills- en LLO-ecosysteem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "63486fc4-6663-49ca-98e3-0b241a00f6eb",
+              "type": "knowledge",
+              "verb": "",
+              "object": "betekenis van het regionale LLO-ecosysteem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0146d520-1555-4527-9bdc-d2ee245c3b12",
+          "title": "Legt vraaggedreven ontwikkelen uit",
+          "levelId": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "rows": [
+            {
+              "id": "01832074-ff23-4126-9c13-6f73213b592b",
+              "type": "responsibility",
+              "verb": "Legt",
+              "object": "vraaggedreven ontwikkelen en het verschil met aanbodgestuurd werken",
+              "preposition": "aan",
+              "context": "betrokkenen in het LLO-ecosysteem",
+              "verbParticle": "uit",
+              "requirement": ""
+            },
+            {
+              "id": "027c3586-602d-4ec0-96ef-d91214418326",
+              "type": "skill",
+              "verb": "Vergelijken",
+              "object": "van vraaggedreven en aanbodgestuurd werken",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "df68c455-8f54-44cd-8230-874998b3c440",
+              "type": "knowledge",
+              "verb": "",
+              "object": "kenmerken van vraaggedreven ontwikkelen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "a4b68c13-da0a-4d57-bcb1-c4427516404e",
+          "title": "Duidt rollen en samenwerking",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "0b928119-fdd9-46b9-bc29-136ec256a70b",
+              "type": "responsibility",
+              "verb": "Duidt",
+              "object": "rollen en randvoorwaarden",
+              "preposition": "binnen",
+              "context": "het regionale LLO-ecosysteem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0cd3998a-90da-44dc-93cd-7dea8a21ede0",
+              "type": "skill",
+              "verb": "Duiden",
+              "object": "van rollen (makelaar, aanbieder, maatwerker)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b72f0167-2a92-426b-b2d1-8e67b48fe2ef",
+              "type": "skill",
+              "verb": "Benoemen",
+              "object": "randvoorwaarden voor effectieve publiek-private samenwerking",
+              "preposition": "in",
+              "context": "regionale LLO-ecosystemen",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "8a0c52e1-5478-4ce2-8223-99266489ac58",
+              "type": "knowledge",
+              "verb": "",
+              "object": "randvoorwaarden voor effectieve publiek-private samenwerking",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6e103067-bb36-4d65-a3b9-4cb8afd448ee",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principes van regionale samenwerking",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "cbf855a8-18fd-40a2-8565-6d704e73e5cb",
+          "title": "Houdt rekening met randvoorwaarden",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "bce49622-f95d-433c-82ac-ab823aae541b",
+              "type": "responsibility",
+              "verb": "Houdt rekening met",
+              "object": "randvoorwaarden voor samenwerking",
+              "preposition": "bij",
+              "context": "ontwikkeling van LLO-trajecten",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "7c10a28f-6faf-444c-bc1a-7b9db3f48947",
+              "type": "skill",
+              "verb": "Afstemmen",
+              "object": "met partners in het LLO-ecosysteem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6a6cbaf7-9c3c-4842-a3f7-3ff3b8650818",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van vertrouwen en timing",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b642ae78-23cf-406b-9047-630e8412219a",
+      "name": "Vraagarticulatie",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "6468ae3b-7a6c-4a8d-814f-ebe24f65e533",
+          "title": "Haalt signalen op bij bedrijven",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "4b80da65-759a-4b84-8493-c609540aff6a",
+              "type": "responsibility",
+              "verb": "Haalt",
+              "object": "signalen",
+              "preposition": "bij",
+              "context": "bedrijven en stakeholders",
+              "verbParticle": "op",
+              "requirement": ""
+            },
+            {
+              "id": "a479b076-cd46-4313-9a65-8cb293664925",
+              "type": "skill",
+              "verb": "Ophalen",
+              "object": "van signalen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "40e82538-9521-443e-82ae-56e7d08da68a",
+              "type": "skill",
+              "verb": "Voeren",
+              "object": "van gesprekken met bedrijven en medewerkers op de werkvloer",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "77b248ef-637f-4505-bde1-f6cc8d761046",
+              "type": "knowledge",
+              "verb": "",
+              "object": "gestructureerde werkwijzen voor het ophalen van signalen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "49d62830-69de-4c53-96e2-1f51700fb4fa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van vertrouwen, timing en relatieopbouw",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "af9273aa-8a0c-4c50-9959-01fac583a99d",
+          "title": "Identificeert ambities en uitdagingen",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "fd2c5a4f-f894-4697-944e-efc0103d7b0c",
+              "type": "responsibility",
+              "verb": "Identificeert",
+              "object": "concrete ambities en uitdagingen",
+              "preposition": "bij",
+              "context": "bedrijven",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "63f99250-9409-47c0-86f1-24a75be264cd",
+              "type": "skill",
+              "verb": "Toepassen",
+              "object": "van zeilbootcanvas",
+              "preposition": "bij",
+              "context": "gesprekken op de werkvloer",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "26064a1b-efa6-4337-8f96-cdaf748dd8e5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "kenmerken van ambities en uitdagingen van bedrijven",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "1a3a89ec-0e8a-4557-ae01-a6dc32cde6f1",
+          "title": "Analyseert en positioneert LLO-vraagstukken met tools",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "dd250089-cfca-4e29-bb78-4e969fc62325",
+              "type": "responsibility",
+              "verb": "Analyseert",
+              "object": "LLO-vraagstukken",
+              "preposition": "met",
+              "context": "canvas-methodieken",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "d4c2a7e8-1c76-4f3b-829b-d08412236538",
+              "type": "skill",
+              "verb": "Toepassen",
+              "object": "van zeilboot-, ecosysteem- en metrolijncanvas",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e62e4a2d-b9bf-4dd4-aa93-c5826f78a3a4",
+              "type": "skill",
+              "verb": "Analyseren",
+              "object": "met zeilboot-, ecosysteem- en metrolijncanvas",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "73c4c0a6-b4a4-4ea6-9b33-b7a2dc1f860c",
+              "type": "knowledge",
+              "verb": "",
+              "object": "functie van zeilboot-, ecosysteem- en metrolijncanvas",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "661b13f2-56ad-4630-9e24-0dc2f3ea2294",
+              "type": "knowledge",
+              "verb": "",
+              "object": "structuur van canvas-tools voor analyse en positionering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "67f4d041-9761-4ca3-8a95-1eb5a6571a1b",
+          "title": "Valideert de opgehaalde ontwikkelvragen",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "6189f62b-3a4d-4d4e-ab42-e0d23f2fef05",
+              "type": "responsibility",
+              "verb": "Valideert",
+              "object": "de opgehaalde ontwikkelvragen",
+              "preposition": "bij",
+              "context": "bedrijven",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "3cf95848-085f-4945-9fa7-7a118360cbc4",
+              "type": "skill",
+              "verb": "Onderscheid maken",
+              "object": "tussen individuele en bedrijfsontwikkelvraagstukken",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b7c9e87e-cb67-45c4-b9c1-1f2abd48ef7c",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van vertrouwen, timing en relatieopbouw",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "67e520c4-f800-4061-88d5-6f1a1f74c3ae",
+              "type": "knowledge",
+              "verb": "",
+              "object": "criteria voor een gedragen ontwikkelvraag",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "36fcbe30-01dc-43bb-8971-32907be050c2",
+      "name": "Waardepropositie samenstellen",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "bd073925-7ae2-48c7-a0a3-beacf3f94154",
+          "title": "Ontwerpt LLO-waardepropositie passend bij ambities",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "6dfd8b35-6a32-4363-ae32-07ae466b6a22",
+              "type": "responsibility",
+              "verb": "Ontwerpt",
+              "object": "een waardepropositie die aansluit bij ambities",
+              "preposition": "van",
+              "context": "bedrijven of individuen",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "926117a2-edd9-4ce3-bcfc-fb123b81baf0",
+              "type": "skill",
+              "verb": "Ontwerpen",
+              "object": "van een waardepropositie",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "4204d0d6-c4f5-4905-b54f-a815410768a9",
+              "type": "knowledge",
+              "verb": "",
+              "object": "bijdrage van waardeproposities aan draagvlak en impact",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "1278be11-c49b-42ce-8c08-e9d99dd5363a",
+          "title": "Bepaalt doelgroepen en leerstijlen voor de LLO interventie(s)",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "6e373a98-12de-495b-b7e6-0fdc21ed3178",
+              "type": "responsibility",
+              "verb": "Bepaalt",
+              "object": "doelgroepen en leerstijlen",
+              "preposition": "voor",
+              "context": "het ontwerp van het ontwikkelpad",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2f6e7548-d4fe-4e99-979e-65a8317f83f2",
+              "type": "skill",
+              "verb": "Koppelen",
+              "object": "van ontwikkeldoelen aan gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2132b9df-8eba-4251-be1f-2da11f634159",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen doelgroep, leerstijl en gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "615a9660-23ab-4436-b55c-847a16ef0019",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principes van doelgroepgericht ontwerpen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "5b729c49-9051-426f-b506-59c7fcaa1ebc",
+          "title": "Gebruikt persona’s en empathy maps",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "d151e18d-418e-4a3e-a32f-518d17eaf3d6",
+              "type": "responsibility",
+              "verb": "Gebruikt",
+              "object": "persona’s en empathy maps",
+              "preposition": "voor",
+              "context": "afstemming van leerpaden op de doelgroep",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2325d558-b1b5-4d69-be87-d758aa583b4b",
+              "type": "skill",
+              "verb": "Gebruiken",
+              "object": "van persona’s en empathy maps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "738ba0a6-44a6-4e59-9920-83995abc1f99",
+              "type": "knowledge",
+              "verb": "",
+              "object": "doel en toepassing van persona’s en empathy maps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "381f956c-d26c-404b-ac8a-3aaa5a49ff18",
+          "title": "Versterkt draagvlak en impact voor de LLO-interventie",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "717d8168-f14e-4617-8ea9-94f1677482dd",
+              "type": "responsibility",
+              "verb": "Versterkt",
+              "object": "draagvlak en impact van het ontwikkelpad",
+              "preposition": "met",
+              "context": "een passende waardepropositie",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c43faa45-452a-4742-a634-33999d2d7476",
+              "type": "skill",
+              "verb": "Koppelen",
+              "object": "van ontwikkeldoelen aan gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c8dc0643-9272-4482-8c60-b5ea2a002a0b",
+              "type": "knowledge",
+              "verb": "",
+              "object": "bijdrage van waardeproposities aan impact door gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e7fd795d-99e8-4903-9aba-49d50e7c50cd",
+      "name": "Skills Intelligence",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "6d3c6b8c-2d85-4b5b-bea3-e65a8621b115",
+          "title": "Analyseert skillsgaps voor doelgroepen",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "b9c881ef-f746-4f58-899b-2396a3036194",
+              "type": "responsibility",
+              "verb": "Analyseert",
+              "object": "skillsgaps",
+              "preposition": "voor",
+              "context": "doelgroepen en persona’s op basis van beoogde ontwikkeling of transitie",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "67a1436a-13e4-4845-bfe3-40b226171e5b",
+              "type": "skill",
+              "verb": "Analyseren",
+              "object": "van skillsgaps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "51ccf548-5435-4937-936c-24a288a1c1d8",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principe van skills-based leren (praktijkgericht, zichtbaar, toepasbaar)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "acca05ed-dc72-4760-8b3c-5d82bdc2e108",
+          "title": "Past skillsframeworks toe in ontwerp",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "03a98388-f315-4b52-bd85-9d697834b10f",
+              "type": "responsibility",
+              "verb": "Past",
+              "object": "skillsframeworks (EQF, ESCO, sectorale kaders)",
+              "preposition": "in",
+              "context": "het ontwerp van LLO-trajecten",
+              "verbParticle": "toe",
+              "requirement": ""
+            },
+            {
+              "id": "ca563b9e-24bf-44ec-b8cd-bd4144a661c5",
+              "type": "skill",
+              "verb": "Toepassen",
+              "object": "van skillsframeworks",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0030c7f3-8ea7-4148-acc0-302c4f8d5335",
+              "type": "knowledge",
+              "verb": "",
+              "object": "rol van skillsframeworks in het ontwerp",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "b9bd24ea-6a91-4064-bc9b-004eb6f1ab48",
+          "title": "Onderbouwt ontwerpkeuzes vanuit de skillgapanalyse",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "38038fbf-50fd-4206-8952-4fb9cf5a7850",
+              "type": "responsibility",
+              "verb": "Onderbouwt",
+              "object": "met de skillgapanalyse keuzes",
+              "preposition": "in",
+              "context": "het ontwerp van LLO-trajecten",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "47aa9d9e-1340-4135-80ad-1ae367fb81a5",
+              "type": "skill",
+              "verb": "Analyseren",
+              "object": "van ontwikkelbehoefte",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5cfa07a3-da25-41bd-a262-04875a1bd1a6",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen skills en transitie",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9e79c72a-2147-46dc-807e-3f4d020d523b",
+      "name": "Leeruitkomsten opstellen",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "0e117743-3c93-4419-9867-eeb3db5a76da",
+          "title": "Formuleert taakgerichte leeruitkomsten",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "48f91bef-c40e-412d-938b-0c7a74789636",
+              "type": "responsibility",
+              "verb": "Formuleert",
+              "object": "taakgerichte leeruitkomsten",
+              "preposition": "voor",
+              "context": "verantwoordelijkheden, vaardigheden en benodigde kennis",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5919430b-fbdb-423a-bf16-2aa1f79fde1c",
+              "type": "skill",
+              "verb": "Formuleren",
+              "object": "van taakgerichte leeruitkomsten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a3b259c1-3ac8-4c9d-b6a1-ccd64e3e4c79",
+              "type": "knowledge",
+              "verb": "",
+              "object": "opbouw van leeruitkomsten in verantwoordelijkheid, vaardigheden en kennis",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0d9fd648-4473-4a67-8c02-843df87e6fdb",
+          "title": "Koppelt leeruitkomsten aan skillsframeworks",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "c6deec8a-5426-42a1-8c92-5b46c968478a",
+              "type": "responsibility",
+              "verb": "Maakt",
+              "object": "de koppeling",
+              "preposition": "met",
+              "context": "skillsframeworks (EQF, ESCO, sectorale kaders)",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "843bb257-c936-451f-8fc6-afc6c9c68094",
+              "type": "skill",
+              "verb": "Koppelen",
+              "object": "van leeruitkomsten aan skillsframeworks",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "34a76487-1383-4b6a-90bd-df0773831f82",
+              "type": "knowledge",
+              "verb": "",
+              "object": "functie van EQF, ESCO en sectorale kaders",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "328ccf67-366f-48eb-90cf-69a3c4d957b0",
+          "title": "Benut erkenningsmogelijkheden",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "09a60be6-7b92-4e72-aabc-9cf39f1d17e0",
+              "type": "responsibility",
+              "verb": "Benut",
+              "object": "mogelijkheden voor erkenning",
+              "preposition": "bij",
+              "context": "leeruitkomsten en trajectontwerp",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "08a017ca-8112-4e40-bfb2-59184ee0b759",
+              "type": "skill",
+              "verb": "Benutten",
+              "object": "van erkende certificaten en edubadges",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "fe7275b3-2bfa-4c82-a63f-0acf91151b8f",
+              "type": "skill",
+              "verb": "Opnemen",
+              "object": "van leeruitkomsten in erkende badges en certificaten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0ef2d786-c5f4-461d-ad79-091baa7177f9",
+              "type": "knowledge",
+              "verb": "",
+              "object": "vormen van erkenning (certificaten, edubadges, open badges)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5b35c97a-a997-4189-93a1-2b7eaa62f894",
+      "name": "Toetsing en validatie",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "5a46a468-d597-431b-ae57-33bc6d59dbc4",
+          "title": "Ontwerpt evaluatie en validatie",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "a87b7a42-855f-4676-9499-c915dd9e05fe",
+              "type": "responsibility",
+              "verb": "Ontwerpt",
+              "object": "evaluatie en validatie van verworven skills",
+              "preposition": "binnen",
+              "context": "LLO-trajecten",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1a638a9f-d504-4349-b2a5-5e86e3a2bdd0",
+              "type": "skill",
+              "verb": "Evalueren",
+              "object": "van het LLO-traject",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b7590141-6100-44df-934b-d3d490a945ce",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van evaluatie, validering en vervolgstappen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "28d19ec1-39ad-4a2a-8cef-374171186a44",
+          "title": "Verwerkt validering in ontwerp en vervolg",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "81b84797-3b95-4c8e-b76e-501c3d173efd",
+              "type": "responsibility",
+              "verb": "Verwerkt",
+              "object": "evaluatie en validering van verworven skills",
+              "preposition": "in",
+              "context": "het ontwerp en vervolg van het ontwikkelpad",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "902b65b2-3af9-42c5-b818-b7e4e1f2b803",
+              "type": "skill",
+              "verb": "Verwerken",
+              "object": "van evaluatie en validatievormen in het LLO-traject",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b74f5c34-4984-4a6b-8012-ba1ff20a2dc5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "vormen van evaluatie en validatie (toetsing, praktijk-case, werkplek toepassing)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "176a2109-44ae-4458-acb1-616029970f62",
+          "title": "Valideert verworven skills",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "696ff9a8-c84d-4d89-9cce-b28568951ac6",
+              "type": "responsibility",
+              "verb": "Valideert",
+              "object": "verworven skills",
+              "preposition": "binnen",
+              "context": "LLO-trajecten",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "eaf1ba2b-f017-44eb-b8c5-ba6ed96b6ed9",
+              "type": "skill",
+              "verb": "Vaststellen",
+              "object": "van behaalde leeruitkomsten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5d364c91-6a13-46b6-a40d-bc9c08584600",
+              "type": "knowledge",
+              "verb": "",
+              "object": "vormen en niveaus van skillsvalidatie",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35",
+      "name": "Digitaal erkennen",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "fc1da45a-5113-4243-8fd7-c54189ac65ee",
+          "title": "Duidt waarde en toepassing van badges",
+          "levelId": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "rows": [
+            {
+              "id": "ce27dc4c-d40d-4eb5-a266-93e03ce4448d",
+              "type": "responsibility",
+              "verb": "Duidt",
+              "object": "context en strategische waarde van badges en digitale certificering",
+              "preposition": "voor",
+              "context": "lerenden, aanbieders en beoordelaars",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "d1088440-182e-4eae-86c0-c1979865ac0b",
+              "type": "skill",
+              "verb": "Uitleggen",
+              "object": "van strategische waarde van digitale certificering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6d86a16b-73ad-4806-a9ff-a3431622b007",
+              "type": "knowledge",
+              "verb": "",
+              "object": "context van badges en digitale certificering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "b8180e92-04cb-4b3b-9ba5-4c5cd261b4ad",
+          "title": "Onderscheidt microcredentials en open badges",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "1c50cace-c80c-4aa5-ba66-b3000def7e06",
+              "type": "responsibility",
+              "verb": "Onderscheidt",
+              "object": "microcredentials en open badges",
+              "preposition": "bij",
+              "context": "keuze voor erkenning",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "614d7169-3723-4967-868c-33c3a1d92b8f",
+              "type": "skill",
+              "verb": "Kiezen",
+              "object": "van passende vorm van erkenning",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1cb84191-cc40-47e0-b98c-d47d89d16be7",
+              "type": "knowledge",
+              "verb": "",
+              "object": "verschillen tussen microcredentials en open badges",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "cabe945e-bab6-4cd8-83a3-c81f2d342126",
+          "title": "Ontwerpt badge met bouwstenen",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "bf3f045f-e63c-4f7e-86ca-d6b6ba9edc4d",
+              "type": "responsibility",
+              "verb": "Ontwerpt",
+              "object": "een digitale badge (credential)",
+              "preposition": "met",
+              "context": "merk, context, inhoud, metadata en ontwerp",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "80ead01f-d7f0-484c-8088-95dc18a0396e",
+              "type": "skill",
+              "verb": "Ontwerpen",
+              "object": "van een badgebeschrijving",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "9b70dd9a-3071-4396-821a-d2e798a29eab",
+              "type": "knowledge",
+              "verb": "",
+              "object": "bouwstenen van een goede digitale badge (context, inhoud, metadata, ontwerp)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "ec7ce201-ee96-4097-b25f-22450dc3368a",
+          "title": "Verbindt certificering aan motivatie en loopbaan",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "bd6e43fa-58b1-4ab4-a1f0-42bcc694e864",
+              "type": "responsibility",
+              "verb": "Verbindt",
+              "object": "digitale certificering",
+              "preposition": "aan",
+              "context": "motivatie, eigenaarschap en loopbaanontwikkeling van deelnemers",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "46794593-8aaf-4533-b319-c1a7a8e2189c",
+              "type": "skill",
+              "verb": "Uitleggen",
+              "object": "van bijdrage aan eigenaarschap en loopbaanontwikkeling",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e57aa92e-e80f-4dea-9047-eb5b98b71b24",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen certificering en loopbaanontwikkeling",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2128600-cc3f-4393-be2f-352a9e5f764d",
+      "name": "Arrangeren LLO-trajecten",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "aed92a90-786e-4b0f-8df5-a444b140fbc5",
+          "title": "Inventariseert en beoordeelt bestaand aanbod",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "d06439e0-5f6f-4c20-9bf9-461cc64c3164",
+              "type": "responsibility",
+              "verb": "Inventariseert",
+              "object": "bestaande leermodules en aanbod",
+              "preposition": "voor",
+              "context": "het ontwikkelpad",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6369db8f-eb75-40d7-af79-6a70a4c76be0",
+              "type": "skill",
+              "verb": "Beoordelen",
+              "object": "van geschiktheid van leermodules en aanbod",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1a5ad7e8-8c84-4dda-a787-58b4da5646da",
+              "type": "knowledge",
+              "verb": "",
+              "object": "criteria voor geschiktheid van bestaand aanbod",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "de8d2149-314d-4724-b9e8-15160baac4cc",
+          "title": "Arrangeert een logisch leertraject",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "dd57d326-1983-40d4-a689-eafb0dfb78f1",
+              "type": "responsibility",
+              "verb": "Arrangeert",
+              "object": "een leertraject met fasering, doelgroep en vorm",
+              "preposition": "op basis van",
+              "context": "de gearticuleerde vraag",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a70a04b5-c983-4ca5-8bcf-c601b655a31a",
+              "type": "skill",
+              "verb": "Arrangeren",
+              "object": "van een leertraject op basis van de vraag",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "25f6079f-da15-444a-86a4-1cd6d3185774",
+              "type": "skill",
+              "verb": "Afstemmen",
+              "object": "van leeruitkomsten op vorm en doelgroep",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "92b280b5-b016-4985-b7f3-73a39e0302b5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van logische fasering in een leertraject",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a0fe6194-c57a-4a6e-9f68-24773226bc7b",
+              "type": "knowledge",
+              "verb": "",
+              "object": "samenhang tussen leeruitkomsten en trajectopbouw",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "6e5e1196-5381-424d-be96-ab0b94119b0d",
+          "title": "Selecteert aanbieders",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "0d201852-ca55-4740-bc5f-265364bb05d7",
+              "type": "responsibility",
+              "verb": "Selecteert",
+              "object": "aanbieders",
+              "preposition": "voor",
+              "context": "het leertraject",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "308a636c-6e62-4801-8f64-dfb8d4535fce",
+              "type": "skill",
+              "verb": "Selecteren",
+              "object": "van aanbieders",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6f8c2653-13a9-4ecf-ae46-60f786dbaa9d",
+              "type": "knowledge",
+              "verb": "",
+              "object": "rol van aanbieders in het ontwikkelpad",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7d161ea5-cd13-4148-9199-4b8e875370da",
+      "name": "Uitvoeren LLO-trajecten",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "df94fe4d-711c-44c3-acc2-cdb1e72d28bb",
+          "title": "Voert het LLO-traject uit",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "8e957725-d842-4557-9c8a-9664b537f97d",
+              "type": "responsibility",
+              "verb": "Voert",
+              "object": "het LLO-traject",
+              "preposition": "binnen",
+              "context": "het regionale LLO-ecosysteem",
+              "verbParticle": "uit",
+              "requirement": ""
+            },
+            {
+              "id": "40f6eac2-6208-48a4-9594-926df47be0db",
+              "type": "skill",
+              "verb": "Uitvoeren",
+              "object": "van LLO-trajecten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "61803045-8431-4414-b2a7-b722e99aaf21",
+              "type": "skill",
+              "verb": "Borgen",
+              "object": "afstemming van uitvoering op doelgroep en verwachtingen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2827b5e5-556c-42c9-b87f-34ef6431a25a",
+              "type": "knowledge",
+              "verb": "",
+              "object": "rollen van partners binnen het regionale LLO-ecosysteem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "fa03b92f-55ea-4f2e-b624-27012c445f58",
+          "title": "Borgt evaluatie en validering in uitvoering",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "ee8184e1-af99-4732-8377-258fe9ebb32f",
+              "type": "responsibility",
+              "verb": "Borgt",
+              "object": "evaluatie en validering van verworven skills",
+              "preposition": "tijdens",
+              "context": "het LLO-traject",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "94ba3fa2-76e6-4729-940d-a2300ad16c5d",
+              "type": "skill",
+              "verb": "Evalueren",
+              "object": "van voortgang en opbrengsten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "21c092cb-5377-41de-bd6d-9ecaec37e093",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van validering van verworven skills",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "dae857e9-7e5a-4bb9-9c5a-cb62d163f283",
+          "title": "Verankert het ontwikkelpad regionaal",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "fc2f837f-3c68-4193-9741-fa6e125572de",
+              "type": "responsibility",
+              "verb": "Verankert",
+              "object": "het ontwikkelpad",
+              "preposition": "binnen",
+              "context": "een breder regionaal LLO-ecosysteem in samenwerking met partners",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "84864f75-1a2a-40b9-86ea-b4094f232f60",
+              "type": "skill",
+              "verb": "Samenwerken",
+              "object": "met partners",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "69bf2c8f-8928-415d-9d7b-636957fd2a51",
+              "type": "knowledge",
+              "verb": "",
+              "object": "belang van regionale verankering van het ontwikkelpad",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1150b7c2-6cff-44af-b257-db96156098cb",
+      "name": "Volwassenendidactiek",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "f0309720-66ed-41f9-8cce-ccfa63c63a8b",
+          "title": "Bepaalt doelgroepen en leerstijlen",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "7830cbea-47c3-44fb-8915-ca3928e50cdc",
+              "type": "responsibility",
+              "verb": "Bepaalt",
+              "object": "doelgroepen en leerstijlen",
+              "preposition": "voor",
+              "context": "het LLO-traject",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "22d24b8b-5041-496a-af7a-8a282f4fc745",
+              "type": "skill",
+              "verb": "Bepalen",
+              "object": "van doelgroepen en leerstijlen",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1ba7ddbd-4bb1-4325-b60b-218167095bf8",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen doelgroep en leerstijl",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "7a0fb5ba-d235-4bbe-913a-2c763441d168",
+          "title": "Koppelt leerdoelen aan gedragsverandering",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "1728aed8-d0a9-4e1b-84fe-308e18712fc7",
+              "type": "responsibility",
+              "verb": "Koppelt",
+              "object": "ontwikkeldoelen",
+              "preposition": "aan",
+              "context": "gedragsverandering bij de doelgroep",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6d0648c1-9133-4da9-8094-f7138ba7bedf",
+              "type": "skill",
+              "verb": "Koppelen",
+              "object": "van ontwikkeldoelen aan gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "f70cc2c5-9151-4158-94c7-e24b8e1328af",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen leren en gedragsverandering",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "e6d1f8a6-1613-4211-a40d-567d45eaf4c1",
+          "title": "Stimuleert eigenaarschap",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "1ca2a586-e9cc-4027-83f8-241d9426e288",
+              "type": "responsibility",
+              "verb": "Stimuleert",
+              "object": "eigenaarschap bij deelnemers",
+              "preposition": "in",
+              "context": "het LLO-traject",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "8f7a7639-ad56-4480-9d5d-e4a8e806faab",
+              "type": "skill",
+              "verb": "Motiveren",
+              "object": "van deelnemers",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "60428444-d678-4bb4-875b-cd1ee0554c03",
+              "type": "knowledge",
+              "verb": "",
+              "object": "factoren die motivatie beïnvloeden",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "118ba956-3edd-4126-bca2-a4d198c8764e",
+      "name": "Loopbaanperspectief",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "04ac07e4-14ea-4484-bcdf-8c894ca6c1e6",
+          "title": "Verbindt badges aan loopbaanontwikkeling",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "13b95563-1543-42e1-a538-ba73bc544378",
+              "type": "responsibility",
+              "verb": "Verbindt",
+              "object": "digitale certificering",
+              "preposition": "aan",
+              "context": "loopbaanontwikkeling van deelnemers",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c795f260-9d61-4f39-a2b4-6ef2a861dc54",
+              "type": "skill",
+              "verb": "Uitleggen",
+              "object": "van waarde van badges",
+              "preposition": "voor",
+              "context": "loopbaanontwikkeling",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "180ba4a5-68ed-4261-a9e2-8f8109bc71fc",
+              "type": "knowledge",
+              "verb": "",
+              "object": "bijdrage van digitale certificering aan loopbaanontwikkeling",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0c67f20d-3e9c-4947-bf41-473ab65dc3ea",
+          "title": "Verbindt LLO aan loopbaanontwikkeling",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "868be625-1fda-491b-8bf7-ac24d558dd09",
+              "type": "responsibility",
+              "verb": "Verbindt",
+              "object": "het deelnemen aan LLO-trajecten aan loopbaanontwikkeling",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e6034682-a00b-4f33-99c4-3568d0e2bf26",
+              "type": "skill",
+              "verb": "Uitleggen",
+              "object": "waarde van LLO-trajecten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "92c05c1f-ed17-4b88-99fc-57ecbded09aa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relatie tussen skills en arbeidsmarktpositie",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa",
+      "name": "Financiering LLO",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "2f695064-0626-4699-b969-267882ee85ff",
+          "title": "Benoemt randvoorwaarden voor publiek-private samenwerking",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "495669fc-bb54-4df4-9b3a-5e2da7cb75f4",
+              "type": "responsibility",
+              "verb": "Benoemt",
+              "object": "randvoorwaarden voor effectieve publiek-private samenwerking",
+              "preposition": "rond",
+              "context": "LLO",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e689211f-57b3-4e01-9049-dce8a0d4cc06",
+              "type": "skill",
+              "verb": "Benoemen",
+              "object": "van randvoorwaarden voor samenwerking",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e6ef50d0-7a14-483a-a887-5c2e1ad6f2aa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "randvoorwaarden voor effectieve publiek-private samenwerking rond LLO",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0",
+      "name": "Digitale ondersteuning LLO",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "4022b715-4cd5-4011-ab66-9f3a44017aeb",
+          "title": "Gebruikt canvas-tools in LLO-ontwikkeling",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "9d6043cc-ce03-485f-8b86-8ea86dbd8f74",
+              "type": "responsibility",
+              "verb": "Gebruikt",
+              "object": "zeilboot-, ecosysteem- en metrolijncanvas",
+              "preposition": "bij",
+              "context": "analyseren, positioneren en ontwikkelen van LLO-trajecten",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "85edb94c-fa3a-47a2-923f-91f900e6960a",
+              "type": "skill",
+              "verb": "Toepassen",
+              "object": "van zeilboot-, ecosysteem- en metrolijncanvas",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1769eeb3-ec35-488b-b764-e1a35c44cfc5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "concrete tools voor analyseren, positioneren en ontwikkelen van LLO-trajecten",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "d98ab1c5-120a-4202-a48c-3bfa01aaf911",
+          "title": "Ontwerpt badgebeschrijving",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "52b2cf02-d752-47fd-8ea2-d321ed76c59d",
+              "type": "responsibility",
+              "verb": "Ontwerpt",
+              "object": "een badgebeschrijving",
+              "preposition": "voor",
+              "context": "digitale certificering",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c6e1806a-d520-4de2-8444-eb5337bf4ea0",
+              "type": "skill",
+              "verb": "Ontwerpen",
+              "object": "van een badgebeschrijving",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6eac5ccf-84b3-4b80-b021-999c81e258df",
+              "type": "knowledge",
+              "verb": "",
+              "object": "onderdelen van een badgebeschrijving (merk, context, inhoud, metadata, ontwerp)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "df7ea3ed-f216-47af-8ede-64cb032ef9db",
+      "name": "Projectleider LLO",
+      "description": "",
+      "ratings": {
+        "current": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "b642ae78-23cf-406b-9047-630e8412219a": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683"
+        },
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "b642ae78-23cf-406b-9047-630e8412219a": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    },
+    {
+      "id": "c1a364f1-98ae-4373-9643-cbb1a9d3e07c",
+      "name": "Vakspecialist / Ontwikkelaar LLO",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "631b64ae-b98f-4a9d-9830-2a52c7b92679",
+      "name": "Relatiemanager / Accountmanager LLO",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "d366938f-a827-4463-8176-9078dbcf78b1",
+      "name": "Scholingsmakelaar / Regisseur",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "b642ae78-23cf-406b-9047-630e8412219a": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    },
+    {
+      "id": "c18cf890-7fe0-43d1-8e48-add288a382a1",
+      "name": "Docent / Trainer",
+      "description": "",
+      "ratings": {
+        "current": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        },
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "241004e9-9ad4-4731-9f1e-f5a848bf0ed2",
+      "name": "Programma coördinator / Strategisch adviseur LLO",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "b371af92-344a-4cb0-8514-52350769d6f2"
+        }
+      }
+    },
+    {
+      "id": "ddafa9c9-699f-4aea-90c5-eb3455524297",
+      "name": "Doelgroep",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    }
+  ]
+}

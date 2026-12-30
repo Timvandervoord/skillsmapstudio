@@ -1,0 +1,1895 @@
+{
+  "format": "skills-map",
+  "formatVersion": {
+    "major": 1,
+    "minor": 0
+  },
+  "id": "33bf5b11-3ffe-4a6e-a358-690b29bcec59",
+  "title": "Example: roles in lifelong learning",
+  "description": "This is an example to explore the app with. It is about roles in lifelong learning. The desired levels come from an existing skills mapping. The current levels of the project manager and the teacher are made up. The other roles have no current levels yet. The levels of the learning outcomes only show one possible distribution, and some learning outcomes have no level.",
+  "createdAt": "2026-12-30T12:00:00.000Z",
+  "updatedAt": "2026-12-30T12:00:00.000Z",
+  "levels": [
+    {
+      "id": "7d662265-0e13-43a7-ad34-44144fd9810f",
+      "name": "None",
+      "taskDescription": "",
+      "personDescription": ""
+    },
+    {
+      "id": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+      "name": "Basic knowledge",
+      "taskDescription": "Simplicity, routine, repetition",
+      "personDescription": "Conversation partner, interested person, learner"
+    },
+    {
+      "id": "337d687c-ce45-4550-ae9b-dc9f702415df",
+      "name": "Basic skills",
+      "taskDescription": "Routine, applying the right standards and working methods",
+      "personDescription": "Starting professional, skilled worker, works under supervision"
+    },
+    {
+      "id": "1f409c85-6729-447c-9a14-8b57441d4683",
+      "name": "Competent",
+      "taskDescription": "Less routine, requires experience, problem analysis and solving",
+      "personDescription": "Experienced professional, skilled worker, works independently, fully qualified"
+    },
+    {
+      "id": "b371af92-344a-4cb0-8514-52350769d6f2",
+      "name": "Experienced",
+      "taskDescription": "Complex, non-standard, requires insight, experience and the ability to weigh options",
+      "personDescription": "Front runner, assessor, mastery, service specialist"
+    },
+    {
+      "id": "15a6c07e-1f48-4651-8386-76862c285979",
+      "name": "Expert",
+      "taskDescription": "Integration of knowledge and skills from multiple domains, innovative, new solutions",
+      "personDescription": "Expert, innovator, instructor"
+    }
+  ],
+  "skills": [
+    {
+      "id": "62fc5ae4-d72e-4cd5-9b24-afdd9064e894",
+      "name": "Working in the lifelong learning ecosystem",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "c5f46af8-bb3c-439e-9a45-5abf2e7062c8",
+          "title": "Reflects on their own role in the ecosystem",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "6b2d0ce2-49da-4a48-a9e1-2187e72d04fc",
+              "type": "responsibility",
+              "verb": "Reflects",
+              "object": "on their own role, motivation and ambition",
+              "preposition": "within",
+              "context": "the skills and lifelong learning ecosystem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "495a02af-9baa-4ca1-ab20-3b22da245e17",
+              "type": "skill",
+              "verb": "Interpreting",
+              "object": "their own added value in the skills and lifelong learning ecosystem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "63486fc4-6663-49ca-98e3-0b241a00f6eb",
+              "type": "knowledge",
+              "verb": "",
+              "object": "significance of the regional lifelong learning ecosystem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0146d520-1555-4527-9bdc-d2ee245c3b12",
+          "title": "Explains demand-driven development",
+          "levelId": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "rows": [
+            {
+              "id": "01832074-ff23-4126-9c13-6f73213b592b",
+              "type": "responsibility",
+              "verb": "Explains",
+              "object": "demand-driven development and how it differs from supply-driven work",
+              "preposition": "to",
+              "context": "those involved in the lifelong learning ecosystem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "027c3586-602d-4ec0-96ef-d91214418326",
+              "type": "skill",
+              "verb": "Comparing",
+              "object": "demand-driven and supply-driven work",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "df68c455-8f54-44cd-8230-874998b3c440",
+              "type": "knowledge",
+              "verb": "",
+              "object": "characteristics of demand-driven development",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "a4b68c13-da0a-4d57-bcb1-c4427516404e",
+          "title": "Interprets roles and collaboration",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "0b928119-fdd9-46b9-bc29-136ec256a70b",
+              "type": "responsibility",
+              "verb": "Interprets",
+              "object": "roles and preconditions",
+              "preposition": "within",
+              "context": "the regional lifelong learning ecosystem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0cd3998a-90da-44dc-93cd-7dea8a21ede0",
+              "type": "skill",
+              "verb": "Interpreting",
+              "object": "roles (broker, provider, designer of tailored programmes)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b72f0167-2a92-426b-b2d1-8e67b48fe2ef",
+              "type": "skill",
+              "verb": "Identifying",
+              "object": "preconditions for effective public-private partnership",
+              "preposition": "in",
+              "context": "regional lifelong learning ecosystems",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "8a0c52e1-5478-4ce2-8223-99266489ac58",
+              "type": "knowledge",
+              "verb": "",
+              "object": "preconditions for effective public-private partnership",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6e103067-bb36-4d65-a3b9-4cb8afd448ee",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principles of regional collaboration",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "cbf855a8-18fd-40a2-8565-6d704e73e5cb",
+          "title": "Takes preconditions into account",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "bce49622-f95d-433c-82ac-ab823aae541b",
+              "type": "responsibility",
+              "verb": "Takes into account",
+              "object": "preconditions for collaboration",
+              "preposition": "when",
+              "context": "developing lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "7c10a28f-6faf-444c-bc1a-7b9db3f48947",
+              "type": "skill",
+              "verb": "Coordinating",
+              "object": "with partners in the lifelong learning ecosystem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6a6cbaf7-9c3c-4842-a3f7-3ff3b8650818",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of trust and timing",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b642ae78-23cf-406b-9047-630e8412219a",
+      "name": "Demand articulation",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "6468ae3b-7a6c-4a8d-814f-ebe24f65e533",
+          "title": "Gathers signals from companies",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "4b80da65-759a-4b84-8493-c609540aff6a",
+              "type": "responsibility",
+              "verb": "Gathers",
+              "object": "signals",
+              "preposition": "from",
+              "context": "companies and stakeholders",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a479b076-cd46-4313-9a65-8cb293664925",
+              "type": "skill",
+              "verb": "Gathering",
+              "object": "signals",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "40e82538-9521-443e-82ae-56e7d08da68a",
+              "type": "skill",
+              "verb": "Holding",
+              "object": "conversations with companies and employees on the shop floor",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "77b248ef-637f-4505-bde1-f6cc8d761046",
+              "type": "knowledge",
+              "verb": "",
+              "object": "structured methods for gathering signals",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "49d62830-69de-4c53-96e2-1f51700fb4fa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of trust, timing and relationship building",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "af9273aa-8a0c-4c50-9959-01fac583a99d",
+          "title": "Identifies ambitions and challenges",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "fd2c5a4f-f894-4697-944e-efc0103d7b0c",
+              "type": "responsibility",
+              "verb": "Identifies",
+              "object": "concrete ambitions and challenges",
+              "preposition": "at",
+              "context": "companies",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "63f99250-9409-47c0-86f1-24a75be264cd",
+              "type": "skill",
+              "verb": "Applying",
+              "object": "the sailboat canvas",
+              "preposition": "in",
+              "context": "conversations on the shop floor",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "26064a1b-efa6-4337-8f96-cdaf748dd8e5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "characteristics of the ambitions and challenges of companies",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "1a3a89ec-0e8a-4557-ae01-a6dc32cde6f1",
+          "title": "Analyses and positions lifelong learning issues with tools",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "dd250089-cfca-4e29-bb78-4e969fc62325",
+              "type": "responsibility",
+              "verb": "Analyses",
+              "object": "lifelong learning issues",
+              "preposition": "with",
+              "context": "canvas methods",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "d4c2a7e8-1c76-4f3b-829b-d08412236538",
+              "type": "skill",
+              "verb": "Applying",
+              "object": "the sailboat, ecosystem and metro line canvases",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e62e4a2d-b9bf-4dd4-aa93-c5826f78a3a4",
+              "type": "skill",
+              "verb": "Analysing",
+              "object": "with the sailboat, ecosystem and metro line canvases",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "73c4c0a6-b4a4-4ea6-9b33-b7a2dc1f860c",
+              "type": "knowledge",
+              "verb": "",
+              "object": "purpose of the sailboat, ecosystem and metro line canvases",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "661b13f2-56ad-4630-9e24-0dc2f3ea2294",
+              "type": "knowledge",
+              "verb": "",
+              "object": "structure of canvas tools for analysis and positioning",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "67f4d041-9761-4ca3-8a95-1eb5a6571a1b",
+          "title": "Validates the gathered development needs",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "6189f62b-3a4d-4d4e-ab42-e0d23f2fef05",
+              "type": "responsibility",
+              "verb": "Validates",
+              "object": "the gathered development needs",
+              "preposition": "with",
+              "context": "companies",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "3cf95848-085f-4945-9fa7-7a118360cbc4",
+              "type": "skill",
+              "verb": "Distinguishing",
+              "object": "between the development needs of individuals and companies",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b7c9e87e-cb67-45c4-b9c1-1f2abd48ef7c",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of trust, timing and relationship building",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "67e520c4-f800-4061-88d5-6f1a1f74c3ae",
+              "type": "knowledge",
+              "verb": "",
+              "object": "criteria for a widely supported development need",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "36fcbe30-01dc-43bb-8971-32907be050c2",
+      "name": "Building a value proposition",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "bd073925-7ae2-48c7-a0a3-beacf3f94154",
+          "title": "Designs a lifelong learning value proposition that fits ambitions",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "6dfd8b35-6a32-4363-ae32-07ae466b6a22",
+              "type": "responsibility",
+              "verb": "Designs",
+              "object": "a value proposition that matches the ambitions",
+              "preposition": "of",
+              "context": "companies or individuals",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "926117a2-edd9-4ce3-bcfc-fb123b81baf0",
+              "type": "skill",
+              "verb": "Designing",
+              "object": "a value proposition",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "4204d0d6-c4f5-4905-b54f-a815410768a9",
+              "type": "knowledge",
+              "verb": "",
+              "object": "contribution of value propositions to support and impact",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "1278be11-c49b-42ce-8c08-e9d99dd5363a",
+          "title": "Determines target groups and learning styles for the lifelong learning intervention(s)",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "6e373a98-12de-495b-b7e6-0fdc21ed3178",
+              "type": "responsibility",
+              "verb": "Determines",
+              "object": "target groups and learning styles",
+              "preposition": "for",
+              "context": "the design of the development pathway",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2f6e7548-d4fe-4e99-979e-65a8317f83f2",
+              "type": "skill",
+              "verb": "Linking",
+              "object": "development goals to behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2132b9df-8eba-4251-be1f-2da11f634159",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between target group, learning style and behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "615a9660-23ab-4436-b55c-847a16ef0019",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principles of designing for a target group",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "5b729c49-9051-426f-b506-59c7fcaa1ebc",
+          "title": "Uses personas and empathy maps",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "d151e18d-418e-4a3e-a32f-518d17eaf3d6",
+              "type": "responsibility",
+              "verb": "Uses",
+              "object": "personas and empathy maps",
+              "preposition": "for",
+              "context": "tailoring learning pathways to the target group",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2325d558-b1b5-4d69-be87-d758aa583b4b",
+              "type": "skill",
+              "verb": "Using",
+              "object": "personas and empathy maps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "738ba0a6-44a6-4e59-9920-83995abc1f99",
+              "type": "knowledge",
+              "verb": "",
+              "object": "purpose and use of personas and empathy maps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "381f956c-d26c-404b-ac8a-3aaa5a49ff18",
+          "title": "Strengthens support and impact for the lifelong learning intervention",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "717d8168-f14e-4617-8ea9-94f1677482dd",
+              "type": "responsibility",
+              "verb": "Strengthens",
+              "object": "support for and impact of the development pathway",
+              "preposition": "with",
+              "context": "a suitable value proposition",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c43faa45-452a-4742-a634-33999d2d7476",
+              "type": "skill",
+              "verb": "Linking",
+              "object": "development goals to behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c8dc0643-9272-4482-8c60-b5ea2a002a0b",
+              "type": "knowledge",
+              "verb": "",
+              "object": "contribution of value propositions to impact through behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e7fd795d-99e8-4903-9aba-49d50e7c50cd",
+      "name": "Skills intelligence",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "6d3c6b8c-2d85-4b5b-bea3-e65a8621b115",
+          "title": "Analyses skills gaps for target groups",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "b9c881ef-f746-4f58-899b-2396a3036194",
+              "type": "responsibility",
+              "verb": "Analyses",
+              "object": "skills gaps",
+              "preposition": "for",
+              "context": "target groups and personas based on the intended development or transition",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "67a1436a-13e4-4845-bfe3-40b226171e5b",
+              "type": "skill",
+              "verb": "Analysing",
+              "object": "skills gaps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "51ccf548-5435-4937-936c-24a288a1c1d8",
+              "type": "knowledge",
+              "verb": "",
+              "object": "principle of skills-based learning (practical, visible, applicable)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "acca05ed-dc72-4760-8b3c-5d82bdc2e108",
+          "title": "Applies skills frameworks in the design",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "03a98388-f315-4b52-bd85-9d697834b10f",
+              "type": "responsibility",
+              "verb": "Applies",
+              "object": "skills frameworks (EQF, ESCO, sector frameworks)",
+              "preposition": "in",
+              "context": "the design of lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "ca563b9e-24bf-44ec-b8cd-bd4144a661c5",
+              "type": "skill",
+              "verb": "Applying",
+              "object": "skills frameworks",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0030c7f3-8ea7-4148-acc0-302c4f8d5335",
+              "type": "knowledge",
+              "verb": "",
+              "object": "role of skills frameworks in the design",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "b9bd24ea-6a91-4064-bc9b-004eb6f1ab48",
+          "title": "Substantiates design choices with the skills gap analysis",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "38038fbf-50fd-4206-8952-4fb9cf5a7850",
+              "type": "responsibility",
+              "verb": "Uses",
+              "object": "the skills gap analysis to substantiate choices",
+              "preposition": "in",
+              "context": "the design of lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "47aa9d9e-1340-4135-80ad-1ae367fb81a5",
+              "type": "skill",
+              "verb": "Analysing",
+              "object": "development needs",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5cfa07a3-da25-41bd-a262-04875a1bd1a6",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between skills and transition",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9e79c72a-2147-46dc-807e-3f4d020d523b",
+      "name": "Writing learning outcomes",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "0e117743-3c93-4419-9867-eeb3db5a76da",
+          "title": "Formulates task-oriented learning outcomes",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "48f91bef-c40e-412d-938b-0c7a74789636",
+              "type": "responsibility",
+              "verb": "Formulates",
+              "object": "task-oriented learning outcomes",
+              "preposition": "for",
+              "context": "responsibilities, skills and the knowledge required",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5919430b-fbdb-423a-bf16-2aa1f79fde1c",
+              "type": "skill",
+              "verb": "Formulating",
+              "object": "task-oriented learning outcomes",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a3b259c1-3ac8-4c9d-b6a1-ccd64e3e4c79",
+              "type": "knowledge",
+              "verb": "",
+              "object": "structure of learning outcomes: responsibility, skills and knowledge",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0d9fd648-4473-4a67-8c02-843df87e6fdb",
+          "title": "Links learning outcomes to skills frameworks",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "c6deec8a-5426-42a1-8c92-5b46c968478a",
+              "type": "responsibility",
+              "verb": "Makes",
+              "object": "the link",
+              "preposition": "with",
+              "context": "skills frameworks (EQF, ESCO, sector frameworks)",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "843bb257-c936-451f-8fc6-afc6c9c68094",
+              "type": "skill",
+              "verb": "Linking",
+              "object": "learning outcomes to skills frameworks",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "34a76487-1383-4b6a-90bd-df0773831f82",
+              "type": "knowledge",
+              "verb": "",
+              "object": "purpose of EQF, ESCO and sector frameworks",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "328ccf67-366f-48eb-90cf-69a3c4d957b0",
+          "title": "Makes use of recognition options",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "09a60be6-7b92-4e72-aabc-9cf39f1d17e0",
+              "type": "responsibility",
+              "verb": "Uses",
+              "object": "options for recognition",
+              "preposition": "in",
+              "context": "learning outcomes and programme design",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "08a017ca-8112-4e40-bfb2-59184ee0b759",
+              "type": "skill",
+              "verb": "Using",
+              "object": "recognised certificates and edubadges",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "fe7275b3-2bfa-4c82-a63f-0acf91151b8f",
+              "type": "skill",
+              "verb": "Including",
+              "object": "learning outcomes in recognised badges and certificates",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "0ef2d786-c5f4-461d-ad79-091baa7177f9",
+              "type": "knowledge",
+              "verb": "",
+              "object": "forms of recognition (certificates, edubadges, open badges)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5b35c97a-a997-4189-93a1-2b7eaa62f894",
+      "name": "Assessment and validation",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "5a46a468-d597-431b-ae57-33bc6d59dbc4",
+          "title": "Designs evaluation and validation",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "a87b7a42-855f-4676-9499-c915dd9e05fe",
+              "type": "responsibility",
+              "verb": "Designs",
+              "object": "the evaluation and validation of acquired skills",
+              "preposition": "within",
+              "context": "lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1a638a9f-d504-4349-b2a5-5e86e3a2bdd0",
+              "type": "skill",
+              "verb": "Evaluating",
+              "object": "the lifelong learning programme",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b7590141-6100-44df-934b-d3d490a945ce",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of evaluation, validation and next steps",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "28d19ec1-39ad-4a2a-8cef-374171186a44",
+          "title": "Incorporates validation into design and follow-up",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "81b84797-3b95-4c8e-b76e-501c3d173efd",
+              "type": "responsibility",
+              "verb": "Incorporates",
+              "object": "the evaluation and validation of acquired skills",
+              "preposition": "into",
+              "context": "the design and follow-up of the development pathway",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "902b65b2-3af9-42c5-b818-b7e4e1f2b803",
+              "type": "skill",
+              "verb": "Incorporating",
+              "object": "forms of evaluation and validation into the lifelong learning programme",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "b74f5c34-4984-4a6b-8012-ba1ff20a2dc5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "forms of evaluation and validation (testing, practical case, application in the workplace)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "176a2109-44ae-4458-acb1-616029970f62",
+          "title": "Validates acquired skills",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "696ff9a8-c84d-4d89-9cce-b28568951ac6",
+              "type": "responsibility",
+              "verb": "Validates",
+              "object": "acquired skills",
+              "preposition": "within",
+              "context": "lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "eaf1ba2b-f017-44eb-b8c5-ba6ed96b6ed9",
+              "type": "skill",
+              "verb": "Establishing",
+              "object": "which learning outcomes have been achieved",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "5d364c91-6a13-46b6-a40d-bc9c08584600",
+              "type": "knowledge",
+              "verb": "",
+              "object": "forms and levels of skills validation",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35",
+      "name": "Digital recognition",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "fc1da45a-5113-4243-8fd7-c54189ac65ee",
+          "title": "Interprets the value and use of badges",
+          "levelId": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "rows": [
+            {
+              "id": "ce27dc4c-d40d-4eb5-a266-93e03ce4448d",
+              "type": "responsibility",
+              "verb": "Interprets",
+              "object": "the context and strategic value of badges and digital certification",
+              "preposition": "for",
+              "context": "learners, providers and assessors",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "d1088440-182e-4eae-86c0-c1979865ac0b",
+              "type": "skill",
+              "verb": "Explaining",
+              "object": "the strategic value of digital certification",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6d86a16b-73ad-4806-a9ff-a3431622b007",
+              "type": "knowledge",
+              "verb": "",
+              "object": "context of badges and digital certification",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "b8180e92-04cb-4b3b-9ba5-4c5cd261b4ad",
+          "title": "Distinguishes between microcredentials and open badges",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "1c50cace-c80c-4aa5-ba66-b3000def7e06",
+              "type": "responsibility",
+              "verb": "Distinguishes",
+              "object": "between microcredentials and open badges",
+              "preposition": "when",
+              "context": "choosing a form of recognition",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "614d7169-3723-4967-868c-33c3a1d92b8f",
+              "type": "skill",
+              "verb": "Choosing",
+              "object": "a suitable form of recognition",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1cb84191-cc40-47e0-b98c-d47d89d16be7",
+              "type": "knowledge",
+              "verb": "",
+              "object": "differences between microcredentials and open badges",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "cabe945e-bab6-4cd8-83a3-c81f2d342126",
+          "title": "Designs a badge with building blocks",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "bf3f045f-e63c-4f7e-86ca-d6b6ba9edc4d",
+              "type": "responsibility",
+              "verb": "Designs",
+              "object": "a digital badge (credential)",
+              "preposition": "with",
+              "context": "brand, context, content, metadata and design",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "80ead01f-d7f0-484c-8088-95dc18a0396e",
+              "type": "skill",
+              "verb": "Designing",
+              "object": "a badge description",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "9b70dd9a-3071-4396-821a-d2e798a29eab",
+              "type": "knowledge",
+              "verb": "",
+              "object": "building blocks of a good digital badge (context, content, metadata, design)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "ec7ce201-ee96-4097-b25f-22450dc3368a",
+          "title": "Connects certification to motivation and career",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "bd6e43fa-58b1-4ab4-a1f0-42bcc694e864",
+              "type": "responsibility",
+              "verb": "Connects",
+              "object": "digital certification",
+              "preposition": "to",
+              "context": "the motivation, ownership and career development of participants",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "46794593-8aaf-4533-b319-c1a7a8e2189c",
+              "type": "skill",
+              "verb": "Explaining",
+              "object": "the contribution to ownership and career development",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e57aa92e-e80f-4dea-9047-eb5b98b71b24",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between certification and career development",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2128600-cc3f-4393-be2f-352a9e5f764d",
+      "name": "Composing lifelong learning programmes",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "aed92a90-786e-4b0f-8df5-a444b140fbc5",
+          "title": "Takes stock of and assesses existing provision",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "d06439e0-5f6f-4c20-9bf9-461cc64c3164",
+              "type": "responsibility",
+              "verb": "Takes stock of",
+              "object": "existing learning modules and provision",
+              "preposition": "for",
+              "context": "the development pathway",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6369db8f-eb75-40d7-af79-6a70a4c76be0",
+              "type": "skill",
+              "verb": "Assessing",
+              "object": "the suitability of learning modules and provision",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1a5ad7e8-8c84-4dda-a787-58b4da5646da",
+              "type": "knowledge",
+              "verb": "",
+              "object": "criteria for the suitability of existing provision",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "de8d2149-314d-4724-b9e8-15160baac4cc",
+          "title": "Composes a logical learning programme",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "dd57d326-1983-40d4-a689-eafb0dfb78f1",
+              "type": "responsibility",
+              "verb": "Composes",
+              "object": "a learning programme with phases, target group and format",
+              "preposition": "based on",
+              "context": "the articulated demand",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a70a04b5-c983-4ca5-8bcf-c601b655a31a",
+              "type": "skill",
+              "verb": "Composing",
+              "object": "a learning programme based on demand",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "25f6079f-da15-444a-86a4-1cd6d3185774",
+              "type": "skill",
+              "verb": "Matching",
+              "object": "learning outcomes to format and target group",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "92b280b5-b016-4985-b7f3-73a39e0302b5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of logical phasing in a learning programme",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "a0fe6194-c57a-4a6e-9f68-24773226bc7b",
+              "type": "knowledge",
+              "verb": "",
+              "object": "coherence between learning outcomes and programme structure",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "6e5e1196-5381-424d-be96-ab0b94119b0d",
+          "title": "Selects providers",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "0d201852-ca55-4740-bc5f-265364bb05d7",
+              "type": "responsibility",
+              "verb": "Selects",
+              "object": "providers",
+              "preposition": "for",
+              "context": "the learning programme",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "308a636c-6e62-4801-8f64-dfb8d4535fce",
+              "type": "skill",
+              "verb": "Selecting",
+              "object": "providers",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6f8c2653-13a9-4ecf-ae46-60f786dbaa9d",
+              "type": "knowledge",
+              "verb": "",
+              "object": "role of providers in the development pathway",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7d161ea5-cd13-4148-9199-4b8e875370da",
+      "name": "Delivering lifelong learning programmes",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "df94fe4d-711c-44c3-acc2-cdb1e72d28bb",
+          "title": "Delivers the lifelong learning programme",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "8e957725-d842-4557-9c8a-9664b537f97d",
+              "type": "responsibility",
+              "verb": "Delivers",
+              "object": "the lifelong learning programme",
+              "preposition": "within",
+              "context": "the regional lifelong learning ecosystem",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "40f6eac2-6208-48a4-9594-926df47be0db",
+              "type": "skill",
+              "verb": "Delivering",
+              "object": "lifelong learning programmes",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "61803045-8431-4414-b2a7-b722e99aaf21",
+              "type": "skill",
+              "verb": "Ensuring",
+              "object": "that delivery matches the target group and expectations",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "2827b5e5-556c-42c9-b87f-34ef6431a25a",
+              "type": "knowledge",
+              "verb": "",
+              "object": "roles of partners within the regional lifelong learning ecosystem",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "fa03b92f-55ea-4f2e-b624-27012c445f58",
+          "title": "Ensures evaluation and validation during delivery",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "ee8184e1-af99-4732-8377-258fe9ebb32f",
+              "type": "responsibility",
+              "verb": "Ensures",
+              "object": "the evaluation and validation of acquired skills",
+              "preposition": "during",
+              "context": "the lifelong learning programme",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "94ba3fa2-76e6-4729-940d-a2300ad16c5d",
+              "type": "skill",
+              "verb": "Evaluating",
+              "object": "progress and results",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "21c092cb-5377-41de-bd6d-9ecaec37e093",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of validating acquired skills",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "dae857e9-7e5a-4bb9-9c5a-cb62d163f283",
+          "title": "Embeds the development pathway in the region",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "fc2f837f-3c68-4193-9741-fa6e125572de",
+              "type": "responsibility",
+              "verb": "Embeds",
+              "object": "the development pathway",
+              "preposition": "within",
+              "context": "a broader regional lifelong learning ecosystem in collaboration with partners",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "84864f75-1a2a-40b9-86ea-b4094f232f60",
+              "type": "skill",
+              "verb": "Collaborating",
+              "object": "with partners",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "69bf2c8f-8928-415d-9d7b-636957fd2a51",
+              "type": "knowledge",
+              "verb": "",
+              "object": "importance of embedding the development pathway in the region",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1150b7c2-6cff-44af-b257-db96156098cb",
+      "name": "Teaching adults",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "f0309720-66ed-41f9-8cce-ccfa63c63a8b",
+          "title": "Determines target groups and learning styles",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "7830cbea-47c3-44fb-8915-ca3928e50cdc",
+              "type": "responsibility",
+              "verb": "Determines",
+              "object": "target groups and learning styles",
+              "preposition": "for",
+              "context": "the lifelong learning programme",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "22d24b8b-5041-496a-af7a-8a282f4fc745",
+              "type": "skill",
+              "verb": "Determining",
+              "object": "target groups and learning styles",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1ba7ddbd-4bb1-4325-b60b-218167095bf8",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between target group and learning style",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "7a0fb5ba-d235-4bbe-913a-2c763441d168",
+          "title": "Links learning goals to behavioural change",
+          "levelId": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "rows": [
+            {
+              "id": "1728aed8-d0a9-4e1b-84fe-308e18712fc7",
+              "type": "responsibility",
+              "verb": "Links",
+              "object": "development goals",
+              "preposition": "to",
+              "context": "behavioural change in the target group",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6d0648c1-9133-4da9-8094-f7138ba7bedf",
+              "type": "skill",
+              "verb": "Linking",
+              "object": "development goals to behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "f70cc2c5-9151-4158-94c7-e24b8e1328af",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between learning and behavioural change",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "e6d1f8a6-1613-4211-a40d-567d45eaf4c1",
+          "title": "Encourages ownership",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "1ca2a586-e9cc-4027-83f8-241d9426e288",
+              "type": "responsibility",
+              "verb": "Encourages",
+              "object": "ownership among participants",
+              "preposition": "in",
+              "context": "the lifelong learning programme",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "8f7a7639-ad56-4480-9d5d-e4a8e806faab",
+              "type": "skill",
+              "verb": "Motivating",
+              "object": "participants",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "60428444-d678-4bb4-875b-cd1ee0554c03",
+              "type": "knowledge",
+              "verb": "",
+              "object": "factors that influence motivation",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "118ba956-3edd-4126-bca2-a4d198c8764e",
+      "name": "Career prospects",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "04ac07e4-14ea-4484-bcdf-8c894ca6c1e6",
+          "title": "Connects badges to career development",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "13b95563-1543-42e1-a538-ba73bc544378",
+              "type": "responsibility",
+              "verb": "Connects",
+              "object": "digital certification",
+              "preposition": "to",
+              "context": "the career development of participants",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c795f260-9d61-4f39-a2b4-6ef2a861dc54",
+              "type": "skill",
+              "verb": "Explaining",
+              "object": "the value of badges",
+              "preposition": "for",
+              "context": "career development",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "180ba4a5-68ed-4261-a9e2-8f8109bc71fc",
+              "type": "knowledge",
+              "verb": "",
+              "object": "contribution of digital certification to career development",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "0c67f20d-3e9c-4947-bf41-473ab65dc3ea",
+          "title": "Connects lifelong learning to career development",
+          "levelId": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "rows": [
+            {
+              "id": "868be625-1fda-491b-8bf7-ac24d558dd09",
+              "type": "responsibility",
+              "verb": "Connects",
+              "object": "participation in lifelong learning programmes to career development",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e6034682-a00b-4f33-99c4-3568d0e2bf26",
+              "type": "skill",
+              "verb": "Explaining",
+              "object": "the value of lifelong learning programmes",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "92c05c1f-ed17-4b88-99fc-57ecbded09aa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "relationship between skills and position in the labour market",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa",
+      "name": "Funding lifelong learning",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "2f695064-0626-4699-b969-267882ee85ff",
+          "title": "Identifies preconditions for public-private partnership",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "495669fc-bb54-4df4-9b3a-5e2da7cb75f4",
+              "type": "responsibility",
+              "verb": "Identifies",
+              "object": "preconditions for effective public-private partnership",
+              "preposition": "in",
+              "context": "lifelong learning",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e689211f-57b3-4e01-9049-dce8a0d4cc06",
+              "type": "skill",
+              "verb": "Identifying",
+              "object": "preconditions for partnership",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "e6ef50d0-7a14-483a-a887-5c2e1ad6f2aa",
+              "type": "knowledge",
+              "verb": "",
+              "object": "preconditions for effective public-private partnership in lifelong learning",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0",
+      "name": "Digital support for lifelong learning",
+      "description": "",
+      "outcomes": [
+        {
+          "id": "4022b715-4cd5-4011-ab66-9f3a44017aeb",
+          "title": "Uses canvas tools in developing lifelong learning",
+          "levelId": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "rows": [
+            {
+              "id": "9d6043cc-ce03-485f-8b86-8ea86dbd8f74",
+              "type": "responsibility",
+              "verb": "Uses",
+              "object": "the sailboat, ecosystem and metro line canvases",
+              "preposition": "when",
+              "context": "analysing, positioning and developing lifelong learning programmes",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "85edb94c-fa3a-47a2-923f-91f900e6960a",
+              "type": "skill",
+              "verb": "Applying",
+              "object": "the sailboat, ecosystem and metro line canvases",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "1769eeb3-ec35-488b-b764-e1a35c44cfc5",
+              "type": "knowledge",
+              "verb": "",
+              "object": "practical tools for analysing, positioning and developing lifelong learning programmes",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        },
+        {
+          "id": "d98ab1c5-120a-4202-a48c-3bfa01aaf911",
+          "title": "Designs a badge description",
+          "levelId": null,
+          "rows": [
+            {
+              "id": "52b2cf02-d752-47fd-8ea2-d321ed76c59d",
+              "type": "responsibility",
+              "verb": "Designs",
+              "object": "a badge description",
+              "preposition": "for",
+              "context": "digital certification",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "c6e1806a-d520-4de2-8444-eb5337bf4ea0",
+              "type": "skill",
+              "verb": "Designing",
+              "object": "a badge description",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            },
+            {
+              "id": "6eac5ccf-84b3-4b80-b021-999c81e258df",
+              "type": "knowledge",
+              "verb": "",
+              "object": "parts of a badge description (brand, context, content, metadata, design)",
+              "preposition": "",
+              "context": "",
+              "verbParticle": "",
+              "requirement": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "id": "df7ea3ed-f216-47af-8ede-64cb032ef9db",
+      "name": "Lifelong learning project manager",
+      "description": "",
+      "ratings": {
+        "current": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "b642ae78-23cf-406b-9047-630e8412219a": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683"
+        },
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "b642ae78-23cf-406b-9047-630e8412219a": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    },
+    {
+      "id": "c1a364f1-98ae-4373-9643-cbb1a9d3e07c",
+      "name": "Subject specialist / Lifelong learning developer",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "631b64ae-b98f-4a9d-9830-2a52c7b92679",
+      "name": "Relationship manager / Lifelong learning account manager",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "d366938f-a827-4463-8176-9078dbcf78b1",
+      "name": "Training broker / Orchestrator",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "b642ae78-23cf-406b-9047-630e8412219a": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    },
+    {
+      "id": "c18cf890-7fe0-43d1-8e48-add288a382a1",
+      "name": "Teacher / Trainer",
+      "description": "",
+      "ratings": {
+        "current": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        },
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "1f409c85-6729-447c-9a14-8b57441d4683"
+        }
+      }
+    },
+    {
+      "id": "241004e9-9ad4-4731-9f1e-f5a848bf0ed2",
+      "name": "Programme coordinator / Strategic adviser on lifelong learning",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "b642ae78-23cf-406b-9047-630e8412219a": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "b371af92-344a-4cb0-8514-52350769d6f2",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "b371af92-344a-4cb0-8514-52350769d6f2"
+        }
+      }
+    },
+    {
+      "id": "ddafa9c9-699f-4aea-90c5-eb3455524297",
+      "name": "Target group",
+      "description": "",
+      "ratings": {
+        "current": {},
+        "desired": {
+          "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "b642ae78-23cf-406b-9047-630e8412219a": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "36fcbe30-01dc-43bb-8971-32907be050c2": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "e7fd795d-99e8-4903-9aba-49d50e7c50cd": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "9e79c72a-2147-46dc-807e-3f4d020d523b": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "5b35c97a-a997-4189-93a1-2b7eaa62f894": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "c2128600-cc3f-4393-be2f-352a9e5f764d": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "7d161ea5-cd13-4148-9199-4b8e875370da": "7d662265-0e13-43a7-ad34-44144fd9810f",
+          "1150b7c2-6cff-44af-b257-db96156098cb": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "118ba956-3edd-4126-bca2-a4d198c8764e": "337d687c-ce45-4550-ae9b-dc9f702415df",
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "337d687c-ce45-4550-ae9b-dc9f702415df"
+        }
+      }
+    }
+  ]
+}

@@ -87,17 +87,18 @@ test('keeps the section in the address', async ({ page }) => {
 test('disables what comes later, and what needs a mapping when there is none', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'New mapping' })).toBeEnabled();
-  await expect(page.getByRole('button', { name: 'View the example' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'View the example' })).toBeEnabled();
   const button = (name: string) => page.getByRole('button', { name, exact: true });
+  const always = ['New', 'Open', 'Example'];
   await menuButton(page).click();
-  for (const name of ['New', 'Open']) await expect(button(name)).toBeEnabled();
-  const never = ['Undo', 'Redo', 'Help', 'Example', 'Manual'];
+  for (const name of always) await expect(button(name)).toBeEnabled();
+  const never = ['Undo', 'Redo', 'Help', 'Manual'];
   const needMapping = ['Save', 'Make a copy', 'Export'];
   for (const name of [...needMapping, ...never]) await expect(button(name)).toBeDisabled();
 
   await button('New').click();
   await menuButton(page).click();
-  for (const name of needMapping) await expect(button(name)).toBeEnabled();
+  for (const name of [...always, ...needMapping]) await expect(button(name)).toBeEnabled();
   for (const name of never) await expect(button(name)).toBeDisabled();
 });
 
@@ -156,7 +157,7 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(sourceCode).toBeVisible();
 
-  for (const name of ['New', 'Open', 'Make a copy']) {
+  for (const name of ['New', 'Open', 'Make a copy', 'Example']) {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name, exact: true })).toBeFocused();
   }
@@ -177,7 +178,7 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   // An open menu must not cover the next element that gets focus.
   await page.keyboard.press('Space');
   await expect(sourceCode).toBeVisible();
-  for (let step = 0; step < 8; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 9; step += 1) await page.keyboard.press('Tab');
   await expect(sourceCode).toBeHidden();
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeFocused();
 });
