@@ -16,4 +16,5 @@ The first release.
 - Saving and opening `.skillsmap.json` files (format version 1.0), automatic saving in the browser, and undo and redo.
 - An example mapping.
 - The interface and the manual in Dutch and English.
+- The brand style of Mind the Skills Gap.
 - A Docker image with Caddy and strict security headers.

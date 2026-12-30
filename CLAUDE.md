@@ -2,7 +2,7 @@
 
 Publieke open source webtool om voor elk vakgebied skillsmappings te maken en skillsgaps te tonen in een
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
-hoort bij dezelfde toolset als MetroMap Studio.
+is, net als MetroMap Studio, een tool van Mind the Skills Gap.
 
 **Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 zijn deel A, B en C en de automatische eindcontrole klaar. Open:
 controles met de hand, publiceren en uitrol, zie "Nog te doen" in `docs/plannen/mijlpaal-7.md`.**
@@ -32,7 +32,7 @@ Wijk hier niet van af zonder overleg met Tim.
 4. Niveaus zijn standaard 0 tot 5 en per mapping volledig aanpasbaar. Ga nergens uit van zes niveaus.
 5. Skills hebben een beschrijving en leeruitkomsten in ULO-format (R/V/K). Een niveau per leeruitkomst is optioneel.
 6. Uitvoer: skillsprofiel, gaprapport en spinnenweb. Geen Excel-import of -export in versie 1.
-7. De naam is SkillsMapStudio en het uiterlijk sluit aan op MetroMap Studio. Neem daar geen code uit over (GPLv3).
+7. De naam is SkillsMapStudio en het uiterlijk volgt de huisstijl van Mind the Skills Gap. Neem geen code over uit MetroMap Studio (GPLv3).
 8. Een koppeling met MetroMap Studio komt misschien later. Bouw er nu niets voor.
 9. De repository is publiek: `github.com/Timvandervoord/skillsmapstudio`.
 
@@ -41,7 +41,7 @@ Wijk hier niet van af zonder overleg met Tim.
 Node.js 24, Svelte 5, Vite 8, TypeScript **6.0**, Zod 4, idb 8, Vitest 5, Playwright met axe, ESLint 10, Prettier 3.
 
 - Houd TypeScript op `~6.0`: `typescript-eslint` 8.77 ondersteunt nog geen 7. Controleer dit bij een update.
-- Runtime-afhankelijkheden zijn alleen `svelte`, `zod`, `idb` en het lettertype `@fontsource/barlow`. Overleg voor je er een toevoegt.
+- Runtime-afhankelijkheden zijn alleen `svelte`, `zod`, `idb` en het lettertype `@fontsource/familjen-grotesk`. Overleg voor je er een toevoegt.
 - Versies zijn gecontroleerd op 2026-12-28. Raadpleeg de actuele documentatie van Svelte 5 en Vite 8.
 
 ## Commando's

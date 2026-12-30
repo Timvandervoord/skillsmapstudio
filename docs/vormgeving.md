@@ -31,7 +31,7 @@ Elke kleur heeft een betekenis. Zet er altijd een woord of getal bij.
 | Onderdeel | Waarde |
 |---|---|
 | Lettertype | Familjen Grotesk 400, 500 en 700, meegeleverd via `@fontsource/familjen-grotesk` |
-| Gewicht | 700 voor koppen, namen en knoppen; 500 voor kolomkoppen en foutteksten; verder 400 |
+| Gewicht | 700 voor koppen, namen, veldnamen en knoppen; 500 voor kolomkoppen en foutteksten; verder 400 |
 | Kleinste tekst | 16 px |
 | Koppen | dicht op elkaar: letterafstand -0,03em voor titels, -0,02em voor kleinere koppen |
 | Ronding | alles van een regel volledig rond, velden en meldingen van meer regels 28 px, grote vlakken 40 px |
@@ -52,7 +52,7 @@ Het design system heeft velden van 56 px en tekst van 18 px. Dat is te groot voo
 | Cel en rij in de matrix | 36 px hoog | 44 px |
 | Pictogram in eiland en dock | 20 px | 20 px |
 | Naam van de app | 20 px | niet zichtbaar |
-| Titel op het werkblad | 48 px | 32 px |
+| Titel op het werkblad | 40 px, zodat er meer rijen in beeld passen | 28 px |
 | Tekst in de app | 16 px | 16 px |
 | Tekst in de handleiding | 18 px | 18 px |
 | Ruimte rond eilanden en werkblad | 24 px opzij, 16 px boven en onder | 8 px |

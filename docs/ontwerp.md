@@ -1,7 +1,7 @@
 # Ontwerp SkillsMapStudio
 
 Datum: 2026-12-28. Naam: SkillsMapStudio [T]. Adres: <https://mapping.skillfort.eu> [T].
-Uiterlijk: [vormgeving.md](vormgeving.md), in lijn met MetroMap Studio [T].
+Uiterlijk: [vormgeving.md](vormgeving.md), in de huisstijl van Mind the Skills Gap [T].
 
 Herkomst van keuzes: **[T]** = door Tim gekozen of gevraagd, **[V]** = voorstel dat aan Tim is
 voorgelegd zonder bezwaar, **[O]** = invulling van de ontwerper, nog niet apart besproken.
@@ -43,7 +43,7 @@ zijn alleen voorbeelden: niets in de tool is gebonden aan LLO [T].
 | React + TypeScript, statische site | Meeste bijdragers | Meer code en bibliotheken | Afgevallen |
 | JavaScript zonder bouwstap | Eenvoudige start | Slecht onderhoudbaar bij deze omvang | Afgevallen |
 
-Licentie: MIT [T].
+Licentie: MIT [T]. De naam en het logo van Mind the Skills Gap vallen daarbuiten [V].
 
 ## 3. Begrippen
 
@@ -364,7 +364,7 @@ Er is geen server, dus het grootste risico is een kwaadaardig bestand dat iemand
 - De meegeleverde webserverconfiguratie zet dezelfde regels als header, plus `frame-ancestors 'none'`,
   `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` en een strikte `Permissions-Policy`.
 - Geen tracking, cookies, externe lettertypen of CDN.
-- Zo min mogelijk runtime-afhankelijkheden: alleen `svelte`, `zod`, `idb` en het lettertype `@fontsource/barlow`.
+- Zo min mogelijk runtime-afhankelijkheden: alleen `svelte`, `zod`, `idb` en het lettertype `@fontsource/familjen-grotesk`.
 
 ### Toegankelijkheid
 

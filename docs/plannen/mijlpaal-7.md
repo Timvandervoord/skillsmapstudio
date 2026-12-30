@@ -133,6 +133,7 @@ Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, 
 
 ### Nog te doen, in deze volgorde
 
+0. De huisstijl is op 2026-12-30 overgezet, zie [huisstijl.md](huisstijl.md). Voeg `feat/brand-style` samen met `main` als Tim akkoord is.
 1. Tim: de controles met de hand uit `docs/bouwplan.md`, met VoiceOver, echte Safari en Firefox, en een iPad of iPhone. Neem ook mee:
    200% tekst in Safari, en de keuzelijsten op een aanraakscherm, want die zijn voor Safari aangepast.
 2. Tim beslist of `claude-security` uit `docs/werkwijze-agents.md` nog nodig is. Die scan is niet gedraaid; `security-reviewer` heeft
