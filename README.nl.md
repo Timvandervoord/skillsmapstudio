@@ -48,7 +48,7 @@ cd skillsmapstudio
 docker compose up -d --build
 ```
 
-De app staat dan op <http://localhost:8080>, alleen bereikbaar vanaf die computer. Voor anderen zet je er een reverse proxy voor die **HTTPS** regelt; zonder HTTPS werkt de app niet goed op een ander adres dan `localhost`. In [`docs/installatie.md`](docs/installatie.md) staan de instellingen voor de proxy, een eigen webserver, bijwerken en teruggaan, en hoe je controleert of het werkt.
+De app staat dan op <http://localhost:8080>, alleen bereikbaar vanaf die computer. Voor anderen zet je er een reverse proxy voor die **HTTPS** regelt; zonder HTTPS werkt de app niet op een ander adres dan `localhost`. In [`docs/installatie.md`](docs/installatie.md) staan de instellingen voor de proxy, een eigen webserver, bijwerken en teruggaan, en hoe je controleert of het werkt.
 
 ## Ontwikkelen
 

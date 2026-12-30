@@ -25,6 +25,7 @@ export interface Platform {
   files: FileStore;
   autosaves: AutosaveStore;
   images: ImageStore;
+  hasSecureContext: () => boolean;
   printPage: () => void;
   claimTabSlot: () => Promise<TabSlot>;
 }
@@ -77,6 +78,11 @@ export class Session {
     this.actions = new FileActions(this.document, platform.files, this.conversation, getTexts);
   }
 
+  /** Whether nothing can start, because the browser holds back what the app needs at this address. */
+  get needsSecureContext(): boolean {
+    return !this.#platform.hasSecureContext();
+  }
+
   /** Whether starting is done. Without a document, the user then chooses what to do. */
   get isReady(): boolean {
     return this.#isReady;
@@ -91,6 +97,7 @@ export class Session {
   }
 
   async #start(): Promise<void> {
+    if (this.needsSecureContext) return;
     const slot = await this.#platform.claimTabSlot();
     if (slot !== 'acquired') {
       this.autosave.refuse(slot === 'taken' ? 'other-tab' : 'no-tab-lock');

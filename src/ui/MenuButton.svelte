@@ -26,6 +26,14 @@
     if (!menu.contains(relatedTarget) && !button.contains(relatedTarget)) close();
   }
 
+  // Firefox does not scroll to an item that is already partly in view. Not after a click, because the
+  // item would move away from the pointer.
+  function showWholeItem({ target }: FocusEvent): void {
+    if (target instanceof HTMLElement && target.matches(':focus-visible')) {
+      target.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
   function close(): void {
     menu.hidePopover();
   }
@@ -48,6 +56,7 @@
   {id}
   class={side}
   popover="auto"
+  onfocusin={showWholeItem}
   onfocusout={closeWhenFocusLeaves}
   onbeforetoggle={({ newState }) => {
     if (newState === 'open') isOpen = true;

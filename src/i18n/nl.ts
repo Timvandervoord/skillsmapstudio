@@ -55,6 +55,11 @@ export const nl: Texts = {
     storageWithoutAutosave:
       'Alles blijft in deze browser. De app bewaart je werk nu niet automatisch. Sla het daarom op als bestand voordat je deze pagina sluit of ververst.',
     roles: 'Gebruik rollen of persona’s in plaats van namen van mensen.',
+    insecure: {
+      heading: 'De app werkt niet op dit adres',
+      explanation:
+        'SkillsMapStudio heeft een beveiligde verbinding nodig. Open de app via een adres dat begint met https://. Beheer je deze site zelf? Zorg dan dat de site via https bereikbaar is.',
+    },
   },
   mapping: {
     untitled: 'Naamloze mapping',

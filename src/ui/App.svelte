@@ -5,6 +5,7 @@
   import { createFileStore } from '../platform/create-file-store';
   import { createImageStore } from '../platform/image-store';
   import { printPage } from '../platform/print-page';
+  import { hasSecureContext } from '../platform/secure-context';
   import { claimTabSlot } from '../platform/tab-slot';
   import { watchPage } from '../state/page-events';
   import { listFromHigh } from '../state/level-list';
@@ -40,6 +41,7 @@
       files: createFileStore(),
       autosaves: createAutosaveStore(),
       images: createImageStore(),
+      hasSecureContext,
       printPage,
       claimTabSlot,
     },
@@ -164,8 +166,9 @@
       {/key}
     {/if}
     <Dock current={section} onstay={uncoverSheet} />
-  {:else if session.isReady}
+  {:else if session.isReady || session.needsSecureContext}
     <Start
+      needsSecureContext={session.needsSecureContext}
       hasAutosave={!session.autosave.problem}
       oncreate={() => leaveStart(session.actions.create())}
       onopen={() => leaveStart(session.actions.open())}

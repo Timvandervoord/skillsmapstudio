@@ -17,6 +17,10 @@ export const isChromium = (page: Page): boolean => getBrowserName(page) === 'chr
 const isSafariOnMac = (page: Page): boolean =>
   getBrowserName(page) === 'webkit' && process.platform === 'darwin';
 
+/** The browser behind Safari, but without the parts of macOS. No user of Safari has this one. */
+export const isWebKitOnLinux = (page: Page): boolean =>
+  getBrowserName(page) === 'webkit' && process.platform === 'linux';
+
 /** Goes to the next element that can have the focus, or the previous one, as in this browser. */
 export async function pressTab(page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab'): Promise<void> {
   await page.keyboard.press(isSafariOnMac(page) ? `Alt+${key}` : key);
@@ -56,7 +60,22 @@ export async function startMapping(page: Page, hash = ''): Promise<void> {
   await page.getByRole('button', { name: /^(Nieuwe|New) mapping$/ }).click();
 }
 
+/**
+ * Waits until the browser has drawn the page. Only then does it tell the app about a new size, such as
+ * that of a chart next to a panel that just opened, which can now scroll.
+ */
+function waitForDrawing(page: Page): Promise<void> {
+  // The first callback comes before the sizes in the same turn, the second one after them.
+  return page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      }),
+  );
+}
+
 export async function expectAccessible(page: Page): Promise<void> {
+  await waitForDrawing(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 }
 

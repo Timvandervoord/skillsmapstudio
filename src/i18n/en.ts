@@ -89,6 +89,11 @@ export const en = {
     storageWithoutAutosave:
       'Everything stays in this browser. The app does not keep your work automatically now. So save it as a file before you close or reload this page.',
     roles: 'Use roles or personas instead of the names of people.',
+    insecure: {
+      heading: 'The app does not work at this address',
+      explanation:
+        'SkillsMapStudio needs a secure connection. Open the app at an address that starts with https://. Do you manage this site? Then make it available over https.',
+    },
   },
   mapping: {
     untitled: 'Untitled mapping',

@@ -21,6 +21,7 @@ export function createFakePlatform() {
       clear: vi.fn<AutosaveStore['clear']>().mockResolvedValue({ ok: true }),
     },
     images: { save: vi.fn<ImageStore['save']>().mockResolvedValue({ status: 'done' }) },
+    hasSecureContext: vi.fn<() => boolean>().mockReturnValue(true),
     printPage: vi.fn<() => void>(),
     claimTabSlot: vi.fn<() => Promise<TabSlot>>().mockResolvedValue('acquired'),
   };

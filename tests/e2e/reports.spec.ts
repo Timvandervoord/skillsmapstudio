@@ -806,7 +806,7 @@ for (const { text, outcomes, wholes } of [
       name: `${skill.name}${' and more'.repeat((index % 7) * 3)}.`,
     }));
     await openAt(page, { ...scale, skills }, 'Gap analysis');
-    // The arrow between the levels is not in the text of the PDF.
+    // Whether the arrow between the levels is in the text of the PDF depends on the fonts of the computer.
     const names = skills.map(({ name }) =>
       withoutSpaces(
         `${name} Gap 3: 0 Level 0 3 Level 3 No learning outcomes with a level are missing for this gap.`,
@@ -815,7 +815,7 @@ for (const { text, outcomes, wholes } of [
     // One more line above it moves everything, so that the pages end at other places.
     for (const lines of [1, 2, 3, 4]) {
       await makeTitle(page, lines);
-      const pages = await printPages(page);
+      const pages = (await printPages(page)).map((content) => content.replaceAll('→', ''));
       expect(pages.length).toBeGreaterThan(3);
       expect(names.filter((name) => !pages.some((content) => content.includes(name)))).toEqual([]);
       for (const whole of wholes) {

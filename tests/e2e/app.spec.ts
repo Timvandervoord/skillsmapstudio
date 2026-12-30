@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
-import { pressTab, startMapping } from './helpers';
+import { expectAccessible, pressTab, startMapping, tabTo } from './helpers';
 import { test } from './text-size';
 
 const languages = [
@@ -280,6 +280,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 for (const viewport of [
   { width: 720, height: 450 },
+  // The last item is already partly in view, and Firefox by itself does not scroll for the rest.
+  { width: 720, height: 460 },
   { width: 1024, height: 400 },
 ]) {
   test.describe(`in a low window of ${viewport.width} by ${viewport.height}`, () => {
@@ -293,7 +295,7 @@ for (const viewport of [
       await expect(page.getByText(/^Version/)).toBeInViewport({ ratio: 1 });
 
       const licenses = page.getByRole('link', { name: /^Licenses/ });
-      await licenses.focus();
+      await tabTo(page, licenses);
       await expect(licenses).toBeInViewport({ ratio: 1 });
       await expect(languageButton(page, 'NL')).toBeInViewport({ ratio: 1 });
     });
@@ -427,4 +429,50 @@ for (const { locale, language, sections } of languages) {
       });
     });
   }
+}
+
+for (const { locale, heading, explanation, newMapping, disabled, enabled } of [
+  {
+    locale: 'nl-NL',
+    heading: 'De app werkt niet op dit adres',
+    explanation: 'Zorg dan dat de site via https bereikbaar is.',
+    newMapping: 'Nieuwe mapping',
+    disabled: ['Nieuw', 'Openen', 'Kopie maken', 'Voorbeeld'],
+    enabled: /^Handleiding/,
+  },
+  {
+    locale: 'en-GB',
+    heading: 'The app does not work at this address',
+    explanation: 'Then make it available over https.',
+    newMapping: 'New mapping',
+    disabled: ['New', 'Open', 'Make a copy', 'Example'],
+    enabled: /^Manual/,
+  },
+]) {
+  test.describe(`without a secure connection in ${locale}`, () => {
+    test.use({ locale });
+
+    test('explains that the app does not work, and offers nothing that would fail', async ({
+      page,
+    }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'isSecureContext', { value: false });
+      });
+      await page.goto('./');
+      const main = page.getByRole('main');
+      await expect(main.getByRole('heading', { level: 2 })).toHaveText(heading);
+      await expect(main).toContainText(explanation);
+      await expect(main.getByRole('button')).toHaveCount(0);
+      await expect(page.getByRole('button', { name: newMapping })).toHaveCount(0);
+      // Nothing about other tabs, because that is not the problem.
+      await expect(page.getByRole('status').filter({ hasText: /\S/ })).toHaveCount(0);
+      await expectAccessible(page);
+
+      await menuButton(page).click();
+      for (const name of disabled) {
+        await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
+      }
+      await expect(page.getByRole('link', { name: enabled })).toBeVisible();
+    });
+  });
 }

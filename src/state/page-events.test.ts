@@ -58,7 +58,7 @@ it('also lets the browser warn while a file is being written, which can be empty
   await session.actions.save();
   const writing = hold<SaveResult>();
   platform.files.save.mockReturnValue(writing.promise);
-  const action = session.actions.saveAs();
+  const action = session.actions.save();
   expect(session.document.hasUnsavedWork).toBe(false);
   expect(close().defaultPrevented).toBe(true);
   writing.release({ status: 'done', target: undefined });

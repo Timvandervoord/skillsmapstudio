@@ -133,13 +133,6 @@ export class FileActions {
     });
   }
 
-  /** Saves in a new place. */
-  saveAs(): Promise<void> {
-    return this.#run(async () => {
-      await this.#write(undefined);
-    });
-  }
-
   /** Continues with a copy of the document, which is not in a file yet. */
   copy(): Promise<void> {
     return this.#run(async () => {

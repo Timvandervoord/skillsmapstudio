@@ -515,7 +515,11 @@ test('keeps a skill folded with another role, a change and another order', async
 });
 
 test('works with only the keyboard', async ({ page }) => {
-  await openProfile(page, workshop);
+  await openFile(page, workshop);
+  // Not with a click: after that, Shift+Tab never leaves a link or button in WebKit on Linux, on any
+  // site. Safari does not have this problem.
+  await page.getByRole('link', { name: 'Skills profile', exact: true }).press('Enter');
+  await expect(summary(page)).toBeAttached();
   await choice(page, 'Rating').selectOption({ label: 'Current' });
   await tabTo(page, choice(page, 'Role'), 'Shift+Tab');
   for (const field of [

@@ -18,6 +18,7 @@ import {
   skillNames,
   startMapping,
   tabTo,
+  isWebKitOnLinux,
 } from './helpers';
 import { test as base } from './text-size';
 
@@ -106,24 +107,28 @@ for (const { width, role } of [
       await expect(field(page, 'New skill')).toBeFocused();
     });
 
-    test('closes with Escape in a list of choices only when that list is closed', async ({
-      page,
-    }) => {
+    test('stays open with Escape in an open list of choices', async ({ page, headless }) => {
+      test.skip(
+        isWebKitOnLinux(page) && headless,
+        'WebKit on Linux does not open a list without a window',
+      );
       await addSkills(page, 'Baking');
       await button(page, 'Baking').click();
       await button(page, 'Add a learning outcome').click();
       const level = page.getByRole('combobox', { name: 'Level' });
-      // A browser without a window keeps the list open after this key, so what follows needs a new one.
       // In Firefox without a window, a click opens the list and closes it at once.
       if (getBrowserName(page) === 'firefox') await level.press('Space');
       else await level.click();
       expect(await level.evaluate((element) => element.matches(':open'))).toBe(true);
       await page.keyboard.press('Escape');
       await expect(panel(page, 'Baking')).toBeVisible();
+    });
 
-      await button(page, 'Done').click();
-      await button(page, 'Edit').click();
-      await level.focus();
+    test('closes with Escape in a closed list of choices', async ({ page }) => {
+      await addSkills(page, 'Baking');
+      await button(page, 'Baking').click();
+      await button(page, 'Add a learning outcome').click();
+      await page.getByRole('combobox', { name: 'Level' }).focus();
       await page.keyboard.press('Escape');
       await expect(panel(page, 'Baking')).toBeHidden();
     });

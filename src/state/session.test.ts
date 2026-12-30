@@ -47,6 +47,7 @@ describe('starting', () => {
     expect(session.isReady).toBe(false);
     await starting;
     expect(session.isReady).toBe(true);
+    expect(session.needsSecureContext).toBe(false);
     expect(session.document.map).toBeUndefined();
     expect(session.autosave.problem).toBeUndefined();
 
@@ -65,6 +66,16 @@ describe('starting', () => {
     expect(session.document.status).toBe(status);
     await wait();
     expect(platform.autosaves.save).not.toHaveBeenCalled();
+  });
+
+  it('does not start without a secure connection, and blames nothing else', async () => {
+    platform.hasSecureContext.mockReturnValue(false);
+    await session.start();
+    expect(session.needsSecureContext).toBe(true);
+    expect(session.isReady).toBe(false);
+    expect(session.autosave.problem).toBeUndefined();
+    expect(platform.claimTabSlot).not.toHaveBeenCalled();
+    expect(platform.autosaves.load).not.toHaveBeenCalled();
   });
 
   it('still has nothing to lose in a new mapping after another visit', async () => {

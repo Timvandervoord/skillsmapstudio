@@ -10,8 +10,8 @@ database, geen server-programma van de app, geen account en niets om te bewaren 
 | Op een webserver die je al hebt | [Eigen webserver](#eigen-webserver) |
 
 **HTTPS is verplicht** zodra anderen de app via een netwerk openen. De app gebruikt functies die een browser alleen geeft
-aan een beveiligde pagina: `https://` of `http://localhost`. Via `http://` en een ander adres werkt de app niet goed: een
-nieuwe mapping maken mislukt dan.
+aan een beveiligde pagina: `https://` of `http://localhost`. Via `http://` en een ander adres werkt de app niet: het
+startscherm legt dat dan uit.
 
 Automatisch bewaard werk hoort bij het adres van de site. Verander je later het adres, dan zien bezoekers dat werk niet
 meer. Hun opgeslagen bestanden blijven bruikbaar.

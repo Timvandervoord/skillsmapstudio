@@ -48,6 +48,16 @@ async function openAndEdit(target = createFakeTarget()) {
   return target;
 }
 
+/** Opens a document that the browser cannot write back to its file, so that saving asks for a place. */
+async function openWithoutTarget(): Promise<void> {
+  files.open.mockResolvedValueOnce({
+    status: 'done',
+    text: serialiseSkillsMap(bakery),
+    target: undefined,
+  });
+  await actions.open();
+}
+
 function snapshot() {
   const { map, status, canUndo, canRedo } = document;
   return { map, status, canUndo, canRedo };
@@ -261,30 +271,37 @@ describe('saving', () => {
     expect(files.save.mock.lastCall?.[0]).toBe('mapping.skillsmap.json');
   });
 
-  it('can save in another place, and goes on there', async () => {
+  it('goes on in the other place after writing to the same file failed', async () => {
     const first = await openAndEdit();
     const second = createFakeTarget();
+    first.write.mockResolvedValue({ status: 'failed', error: 'write-failed' });
     files.save.mockResolvedValue({ status: 'done', target: second });
-    await actions.saveAs();
+    const action = actions.save();
+    (await findQuestion(conversation, 'save-failed')).answer('save-elsewhere');
+    await action;
     await actions.save();
-    expect(first.write).not.toHaveBeenCalled();
+    expect(first.write).toHaveBeenCalledOnce();
+    expect(files.save).toHaveBeenCalledOnce();
     expect(second.write).toHaveBeenCalledOnce();
   });
 
   it('does nothing without a document', async () => {
     await actions.save();
-    await actions.saveAs();
     await actions.copy();
     expect(files.save).not.toHaveBeenCalled();
     expect(document.map).toBeUndefined();
   });
 
-  it.each(['save', 'saveAs'] as const)('changes nothing when %s is cancelled', async (name) => {
-    const target = await openAndEdit();
-    target.write.mockResolvedValue({ status: 'cancelled' });
+  it.each([
+    ['the same file', openAndEdit],
+    ['a new place', openWithoutTarget],
+  ])('changes nothing when saving in %s is cancelled', async (_, openDocument) => {
+    const target = await openDocument();
+    target?.write.mockResolvedValue({ status: 'cancelled' });
     files.save.mockResolvedValue({ status: 'cancelled' });
     const before = snapshot();
-    await actions[name]();
+    await actions.save();
+    expect(files.save).toHaveBeenCalledTimes(target ? 0 : 1);
     expect(snapshot()).toEqual(before);
     expect([conversation.question, conversation.notice]).toEqual([undefined, undefined]);
   });
@@ -341,13 +358,16 @@ describe('saving', () => {
     expect(document.status).toBe('saved');
   });
 
-  it.each(['save', 'saveAs'] as const)('tells that it writes during %s only', async (name) => {
-    const target = await openAndEdit();
+  it.each([
+    ['the same file', openAndEdit],
+    ['a new place', openWithoutTarget],
+  ])('tells that it writes only while saving in %s', async (_, openDocument) => {
+    const target = await openDocument();
     const writing = hold<SaveResult>();
-    target.write.mockReturnValue(writing.promise);
+    target?.write.mockReturnValue(writing.promise);
     files.save.mockReturnValue(writing.promise);
     expect(actions.isWriting).toBe(false);
-    const action = actions[name]();
+    const action = actions.save();
     expect(actions.isWriting).toBe(true);
     writing.release({ status: 'failed', error: 'write-failed' });
     const question = await findQuestion(conversation, 'save-failed');
@@ -358,11 +378,10 @@ describe('saving', () => {
 
   // The browser empties an existing file as soon as the user chooses it, perhaps the only one.
   it('does not trust the file any more when saving in a chosen place fails', async () => {
-    await openAndEdit();
-    document.undo();
+    await openWithoutTarget();
     expect(document.status).toBe('saved');
     files.save.mockResolvedValue({ status: 'failed', error: 'write-failed' });
-    const action = actions.saveAs();
+    const action = actions.save();
     const question = await findQuestion(conversation, 'save-failed');
     expect(question).toMatchObject({ error: 'write-failed', place: 'new-place' });
     expect(document.status).toBe('unsaved');
@@ -603,13 +622,7 @@ it('starts nothing while another action runs', async () => {
   const saving = hold<SaveResult>();
   files.save.mockReturnValue(saving.promise);
   const action = actions.save();
-  await Promise.all([
-    actions.create(),
-    actions.open(),
-    actions.save(),
-    actions.saveAs(),
-    actions.copy(),
-  ]);
+  await Promise.all([actions.create(), actions.open(), actions.save(), actions.copy()]);
   expect(files.save).toHaveBeenCalledOnce();
   expect(files.open).not.toHaveBeenCalled();
   expect(document.map).toBe(map);

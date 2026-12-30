@@ -212,6 +212,8 @@ en bij de terugknop bepaalt de browser de plek [O].
 
 **Start** (nog geen mapping): Nieuwe mapping, Bestand openen, Voorbeeld bekijken. Ook staat hier kort dat alles in
 de browser blijft, en het advies om rollen of persona's te gebruiken in plaats van namen van mensen [V].
+Zonder beveiligde verbinding (http op een ander adres dan de eigen computer) geeft de browser de app niet wat zij nodig heeft.
+Dan staat op Start alleen een uitleg, en zijn alle acties die een mapping maken of openen uitgeschakeld [O].
 
 **Skills:** lijst met toevoegen, hernoemen, omhoog, omlaag en verwijderen. Een klik op een skill opent de
 specificatie in het paneel rechts, hier en ook vanuit de mapping en de gapanalyse [T]:
