@@ -51,7 +51,7 @@
     {
       "id": "62fc5ae4-d72e-4cd5-9b24-afdd9064e894",
       "name": "Working in the lifelong learning ecosystem",
-      "description": "",
+      "description": "Working within the regional lifelong learning ecosystem: knowing your own role and those of others, explaining demand-driven development and taking the preconditions for collaboration into account.",
       "outcomes": [
         {
           "id": "c5f46af8-bb3c-439e-9a45-5abf2e7062c8",
@@ -226,7 +226,7 @@
     {
       "id": "b642ae78-23cf-406b-9047-630e8412219a",
       "name": "Demand articulation",
-      "description": "",
+      "description": "Finding out which development needs companies have. Mapping signals, ambitions and challenges, analysing them with canvas methods and validating the result with the company.",
       "outcomes": [
         {
           "id": "6468ae3b-7a6c-4a8d-814f-ebe24f65e533",
@@ -431,7 +431,7 @@
     {
       "id": "36fcbe30-01dc-43bb-8971-32907be050c2",
       "name": "Building a value proposition",
-      "description": "",
+      "description": "Designing a value proposition that fits the ambitions of companies or individuals. Target groups, learning styles and personas determine what the development pathway looks like and where support comes from.",
       "outcomes": [
         {
           "id": "bd073925-7ae2-48c7-a0a3-beacf3f94154",
@@ -596,7 +596,7 @@
     {
       "id": "e7fd795d-99e8-4903-9aba-49d50e7c50cd",
       "name": "Skills intelligence",
-      "description": "",
+      "description": "Analysing the skills gaps of target groups and applying skills frameworks such as EQF and ESCO, to substantiate choices in the design of lifelong learning programmes.",
       "outcomes": [
         {
           "id": "6d3c6b8c-2d85-4b5b-bea3-e65a8621b115",
@@ -714,7 +714,7 @@
     {
       "id": "9e79c72a-2147-46dc-807e-3f4d020d523b",
       "name": "Writing learning outcomes",
-      "description": "",
+      "description": "Formulating task-oriented learning outcomes in terms of responsibility, skills and knowledge, linking them to skills frameworks and making use of recognition options.",
       "outcomes": [
         {
           "id": "0e117743-3c93-4419-9867-eeb3db5a76da",
@@ -842,7 +842,7 @@
     {
       "id": "5b35c97a-a997-4189-93a1-2b7eaa62f894",
       "name": "Assessment and validation",
-      "description": "",
+      "description": "Designing the evaluation and validation of acquired skills, establishing which learning outcomes have been achieved and using the results in the follow-up of the development pathway.",
       "outcomes": [
         {
           "id": "5a46a468-d597-431b-ae57-33bc6d59dbc4",
@@ -960,7 +960,7 @@
     {
       "id": "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35",
       "name": "Digital recognition",
-      "description": "",
+      "description": "Explaining the value of badges and digital certification, choosing a suitable form of recognition, designing a digital badge and connecting it to motivation and career.",
       "outcomes": [
         {
           "id": "fc1da45a-5113-4243-8fd7-c54189ac65ee",
@@ -1115,7 +1115,7 @@
     {
       "id": "c2128600-cc3f-4393-be2f-352a9e5f764d",
       "name": "Composing lifelong learning programmes",
-      "description": "",
+      "description": "Taking stock of existing provision and assessing it, selecting providers and composing a learning programme with logical phases, based on the demand.",
       "outcomes": [
         {
           "id": "aed92a90-786e-4b0f-8df5-a444b140fbc5",
@@ -1253,7 +1253,7 @@
     {
       "id": "7d161ea5-cd13-4148-9199-4b8e875370da",
       "name": "Delivering lifelong learning programmes",
-      "description": "",
+      "description": "Delivering lifelong learning programmes in the regional ecosystem, evaluating and validating acquired skills during the programme, and embedding the development pathway in the region together with partners.",
       "outcomes": [
         {
           "id": "df94fe4d-711c-44c3-acc2-cdb1e72d28bb",
@@ -1381,7 +1381,7 @@
     {
       "id": "1150b7c2-6cff-44af-b257-db96156098cb",
       "name": "Teaching adults",
-      "description": "",
+      "description": "Determining target groups and learning styles, linking development goals to behavioural change and encouraging ownership among adult participants.",
       "outcomes": [
         {
           "id": "f0309720-66ed-41f9-8cce-ccfa63c63a8b",
@@ -1499,7 +1499,7 @@
     {
       "id": "118ba956-3edd-4126-bca2-a4d198c8764e",
       "name": "Career prospects",
-      "description": "",
+      "description": "Showing what lifelong learning programmes and digital certification contribute to the careers of participants and to their position on the labour market.",
       "outcomes": [
         {
           "id": "04ac07e4-14ea-4484-bcdf-8c894ca6c1e6",
@@ -1580,7 +1580,7 @@
     {
       "id": "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa",
       "name": "Funding lifelong learning",
-      "description": "",
+      "description": "Knowing and identifying the preconditions for effective public-private partnership in lifelong learning.",
       "outcomes": [
         {
           "id": "2f695064-0626-4699-b969-267882ee85ff",
@@ -1624,7 +1624,7 @@
     {
       "id": "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0",
       "name": "Digital support for lifelong learning",
-      "description": "",
+      "description": "Using digital tools in lifelong learning: canvas tools to analyse, position and develop programmes, and badge descriptions for digital certification.",
       "outcomes": [
         {
           "id": "4022b715-4cd5-4011-ab66-9f3a44017aeb",
@@ -1721,7 +1721,8 @@
           "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
           "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
           "118ba956-3edd-4126-bca2-a4d198c8764e": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
-          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683"
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "6b086271-9f64-46c7-8b81-beabe96e6ad5"
         },
         "desired": {
           "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",

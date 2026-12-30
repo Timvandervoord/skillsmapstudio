@@ -4,6 +4,7 @@ import { analyseGap } from '../core/gap-analysis';
 import { languages } from '../core/language';
 import type { SkillsMap } from '../core/schema';
 import { parseSkillsMap, serialiseSkillsMap } from '../core/skills-map-file';
+import { hasVisibleText } from '../core/visible-text';
 import { translations } from '../i18n/index';
 import { createDocumentTexts } from './document-texts';
 
@@ -22,7 +23,7 @@ const desiredRanks = [
 
 const unrated = Array.from({ length: 13 }, () => _);
 const currentRanks = [
-  [2, 1, 1, 0, 2, 1, 0, 2, 4, 2, 1, 3, _],
+  [2, 1, 1, 0, 2, 1, 0, 2, 4, 2, 1, 3, 1],
   unrated,
   unrated,
   unrated,
@@ -110,6 +111,13 @@ describe.each(languages)('the example in %s', (language) => {
     expect(outcomes.filter(({ levelId }) => levelId === null)).toHaveLength(3);
   });
 
+  it('describes every skill, without loose spaces', () => {
+    for (const { description } of map.skills) {
+      expect(hasVisibleText(description)).toBe(true);
+      expect(description).toBe(description.trim());
+    }
+  });
+
   it('has the levels that were agreed on', () => {
     expect(listRanks(map, 'desired')).toEqual(desiredRanks);
     expect(listRanks(map, 'current')).toEqual(currentRanks);
@@ -119,12 +127,12 @@ describe.each(languages)('the example in %s', (language) => {
   });
 
   it.each([
-    [0, 10],
-    [4, 8],
-  ])('gives role %i a total gap of %i, with one skill unrated', (position, totalGap) => {
+    [0, 11, 0],
+    [4, 8, 1],
+  ])('gives role %i a total gap of %i, with %i unrated', (position, totalGap, unratedCount) => {
     const roleId = map.roles[position]?.id ?? '';
     const result = analyseGap(map, { roleId, side: 'current' }, { roleId, side: 'desired' });
-    expect(result).toMatchObject({ ok: true, analysis: { totalGap, unratedCount: 1 } });
+    expect(result).toMatchObject({ ok: true, analysis: { totalGap, unratedCount } });
   });
 
   it('has a title and complete rows everywhere, without loose spaces', () => {

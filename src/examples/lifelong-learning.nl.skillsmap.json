@@ -51,7 +51,7 @@
     {
       "id": "62fc5ae4-d72e-4cd5-9b24-afdd9064e894",
       "name": "Werken in LLO-ecosysteem",
-      "description": "",
+      "description": "Werken binnen het regionale LLO-ecosysteem: de eigen rol en die van anderen kennen, vraaggedreven ontwikkelen uitleggen en rekening houden met de randvoorwaarden voor samenwerking.",
       "outcomes": [
         {
           "id": "c5f46af8-bb3c-439e-9a45-5abf2e7062c8",
@@ -226,7 +226,7 @@
     {
       "id": "b642ae78-23cf-406b-9047-630e8412219a",
       "name": "Vraagarticulatie",
-      "description": "",
+      "description": "Bij bedrijven ophalen welke ontwikkelvragen er spelen. Signalen, ambities en uitdagingen in kaart brengen, analyseren met canvas-methodieken en de uitkomst bij het bedrijf valideren.",
       "outcomes": [
         {
           "id": "6468ae3b-7a6c-4a8d-814f-ebe24f65e533",
@@ -431,7 +431,7 @@
     {
       "id": "36fcbe30-01dc-43bb-8971-32907be050c2",
       "name": "Waardepropositie samenstellen",
-      "description": "",
+      "description": "Een waardepropositie ontwerpen die aansluit bij de ambities van bedrijven of individuen. Doelgroepen, leerstijlen en persona’s bepalen hoe het ontwikkelpad eruitziet en waar draagvlak ontstaat.",
       "outcomes": [
         {
           "id": "bd073925-7ae2-48c7-a0a3-beacf3f94154",
@@ -596,7 +596,7 @@
     {
       "id": "e7fd795d-99e8-4903-9aba-49d50e7c50cd",
       "name": "Skills Intelligence",
-      "description": "",
+      "description": "Skillsgaps van doelgroepen analyseren en skillsframeworks zoals EQF en ESCO toepassen, om keuzes in het ontwerp van LLO-trajecten te onderbouwen.",
       "outcomes": [
         {
           "id": "6d3c6b8c-2d85-4b5b-bea3-e65a8621b115",
@@ -714,7 +714,7 @@
     {
       "id": "9e79c72a-2147-46dc-807e-3f4d020d523b",
       "name": "Leeruitkomsten opstellen",
-      "description": "",
+      "description": "Taakgerichte leeruitkomsten formuleren in verantwoordelijkheid, vaardigheden en kennis, ze koppelen aan skillsframeworks en mogelijkheden voor erkenning benutten.",
       "outcomes": [
         {
           "id": "0e117743-3c93-4419-9867-eeb3db5a76da",
@@ -842,7 +842,7 @@
     {
       "id": "5b35c97a-a997-4189-93a1-2b7eaa62f894",
       "name": "Toetsing en validatie",
-      "description": "",
+      "description": "Evaluatie en validatie van verworven skills ontwerpen, vaststellen welke leeruitkomsten zijn behaald en de resultaten verwerken in het vervolg van het ontwikkelpad.",
       "outcomes": [
         {
           "id": "5a46a468-d597-431b-ae57-33bc6d59dbc4",
@@ -960,7 +960,7 @@
     {
       "id": "bf5158a6-bc63-4f4c-8cd3-02a2b0843c35",
       "name": "Digitaal erkennen",
-      "description": "",
+      "description": "De waarde van badges en digitale certificering uitleggen, een passende vorm van erkenning kiezen, een digitale badge ontwerpen en die verbinden aan motivatie en loopbaan.",
       "outcomes": [
         {
           "id": "fc1da45a-5113-4243-8fd7-c54189ac65ee",
@@ -1115,7 +1115,7 @@
     {
       "id": "c2128600-cc3f-4393-be2f-352a9e5f764d",
       "name": "Arrangeren LLO-trajecten",
-      "description": "",
+      "description": "Bestaand aanbod inventariseren en beoordelen, aanbieders selecteren en op basis van de vraag een leertraject samenstellen met een logische fasering.",
       "outcomes": [
         {
           "id": "aed92a90-786e-4b0f-8df5-a444b140fbc5",
@@ -1253,7 +1253,7 @@
     {
       "id": "7d161ea5-cd13-4148-9199-4b8e875370da",
       "name": "Uitvoeren LLO-trajecten",
-      "description": "",
+      "description": "LLO-trajecten uitvoeren in het regionale LLO-ecosysteem, tijdens het traject verworven skills evalueren en valideren, en het ontwikkelpad met partners in de regio verankeren.",
       "outcomes": [
         {
           "id": "df94fe4d-711c-44c3-acc2-cdb1e72d28bb",
@@ -1381,7 +1381,7 @@
     {
       "id": "1150b7c2-6cff-44af-b257-db96156098cb",
       "name": "Volwassenendidactiek",
-      "description": "",
+      "description": "Doelgroepen en leerstijlen bepalen, ontwikkeldoelen koppelen aan gedragsverandering en eigenaarschap bij volwassen deelnemers stimuleren.",
       "outcomes": [
         {
           "id": "f0309720-66ed-41f9-8cce-ccfa63c63a8b",
@@ -1499,7 +1499,7 @@
     {
       "id": "118ba956-3edd-4126-bca2-a4d198c8764e",
       "name": "Loopbaanperspectief",
-      "description": "",
+      "description": "Laten zien wat LLO-trajecten en digitale certificering bijdragen aan de loopbaan van deelnemers en aan hun positie op de arbeidsmarkt.",
       "outcomes": [
         {
           "id": "04ac07e4-14ea-4484-bcdf-8c894ca6c1e6",
@@ -1580,7 +1580,7 @@
     {
       "id": "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa",
       "name": "Financiering LLO",
-      "description": "",
+      "description": "De randvoorwaarden kennen en benoemen voor effectieve publiek-private samenwerking rond LLO.",
       "outcomes": [
         {
           "id": "2f695064-0626-4699-b969-267882ee85ff",
@@ -1624,7 +1624,7 @@
     {
       "id": "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0",
       "name": "Digitale ondersteuning LLO",
-      "description": "",
+      "description": "Digitale hulpmiddelen inzetten bij LLO: canvas-tools om trajecten te analyseren, positioneren en ontwikkelen, en badgebeschrijvingen voor digitale certificering.",
       "outcomes": [
         {
           "id": "4022b715-4cd5-4011-ab66-9f3a44017aeb",
@@ -1721,7 +1721,8 @@
           "7d161ea5-cd13-4148-9199-4b8e875370da": "b371af92-344a-4cb0-8514-52350769d6f2",
           "1150b7c2-6cff-44af-b257-db96156098cb": "337d687c-ce45-4550-ae9b-dc9f702415df",
           "118ba956-3edd-4126-bca2-a4d198c8764e": "6b086271-9f64-46c7-8b81-beabe96e6ad5",
-          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683"
+          "41cc6f16-5187-4e4e-bd15-957ddfd2f5aa": "1f409c85-6729-447c-9a14-8b57441d4683",
+          "0fd90b9c-d5c4-49e2-8be8-8e473febfeb0": "6b086271-9f64-46c7-8b81-beabe96e6ad5"
         },
         "desired": {
           "62fc5ae4-d72e-4cd5-9b24-afdd9064e894": "1f409c85-6729-447c-9a14-8b57441d4683",
