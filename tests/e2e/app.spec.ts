@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
-import { startMapping } from './helpers';
+import { expect, type Page } from '@playwright/test';
+import { pressTab, startMapping } from './helpers';
+import { test } from './text-size';
 
 const languages = [
   {
@@ -151,26 +152,26 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   const button = menuButton(page);
   const sourceCode = page.getByRole('link', { name: /^Source code/ });
 
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(button).toBeFocused();
   await expect(sourceCode).toBeHidden();
   await page.keyboard.press('Enter');
   await expect(sourceCode).toBeVisible();
 
   for (const name of ['New', 'Open', 'Make a copy', 'Example']) {
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(page.getByRole('button', { name, exact: true })).toBeFocused();
   }
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(page.getByRole('link', { name: /^Manual/ })).toBeFocused();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(sourceCode).toBeFocused();
   await expect(sourceCode).toHaveAccessibleName(/opens in a new tab/);
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(page.getByRole('link', { name: /^Licenses/ })).toBeFocused();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(languageButton(page, 'NL')).toBeFocused();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(languageButton(page, 'EN')).toBeFocused();
 
   await page.keyboard.press('Escape');
@@ -180,7 +181,7 @@ test('operates the menu with only the keyboard', async ({ page }) => {
   // An open menu must not cover the next element that gets focus.
   await page.keyboard.press('Space');
   await expect(sourceCode).toBeVisible();
-  for (let step = 0; step < 10; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 10; step += 1) await pressTab(page);
   await expect(sourceCode).toBeHidden();
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeFocused();
 });
@@ -306,12 +307,9 @@ for (const { width, height, fontSize, sticks } of [
   { width: 320, height: 640, fontSize: 16, sticks: false },
 ]) {
   test.describe(`${width} px wide with text of ${fontSize} px`, () => {
-    test.use({ viewport: { width, height } });
+    test.use({ viewport: { width, height }, textSize: fontSize });
 
     test('never covers what has focus', async ({ page }) => {
-      // The setting of the browser itself, because media queries ignore a font size on the page.
-      const browser = await page.context().newCDPSession(page);
-      await browser.send('Page.setFontSizes', { fontSizes: { standard: fontSize } });
       await startMapping(page);
       await page.getByRole('main').evaluate((main) => {
         for (let count = 0; count < 40; count += 1) {
@@ -330,7 +328,7 @@ for (const { width, height, fontSize, sticks } of [
         ['Shift+Tab', probes.first()],
       ] as const) {
         for (let step = 1; step < 40; step += 1) {
-          await page.keyboard.press(key);
+          await pressTab(page, key);
           const covered = await page.evaluate(() => {
             const box = (element: Element | null) => element?.getBoundingClientRect();
             const focused = box(document.activeElement);
@@ -383,6 +381,12 @@ for (const { locale, language, sections } of languages) {
         }
       });
 
+      test('has lists to choose from that are large enough to tap', async ({ page }) => {
+        await startMapping(page, '#levels');
+        const height = (await page.getByRole('combobox').boundingBox())?.height;
+        expect(Math.round(height ?? 0)).toBeGreaterThanOrEqual(smallest);
+      });
+
       test('fits, with everything large enough to tap', async ({ page }) => {
         await startMapping(page);
         expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(touch);
@@ -412,9 +416,11 @@ for (const { locale, language, sections } of languages) {
         }
         for (const target of targets) {
           const box = await target.boundingBox();
+          // Firefox gives 43.99997 for 44 px, because it calculates with less precise numbers.
+          const round = (length = 0) => Math.round(length * 1000) / 1000;
           const label = await target.innerText();
-          expect(box?.width, `width of ${label}`).toBeGreaterThanOrEqual(smallest);
-          expect(box?.height, `height of ${label}`).toBeGreaterThanOrEqual(smallest);
+          expect(round(box?.width), `width of ${label}`).toBeGreaterThanOrEqual(smallest);
+          expect(round(box?.height), `height of ${label}`).toBeGreaterThanOrEqual(smallest);
           expect(box?.x, `left of ${label}`).toBeGreaterThanOrEqual(0);
           expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(viewport.width);
         }

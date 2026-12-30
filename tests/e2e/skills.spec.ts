@@ -4,11 +4,13 @@ import { createScale } from '../../src/core/fixtures/scale';
 import { limits } from '../../src/core/limits';
 import {
   downloadRoute,
+  isChromium,
   expectAccessible,
   expectSameContent,
   measureOverflow,
   openFile,
   pickerRoute,
+  pressTab,
   saveFile,
   skillNames as names,
   startMapping,
@@ -63,7 +65,7 @@ test('adds, renames, moves and removes skills with only the keyboard', async ({ 
   await expect(names(page)).toHaveText(['Baking', 'Serving', 'Cleaning']);
   await expect(button(page, 'Rename: Serving')).toBeFocused();
 
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(button(page, 'Move up: Serving')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(names(page)).toHaveText(['Serving', 'Baking', 'Cleaning']);
@@ -74,7 +76,7 @@ test('adds, renames, moves and removes skills with only the keyboard', async ({ 
   await page.keyboard.press('Enter');
   await expect(names(page)).toHaveText(['Serving', 'Baking', 'Cleaning']);
 
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   for (const position of [2, 3]) {
     await page.keyboard.press('Space');
     await expect(announcement(page)).toHaveText(`“Serving” is now at position ${position} of 3.`);
@@ -237,7 +239,7 @@ test('brings back the last valid name after leaving an empty or too long one', a
     await expect(nameField(page)).toHaveAttribute('aria-invalid', 'true');
     // Nobody is stopped while typing.
     await expect(nameField(page)).toHaveValue(text);
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(nameField(page)).toBeHidden();
     await expect(names(page)).toHaveText(['Baking']);
     await expect(page.getByText(reason)).toBeHidden();
@@ -256,12 +258,16 @@ test('restores the name from before renaming after emptying it letter by letter'
 }) => {
   await startMapping(page);
   await addSkills(page, 'Baking');
-  for (const key of ['Enter', 'Escape', 'Tab']) {
+  for (const press of [
+    () => page.keyboard.press('Enter'),
+    () => page.keyboard.press('Escape'),
+    () => pressTab(page),
+  ]) {
     await button(page, 'Rename: Baking').click();
     await page.keyboard.press('End');
     for (let count = 0; count < 'Baking'.length; count += 1) await page.keyboard.press('Backspace');
     await expect(nameField(page)).toHaveValue('');
-    await page.keyboard.press(key);
+    await press();
     await expect(nameField(page)).toBeHidden();
     await expect(names(page)).toHaveText(['Baking']);
   }
@@ -384,6 +390,16 @@ test('gives the focus to the skill when undo moves it and closes its name field'
   await button(page, 'Rename: Selling').click();
   await expect(nameField(page)).toBeFocused();
   await page.keyboard.press('ControlOrMeta+z');
+  if (!isChromium(page)) {
+    // Only Chromium tells a field that it moves. In the others the field stays open, with the focus.
+    await expect(names(page)).toHaveText(['Baking', 'Cleaning']);
+    await expect(nameField(page)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(names(page)).toHaveText(['Baking', 'Selling', 'Cleaning']);
+    await expect(nameField(page)).toBeHidden();
+    await expect(button(page, 'Rename: Selling')).toBeFocused();
+    return;
+  }
   await expect(names(page)).toHaveText(['Baking', 'Selling', 'Cleaning']);
   await expect(nameField(page)).toBeHidden();
   await expect(button(page, 'Selling')).toBeFocused();

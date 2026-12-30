@@ -7,6 +7,7 @@ import {
   saveFile,
   skillNames,
   startMapping,
+  pressEnd,
   tabTo,
 } from './helpers';
 import { readChart } from './read-chart';
@@ -285,7 +286,7 @@ for (const texts of variants) {
       await expect(page.getByRole('main')).toBeFocused();
 
       await tabTo(page, titleField(page, texts));
-      await page.keyboard.press('End');
+      await pressEnd(page);
       await page.keyboard.type('!');
       await tabTo(page, button(page, 'Menu'), 'Shift+Tab');
       await page.keyboard.press('Enter');

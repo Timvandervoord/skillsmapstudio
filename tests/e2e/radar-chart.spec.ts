@@ -6,11 +6,13 @@ import { workshop, workshopIds } from '../../src/core/fixtures/workshop';
 import { limits } from '../../src/core/limits';
 import type { SkillsMap } from '../../src/core/schema';
 import {
+  clickWithFocus,
   downloadRoute,
   expectAccessible,
   expectSameContent,
   measureOverflow,
   openFile,
+  pressTab,
   saveFile,
   tabTo,
 } from './helpers';
@@ -169,7 +171,7 @@ test('leaves skills out of the chart, but not out of the table', async ({ page }
   // With 3 skills there is a chart, with 2 there is an explanation.
   await checkbox(page, 'Consulting').uncheck();
   await expect(inChart(page, '3 of 6 skills', { exact: true })).toHaveCount(1);
-  await checkbox(page, 'Purchasing').click();
+  await clickWithFocus(checkbox(page, 'Purchasing'), 'Space');
   await expect(chart(page)).toHaveCount(0);
   await expect(main(page)).toContainText('needs at least 3 skills. Choose below');
   await expect(button(page, 'Download PNG')).toHaveCount(0);
@@ -444,7 +446,7 @@ test('explains that an image did not work, and changes nothing', async ({ page }
     HTMLCanvasElement.prototype.toBlob = (callback) => callback(null);
     addEventListener('repair', () => (HTMLCanvasElement.prototype.toBlob = original));
   });
-  await button(page, 'Download PNG').click();
+  await clickWithFocus(button(page, 'Download PNG'));
   const failure = 'The image could not be made. Nothing was downloaded. Try again.';
   await expect(main(page).getByText(failure)).toBeVisible();
   await expect(button(page, 'Download PNG')).toHaveAccessibleDescription(failure);
@@ -493,9 +495,11 @@ test('works with only the keyboard', async ({ page }) => {
   // The chart is wider than the screen, so the keyboard can scroll it.
   const box = page.getByRole('group', { name: 'Radar chart, scrolls sideways', exact: true });
   await tabTo(page, box);
-  await page.keyboard.press('ArrowRight');
+  // WebKit scrolls as long as the key is down, so a key press without duration does nothing there.
+  await page.keyboard.down('ArrowRight');
   await expect.poll(() => box.evaluate(({ scrollLeft }) => scrollLeft)).toBeGreaterThan(0);
-  await page.keyboard.press('Tab');
+  await page.keyboard.up('ArrowRight');
+  await pressTab(page);
   await expect(button(page, 'Download PNG')).toBeFocused();
   const started = page.waitForEvent('download');
   await page.keyboard.press('Enter');

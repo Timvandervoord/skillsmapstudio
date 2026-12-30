@@ -134,7 +134,7 @@
   /* Room for everything in one row, with the number and the buttons next to the fields */
   @container (width >= 56rem) {
     .level {
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: start;
     }
 

@@ -8,9 +8,12 @@ import { createLargeMap } from '../../src/state/fixtures/large-map';
 import {
   expectAccessible,
   expectSameContent,
+  getBrowserName,
+  isChromium,
   measureOverflow,
   openFile,
   pickerRoute,
+  pressTab,
   readAutosave,
   saveFile,
   startMapping,
@@ -81,18 +84,42 @@ function createMatrix(skillCount: number, roleCount: number): SkillsMap {
 
 /** Checks that nothing lies on top of an element, at its middle and close to its corners. */
 async function expectUncovered(target: Locator): Promise<void> {
-  const covered = await target.evaluate((element) => {
-    const { left, right, top, bottom } = element.getBoundingClientRect();
-    const points = [
-      [(left + right) / 2, (top + bottom) / 2],
-      [left + 6, top + 6],
-      [right - 6, top + 6],
-      [left + 6, bottom - 6],
-      [right - 6, bottom - 6],
-    ] as const;
-    return points.filter(([x, y]) => !element.contains(document.elementFromPoint(x, y)));
-  });
+  const covered = await target.evaluate(
+    (element, isWebKit) => {
+      // Right after scrolling, WebKit on a Mac has its scrollbars on top of the edges for a moment. There
+      // it finds the matrix itself or the cell below a header, although the screen is right.
+      const isScrollbar = (found: Element | null, x: number, y: number) => {
+        const matrix = element.closest('.matrix');
+        if (!isWebKit || !matrix?.contains(found)) return false;
+        const edge = matrix.getBoundingClientRect();
+        return x > edge.right - 16 || y > edge.bottom - 16;
+      };
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      const points = [
+        [(left + right) / 2, (top + bottom) / 2],
+        [left + 6, top + 6],
+        [right - 6, top + 6],
+        [left + 6, bottom - 6],
+        [right - 6, bottom - 6],
+      ] as const;
+      return points.filter(([x, y]) => {
+        const found = document.elementFromPoint(x, y);
+        return !element.contains(found) && !isScrollbar(found, x, y);
+      });
+    },
+    getBrowserName(target.page()) === 'webkit',
+  );
   expect(covered).toEqual([]);
+}
+
+/** Checks that an element is cut off. Only Chromium counts that as not in the viewport. */
+async function expectOutOfSight(target: Locator): Promise<void> {
+  if (isChromium(target.page())) await expect(target).not.toBeInViewport();
+  const isVisible = await target.evaluate((element) => {
+    const { left, right, top, bottom } = element.getBoundingClientRect();
+    return element.contains(document.elementFromPoint((left + right) / 2, (top + bottom) / 2));
+  });
+  expect(isVisible).toBe(false);
 }
 
 test('explains what is needed as long as there are no skills or roles', async ({ page }) => {
@@ -163,7 +190,7 @@ test('changes the name and description of a role, and nothing else', async ({ pa
   const name = field(page, 'Pastry chef', 'Name');
   await name.fill('');
   await expect(name).toHaveAccessibleDescription(/^Enter a name/);
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(name).toHaveValue('Pastry chef');
 
   // Typing in one field is one step.
@@ -262,7 +289,9 @@ test('shows the whole choice of a cell in a tooltip', async ({ page }) => {
   expect(await getTooltip(name)).toBe('not rated yet');
   await undo(page);
 
-  // Screen readers already get the choice as the value, so for them the tooltips change nothing.
+  // Screen readers already get the choice as the value, so for them the tooltips change nothing. Only
+  // Chromium shows a test what it gives to them.
+  if (!isChromium(page)) return;
   const browser = await page.context().newCDPSession(page);
   const listAccessible = async () => {
     const { nodes } = await browser.send('Accessibility.getFullAXTree');
@@ -540,7 +569,7 @@ for (const { width, height } of [
         ['Shift+Tab', 12],
       ] as const) {
         for (let step = 0; step < steps; step += 1) {
-          await page.keyboard.press(key);
+          await pressTab(page, key);
           await expectUncovered(page.locator(':focus'));
           await expectUncovered(skill25);
         }
@@ -551,12 +580,12 @@ for (const { width, height } of [
       }
       await cell(page, 'Skill 24, Role 29, desired').focus();
       for (let step = 0; step < 4; step += 1) {
-        await page.keyboard.press('Tab');
+        await pressTab(page);
         await expectUncovered(page.locator(':focus'));
       }
       await cell(page, 'Skill 25, Role 0, current').focus();
       for (let step = 0; step < 4; step += 1) {
-        await page.keyboard.press('Shift+Tab');
+        await pressTab(page, 'Shift+Tab');
         await expectUncovered(page.locator(':focus'));
       }
       expect(await measureOverflow(page)).toBe(0);
@@ -614,7 +643,7 @@ test('does not scroll back to the cell with the focus when the user returns to t
     expect(await getScroll()).toBe(800);
   }
   // Moving the focus still scrolls.
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(cell(page, 'Skill 1, Role 1, desired')).toBeFocused();
   await expectUncovered(page.locator(':focus'));
 });
@@ -623,24 +652,29 @@ test('skips the matrix with one key press', async ({ page }) => {
   await openMapping(page, createMatrix(50, 30));
   const skip = button(page, 'Skip the matrix');
   const link = page.getByRole('navigation').getByRole('link', { name: 'Mapping' });
-  await expect(skip).not.toBeInViewport();
+  await expectOutOfSight(skip);
   await rolesToggle(page).focus();
   await tabTo(page, button(page, 'Only desired'));
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(skip).toBeFocused();
   await expectUncovered(skip);
   await page.keyboard.press('Enter');
   await expect(link).toBeFocused();
   await expect(page).toHaveURL(/#mapping$/);
-  await expect(skip).not.toBeInViewport();
-  await page.keyboard.press('Tab');
+  await expectOutOfSight(skip);
+  await pressTab(page);
   await expect(
     page.getByRole('navigation').getByRole('link', { name: 'Skills profile' }),
   ).toBeFocused();
 
   // Without skipping, the first skill is next.
   await skip.focus();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
+  // Firefox also stops at a part of the page that scrolls, so that the arrow keys work there.
+  if (getBrowserName(page) === 'firefox') {
+    await expect(table(page).locator('..')).toBeFocused();
+    await pressTab(page);
+  }
   await expect(button(page, 'Skill 0')).toBeFocused();
 });
 
@@ -659,12 +693,12 @@ test('works with only the keyboard', async ({ page }) => {
   // The list to choose from jumps to what someone types.
   await page.keyboard.type('2');
   await expect(chosen(page, 'Baking, Driver, desired')).toHaveText('2 All');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(button(page, 'Selling')).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Escape');
   await expect(button(page, 'Selling')).toBeFocused();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await page.keyboard.type('0');
   await expect(chosen(page, 'Selling, Driver, current')).toHaveText('0 None');
 

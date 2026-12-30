@@ -1,7 +1,8 @@
-import type { Page } from '@playwright/test';
+import { type Page, test } from '@playwright/test';
 import { testId } from '../../src/core/fixtures/bakery';
 import { workshop } from '../../src/core/fixtures/workshop';
 import type { OutcomeRow, SkillsMap } from '../../src/core/schema';
+import { isChromium } from './helpers';
 import { readPdf } from './read-pdf';
 
 /** What there is to print at one moment. */
@@ -20,12 +21,24 @@ declare global {
       papers: Paper[];
       /** The same for each call of `window.print()`, with the report only. */
       calls: (Paper | undefined)[];
+      /** Reads what the page shows now. */
+      read: () => Paper;
     };
   }
 }
 
 /** Call this before the page opens. */
 export async function watchPrinting(page: Page): Promise<void> {
+  // Without a window, Firefox waits forever for an answer and WebKit does nothing at all. This does
+  // what both do around the window to print. In Chromium it is the real function.
+  if (!isChromium(page)) {
+    await page.addInitScript(() => {
+      window.print = () => {
+        dispatchEvent(new Event('beforeprint'));
+        dispatchEvent(new Event('afterprint'));
+      };
+    });
+  }
   await page.addInitScript(() => {
     const read = (text: string): Paper => ({
       title: document.title,
@@ -35,7 +48,7 @@ export async function watchPrinting(page: Page): Promise<void> {
         .map((line) => line.trim())
         .filter((line) => line !== ''),
     });
-    window.printing = { papers: [], calls: [] };
+    window.printing = { papers: [], calls: [], read: () => read(document.body.innerText) };
     // These styles only change when the browser really makes pages, after `beforeprint`.
     matchMedia('print').addEventListener('change', ({ matches }) => {
       if (matches) window.printing.papers.push(read(document.body.innerText));
@@ -49,12 +62,29 @@ export async function watchPrinting(page: Page): Promise<void> {
   });
 }
 
-/** Lets the browser print, as with Ctrl+P or Cmd+P. */
-export async function printWithBrowser(page: Page): Promise<Paper & { pages: string[] }> {
+/**
+ * Lets the browser print, as with Ctrl+P or Cmd+P. Only Chromium can make pages without a window. The
+ * other browsers show the styles for paper, with the same events around it, and give no pages.
+ */
+export async function printWithBrowser(page: Page): Promise<Paper & { pages?: string[] }> {
+  if (!isChromium(page)) {
+    await showPaper(page);
+    const shown = await page.evaluate(() => window.printing.read());
+    await hidePaper(page);
+    return shown;
+  }
   const pdf = await page.pdf({ preferCSSPageSize: true, format: 'A4' });
   const paper = await page.evaluate(() => window.printing.papers.at(-1));
   if (!paper) throw new Error('The browser did not print');
   return { ...paper, pages: readPdf(pdf) };
+}
+
+/** Gives the text on each page of paper. Skips the test in a browser that cannot make pages. */
+export async function printPages(page: Page): Promise<string[]> {
+  test.skip(!isChromium(page), 'Only Chromium can make a PDF without a window');
+  const { pages } = await printWithBrowser(page);
+  if (!pages) throw new Error('The browser made no pages');
+  return pages;
 }
 
 /** Gives what was ready to print, for each time that the app asked the browser for it. */

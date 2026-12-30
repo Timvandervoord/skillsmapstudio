@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { downloadRoute, pickerRoute, startMapping } from './helpers';
+import { downloadRoute, pickerRoute, pressTab, startMapping, tabTo } from './helpers';
 
 // Only real clicks and key presses, because `fill` also works on a field that a user cannot reach.
 
@@ -21,15 +21,6 @@ async function typeTitle(page: Page, text: string): Promise<void> {
   await page.keyboard.type(text);
 }
 
-/** Presses Tab until something has the focus, as someone without a mouse does. */
-async function tabTo(page: Page, target: ReturnType<typeof button>): Promise<void> {
-  for (let step = 0; step < 25; step += 1) {
-    if (await target.evaluate((element) => element === document.activeElement)) return;
-    await page.keyboard.press('Tab');
-  }
-  throw new Error('The Tab key does not reach this element');
-}
-
 test('goes from the start window to a saved file and back with only the keyboard', async ({
   page,
 }) => {
@@ -39,7 +30,7 @@ test('goes from the start window to a saved file and back with only the keyboard
   await page.keyboard.press('Enter');
   await tabTo(page, title(page));
   await page.keyboard.type('Bakery');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await page.keyboard.type('Everyone in the shop');
   await expect(description(page)).toHaveValue('Everyone in the shop');
 

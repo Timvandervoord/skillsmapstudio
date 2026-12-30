@@ -1,7 +1,54 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import type { SkillsMap } from '../../src/core/schema';
+
+/** The browser that runs the test: `chromium`, `firefox` or `webkit`. */
+export function getBrowserName(page: Page): string {
+  return page.context().browser()?.browserType().name() ?? '';
+}
+
+export const isChromium = (page: Page): boolean => getBrowserName(page) === 'chromium';
+
+/**
+ * On a Mac, WebKit and Safari follow the setting of macOS: a click does not give a button, link or
+ * checkbox the focus, and Tab passes them by. With Option it does reach them.
+ */
+const isSafariOnMac = (page: Page): boolean =>
+  getBrowserName(page) === 'webkit' && process.platform === 'darwin';
+
+/** Goes to the next element that can have the focus, or the previous one, as in this browser. */
+export async function pressTab(page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab'): Promise<void> {
+  await page.keyboard.press(isSafariOnMac(page) ? `Alt+${key}` : key);
+  if (getBrowserName(page) !== 'firefox') return;
+  // Without a window, Firefox comes back from its toolbar in the middle of the page, on every site. A
+  // user comes back at the start, or at the end with Shift. The selection is where Firefox goes on.
+  await page.evaluate((isForward) => {
+    const { activeElement, body } = document;
+    if (activeElement === body)
+      getSelection()?.collapse(body, isForward ? 0 : body.childNodes.length);
+  }, key === 'Tab');
+}
+
+/** Puts the cursor at the end of a line. On a Mac, the End key only scrolls in Safari. */
+export async function pressEnd(page: Page): Promise<void> {
+  await page.keyboard.press(isSafariOnMac(page) ? 'Meta+ArrowRight' : 'End');
+}
+
+/**
+ * Clicks on something that has to keep the focus or get it back. Where a click does not give the
+ * focus, there is nothing to give back. The user who needs that focus works with the keyboard there.
+ */
+export async function clickWithFocus(target: Locator, key = 'Enter'): Promise<void> {
+  if (isSafariOnMac(target.page())) await target.press(key);
+  else await target.click();
+}
+
+/** Checks that a click left the focus where this browser puts it: on the target, or else nowhere. */
+export async function expectFocusOfClick(target: Locator): Promise<void> {
+  const page = target.page();
+  await expect(isSafariOnMac(page) ? page.locator('body') : target).toBeFocused();
+}
 
 /** Opens the app and starts a new mapping, in the language of the browser. */
 export async function startMapping(page: Page, hash = ''): Promise<void> {
@@ -90,8 +137,10 @@ export const pickerRoute: FileRoute = {
   name: 'with the File System Access API',
   canWriteAgain: true,
 
-  prepare: (page) =>
-    page.addInitScript(() => {
+  prepare: (page) => {
+    // Firefox and Safari do not have this API, so there no user comes here.
+    test.skip(!isChromium(page), 'Only Chromium has the File System Access API');
+    return page.addInitScript(() => {
       const control: Window['fakePickers'] = {
         open: 'work',
         save: 'work',
@@ -131,7 +180,8 @@ export const pickerRoute: FileRoute = {
           return chooseFile(suggestedName, { create: true });
         },
       });
-    }),
+    });
+  },
 
   async save(page, action) {
     let before: StoredFile[] | undefined;
@@ -271,10 +321,14 @@ export function measureOverflow(page: Page): Promise<number> {
 }
 
 /** Presses Tab until something has the focus, as someone without a mouse does. */
-export async function tabTo(page: Page, target: Locator, key = 'Tab'): Promise<void> {
+export async function tabTo(
+  page: Page,
+  target: Locator,
+  key: 'Tab' | 'Shift+Tab' = 'Tab',
+): Promise<void> {
   for (let step = 0; step < 60; step += 1) {
     if (await target.evaluate((element) => element === document.activeElement)) return;
-    await page.keyboard.press(key);
+    await pressTab(page, key);
   }
   throw new Error('The Tab key does not reach this element');
 }

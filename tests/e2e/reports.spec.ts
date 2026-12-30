@@ -5,10 +5,19 @@ import { createScale } from '../../src/core/fixtures/scale';
 import { workshop } from '../../src/core/fixtures/workshop';
 import { limits } from '../../src/core/limits';
 import type { SkillsMap } from '../../src/core/schema';
-import { downloadRoute, expectSameContent, openFile, saveFile, startMapping } from './helpers';
+import {
+  clickWithFocus,
+  isChromium,
+  downloadRoute,
+  expectSameContent,
+  openFile,
+  saveFile,
+  startMapping,
+} from './helpers';
 import {
   createRow,
   hidePaper,
+  printPages,
   printWithBrowser,
   readPrintCalls,
   showPaper,
@@ -48,6 +57,16 @@ const choice = (page: Page, group: string, name: 'Role' | 'Rating') =>
     .getByRole('group', { name: group, exact: true })
     .getByRole('combobox', { name, exact: true });
 const withoutSpaces = (text: string) => text.replace(/\s/g, '');
+
+/**
+ * Checks all text on paper. Every browser has its own rules for the space around the parts of a table
+ * and an image, so outside Chromium only the text itself and its order count.
+ */
+function expectLines(page: Page, actual: string[], expected: string[]): void {
+  const flatten = (lines: string[]) => withoutSpaces(lines.join('')).replaceAll('|', '');
+  if (isChromium(page)) expect(actual).toEqual(expected);
+  else expect(flatten(actual)).toBe(flatten(expected));
+}
 
 async function goTo(page: Page, section: string): Promise<void> {
   await page.getByRole('navigation').getByRole('link', { name: section, exact: true }).click();
@@ -205,8 +224,9 @@ for (const locale of ['nl-NL', 'en-GB'] as const) {
       await main(page).getByRole('combobox').nth(1).selectOption({ index: 0 });
       const { title, lines, pages } = await printWithBrowser(page);
       expect(title).toBe(texts.profileTitle);
-      expect(lines).toEqual(texts.profile);
+      expectLines(page, lines, texts.profile);
       // It is not only in the page, but also in the PDF.
+      if (!pages) return;
       expect(pages).toHaveLength(1);
       expect(pages[0]).toContain('KnowsthehouserulesTypeO');
     });
@@ -215,7 +235,8 @@ for (const locale of ['nl-NL', 'en-GB'] as const) {
       await openAt(page, workshopWithRows, texts.gapsSection);
       const { title, lines, pages } = await printWithBrowser(page);
       expect(title).toBe(texts.gapsTitle);
-      expect(lines).toEqual(texts.gaps);
+      expectLines(page, lines, texts.gaps);
+      if (!pages) return;
       expect(pages).toHaveLength(2);
       const text = pages.join('');
       for (const { name } of workshop.skills) expect(text).toContain(withoutSpaces(name));
@@ -256,7 +277,7 @@ test('uses the role and the kind of rating that the user chose', async ({ page }
     expect.arrayContaining(['From: Planner, current', 'To: Supervisor, desired']),
   );
   const table = lines.indexOf('Gap for each skill');
-  expect(lines.slice(table)).toEqual([
+  expectLines(page, lines.slice(table), [
     'Gap for each skill',
     'Total gap: 6 levels',
     '1 skill is not rated yet and does not count.',
@@ -384,8 +405,9 @@ for (const { section, title } of [
   test(`prints with the button in the ${section}, and goes on afterwards`, async ({ page }) => {
     await openAt(page, workshopWithRows, section);
     const print = button(page, 'Print');
-    await print.click();
-    // This is the real window.print(): the report has to be complete before the page waits.
+    await clickWithFocus(print);
+    await expect(print).toBeFocused();
+    // In Chromium this is the real window.print(): the report has to be complete before the page waits.
     const [printed] = await readPrintCalls(page);
     expect(printed?.title).toBe(title);
     expect(printed?.lines.join(' ')).toContain('Places an order');
@@ -394,7 +416,8 @@ for (const { section, title } of [
 
     await expect(page.locator('article')).toHaveCount(0);
     await expect(page).toHaveTitle(`${section} – SkillsMapStudio`);
-    await expect(print).toBeFocused();
+    // The other browsers do not print here but show the paper, and that hides the button.
+    if (isChromium(page)) await expect(print).toBeFocused();
     await expect(button(page, 'Undo')).toHaveAttribute('aria-disabled', 'true');
     await button(page, 'Planning').click();
     await page.getByRole('complementary').getByRole('textbox', { name: 'Name' }).fill('Schemes');
@@ -528,11 +551,13 @@ for (const width of [1440, 390]) {
       expect(title).toBe(`${section} – SkillsMapStudio`);
       expect(lines[0]).toBe('Workshop');
       expect(lines).toContain(section);
+      const others = [notice, 'Gap analysis', 'Export', 'SkillsMapStudio'];
+      for (const other of others) expect(lines.join(' ')).not.toContain(other);
       // From the PDF, because the name of a level is in a field.
-      expect(pages.join('')).toContain(withoutSpaces(text));
-      expect(pages[0]).toContain(section);
-      for (const other of [notice, 'Gap analysis', 'Export', 'SkillsMapStudio']) {
-        expect(pages.join('')).not.toContain(withoutSpaces(other));
+      if (pages) {
+        expect(pages.join('')).toContain(withoutSpaces(text));
+        expect(pages[0]).toContain(section);
+        for (const other of others) expect(pages.join('')).not.toContain(withoutSpaces(other));
       }
       await expect(page.getByRole('navigation')).toBeVisible();
       await expect(page.getByText(notice)).toBeVisible();
@@ -605,9 +630,9 @@ test('leaves what only works on a screen off the paper of the other parts', asyn
 
 test('gives the same pages from a phone', async ({ page }) => {
   await openAt(page, workshopWithRows, 'Gap analysis');
-  const { pages } = await printWithBrowser(page);
+  const pages = await printPages(page);
   await page.setViewportSize({ width: 390, height: 800 });
-  expect((await printWithBrowser(page)).pages).toEqual(pages);
+  expect(await printPages(page)).toEqual(pages);
 });
 
 test('shows HTML on paper as text', async ({ page }) => {
@@ -670,7 +695,7 @@ test('repeats the headers of a table on every page', async ({ page }) => {
     },
     'Gap analysis',
   );
-  const { pages } = await printWithBrowser(page);
+  const pages = await printPages(page);
   const header = 'SkillGapFrom,current:RoleATo,desired:RoleAStatus';
   const status = /Notmetyet|Met(?!i)/;
   const withTable = pages.filter((text) => status.test(text));
@@ -714,7 +739,7 @@ test('keeps a learning outcome on one page, and a heading with what follows', as
   );
   for (const section of ['Skills profile', 'Gap analysis']) {
     await goTo(page, section);
-    const { pages } = await printWithBrowser(page);
+    const pages = await printPages(page);
     expect(pages.length).toBeGreaterThan(5);
     for (const [index, { name }] of scale.skills.entries()) {
       for (let number = 0; number < 1 + (index % 3); number += 1) {
@@ -746,7 +771,7 @@ for (const { text, current, desired, summary } of [
   test(`keeps the name of a skill with the text that ${text}`, async ({ page }) => {
     const plans = Array.from({ length: 60 }, () => ({ current, desired }));
     await openAt(page, createScale(6, plans), 'Skills profile');
-    const { pages } = await printWithBrowser(page);
+    const pages = await printPages(page);
     expect(pages.length).toBeGreaterThan(2);
     // Divided over two pages, the name with the text is on neither of them.
     const divided = plans
@@ -790,7 +815,7 @@ for (const { text, outcomes, wholes } of [
     // One more line above it moves everything, so that the pages end at other places.
     for (const lines of [1, 2, 3, 4]) {
       await makeTitle(page, lines);
-      const { pages } = await printWithBrowser(page);
+      const pages = await printPages(page);
       expect(pages.length).toBeGreaterThan(3);
       expect(names.filter((name) => !pages.some((content) => content.includes(name)))).toEqual([]);
       for (const whole of wholes) {
@@ -806,7 +831,7 @@ test('keeps the heading and the totals with the start of the table', async ({ pa
   await openAt(page, createScale(6, plans), 'Gap analysis');
   for (const lines of [1, 2, 3, 4]) {
     await makeTitle(page, lines);
-    const { pages } = await printWithBrowser(page);
+    const pages = await printPages(page);
     const start = pages.find((content) => content.includes('Gapforeachskill'));
     expect(start).toMatch(/Gapforeachskill.*SkillGapFrom,current:.*Skill030Level0/s);
   }
@@ -830,7 +855,7 @@ for (const [skillLength, roleLength] of [
     await openAt(page, { ...map, skills, roles }, 'Gap analysis');
     for (const lines of [1, 2, 3, 4]) {
       await makeTitle(page, lines);
-      const { pages } = await printWithBrowser(page);
+      const pages = await printPages(page);
       const start = pages.find((content) => content.includes('Gapforeachskill'));
       expect(start).toMatch(/Gapforeachskill.*SkillGapFrom,current:.*Skill0long/s);
     }
@@ -846,8 +871,8 @@ test('prints the largest mapping', async ({ page }) => {
     outcomes: [[`Outcome ${index}`, limits.levels - 1] as [string, number]],
   }));
   await openAt(page, createScale(limits.levels, plans), 'Gap analysis');
-  const { pages } = await printWithBrowser(page);
-  const text = pages.join('');
+  const { lines, pages } = await printWithBrowser(page);
+  const text = pages?.join('') ?? withoutSpaces(lines.join('').replaceAll('|', ''));
   expect(text).toContain('Skill1999');
   expect(text).toContain('Outcome199');
   await expect(page.locator('article')).toHaveCount(0);

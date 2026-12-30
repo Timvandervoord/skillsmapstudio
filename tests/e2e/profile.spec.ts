@@ -10,6 +10,7 @@ import {
   expectSameContent,
   measureOverflow,
   openFile,
+  pressTab,
   readAutosave,
   saveFile,
   startMapping,
@@ -530,7 +531,7 @@ test('works with only the keyboard', async ({ page }) => {
     button(page, 'Consulting'),
     button(page, 'Reporting'),
   ]) {
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(field).toBeFocused();
   }
   await page.keyboard.press('Enter');

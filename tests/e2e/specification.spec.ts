@@ -1,20 +1,25 @@
-import { expect, test as base, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { bakery, ids, testId } from '../../src/core/fixtures/bakery';
 import { createScale, levelId } from '../../src/core/fixtures/scale';
 import { limits } from '../../src/core/limits';
 import type { LearningOutcome, OutcomeRow, Skill, SkillsMap } from '../../src/core/schema';
 import { createLargeMap } from '../../src/state/fixtures/large-map';
 import {
+  clickWithFocus,
   downloadRoute,
   expectAccessible,
   expectSameContent,
+  getBrowserName,
+  isChromium,
   measureOverflow,
   openFile,
+  pressTab,
   saveFile,
   skillNames,
   startMapping,
   tabTo,
 } from './helpers';
+import { test as base } from './text-size';
 
 /** Every test here also fails on an error that only shows in the console. */
 const test = base.extend<{ pageErrors: string[] }>({
@@ -109,7 +114,10 @@ for (const { width, role } of [
       await button(page, 'Add a learning outcome').click();
       const level = page.getByRole('combobox', { name: 'Level' });
       // A browser without a window keeps the list open after this key, so what follows needs a new one.
-      await level.click();
+      // In Firefox without a window, a click opens the list and closes it at once.
+      if (getBrowserName(page) === 'firefox') await level.press('Space');
+      else await level.click();
+      expect(await level.evaluate((element) => element.matches(':open'))).toBe(true);
       await page.keyboard.press('Escape');
       await expect(panel(page, 'Baking')).toBeVisible();
 
@@ -291,7 +299,7 @@ for (const width of [1440, 1024]) {
       await tabTo(page, button(page, 'Baking'), 'Shift+Tab');
       await keyboard.press('Enter');
       await expect(specification(page, 'Baking')).toBeFocused();
-      await keyboard.press('Tab');
+      await pressTab(page);
       await expect(button(page, 'Done')).toBeFocused();
       await keyboard.press('Enter');
       await expect(button(page, 'Edit')).toBeFocused();
@@ -303,7 +311,7 @@ for (const width of [1440, 1024]) {
       await keyboard.press('Enter');
       await expect(field(page, 'Title')).toBeFocused();
       await keyboard.type('Bakes bread');
-      await keyboard.press('Tab');
+      await pressTab(page);
       await expect(select(page, 'Level')).toBeFocused();
       await keyboard.type('3');
       await expect(select(page, 'Level').locator('option:checked')).toHaveText('3 Competent');
@@ -318,9 +326,9 @@ for (const width of [1440, 1024]) {
         const row = rowGroup(page, index + 1);
         await expect(row.getByRole('combobox', { name: 'Type' })).toBeFocused();
         await keyboard.type(letter ?? '');
-        await keyboard.press('Tab');
+        await pressTab(page);
         await keyboard.type(verb ?? '');
-        await keyboard.press('Tab');
+        await pressTab(page);
         await keyboard.type('dough');
         await expect(row).toContainText(`${verb} dough`);
       }
@@ -416,7 +424,7 @@ test('asks before removing a learning outcome with rows, and undo restores every
 }) => {
   await openFile(page, bakery);
   await button(page, 'Baking').click();
-  await button(page, 'Remove learning outcome: Bakes bread').click();
+  await clickWithFocus(button(page, 'Remove learning outcome: Bakes bread'));
   const question = page.getByRole('dialog', { name: 'Remove this learning outcome?' });
   await expect(question).toContainText('“Bakes bread” has 2 rows with text.');
   await expect(question).toContainText('Undo puts everything back.');
@@ -473,7 +481,7 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
   await addRow.click();
   await expect(rowGroup(page, 50)).toBeVisible();
   await expect(tooManyRows).toBeHidden();
-  await addRow.click();
+  await clickWithFocus(addRow);
   await expect(tooManyRows).toBeInViewport({ ratio: 1 });
   await expect(addRow).toBeFocused();
   await expect(addRow).toHaveAccessibleDescription(/at most 50 rows/);
@@ -484,7 +492,7 @@ test('explains that 50 learning outcomes or rows is the maximum', async ({ page 
   await addOutcome.click();
   await expect(field(page, 'Title')).toHaveCount(50);
   await expect(tooManyRows).toBeHidden();
-  await addOutcome.click();
+  await clickWithFocus(addOutcome);
   await expect(tooManyOutcomes).toBeInViewport({ ratio: 1 });
   await expect(addOutcome).toBeFocused();
   await expect(field(page, 'Title')).toHaveCount(50);
@@ -598,15 +606,24 @@ for (const { width, height } of [
       await openFile(page, bakery);
       await button(page, 'Baking').click();
       // Out of reach for screen readers too. Playwright itself does not look at `inert`.
-      const browser = await page.context().newCDPSession(page);
-      const { nodes } = await browser.send('Accessibility.getFullAXTree');
-      const accessible = nodes.filter(({ ignored }) => !ignored).map(({ name }) => name?.value);
-      expect(accessible).toContain('Done');
-      expect(accessible).not.toContain('Rename: Baking');
-      for (const key of ['Tab', 'Shift+Tab']) {
+      const isInert = (name: string) =>
+        page
+          .getByRole('button', { name, exact: true, includeHidden: true })
+          .evaluate((element) => element.closest('[inert]') !== null);
+      expect(await isInert('Done')).toBe(false);
+      expect(await isInert('Rename: Baking')).toBe(true);
+      // Only Chromium shows a test what it gives to screen readers.
+      if (isChromium(page)) {
+        const browser = await page.context().newCDPSession(page);
+        const { nodes } = await browser.send('Accessibility.getFullAXTree');
+        const accessible = nodes.filter(({ ignored }) => !ignored).map(({ name }) => name?.value);
+        expect(accessible).toContain('Done');
+        expect(accessible).not.toContain('Rename: Baking');
+      }
+      for (const key of ['Tab', 'Shift+Tab'] as const) {
         const seen = new Set<string>();
         for (let step = 0; step < 50; step += 1) {
-          await page.keyboard.press(key);
+          await pressTab(page, key);
           expect(await findCover(page)).toBeUndefined();
           const isBehind = await page.evaluate(
             () => document.activeElement?.closest('[inert]') !== null,
@@ -677,11 +694,9 @@ for (const { width, height, fontSize } of [
   { width: 1279, height: 800, fontSize: 28 },
 ]) {
   test.describe(`with two notices, ${width} by ${height} px and text of ${fontSize} px`, () => {
-    test.use({ viewport: { width, height } });
+    test.use({ viewport: { width, height }, textSize: fontSize });
 
     test('keeps the notices readable and the panel usable', async ({ page }) => {
-      const browser = await page.context().newCDPSession(page);
-      await browser.send('Page.setFontSizes', { fontSizes: { standard: fontSize } });
       await page.addInitScript(() => {
         LockManager.prototype.request = () => Promise.reject(new DOMException('', 'SecurityError'));
       });
@@ -722,9 +737,9 @@ for (const { width, height, fontSize } of [
 
       expect((await panel.boundingBox())?.height).toBeGreaterThan(300);
       expect(await measureOverflow(page)).toBe(0);
-      for (const key of ['Tab', 'Shift+Tab']) {
+      for (const key of ['Tab', 'Shift+Tab'] as const) {
         for (let step = 0; step < 25; step += 1) {
-          await page.keyboard.press(key);
+          await pressTab(page, key);
           // After the last element, the focus is outside the page for a moment.
           if ((await page.locator(':focus').count()) === 0) continue;
           await expect(page.locator(':focus')).toBeInViewport();

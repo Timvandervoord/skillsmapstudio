@@ -5,10 +5,12 @@ import { workshop } from '../../src/core/fixtures/workshop';
 import { limits } from '../../src/core/limits';
 import type { SkillsMap } from '../../src/core/schema';
 import {
+  clickWithFocus,
   expectAccessible,
   expectSameContent,
   measureOverflow,
   openFile,
+  pressTab,
   saveFile,
   startMapping,
   tabTo,
@@ -62,7 +64,7 @@ async function openAt(page: Page, map: SkillsMap, section: string): Promise<void
 
 async function download(page: Page, from: Locator): Promise<{ name: string; data: Buffer }> {
   const started = page.waitForEvent('download');
-  await from.click();
+  await clickWithFocus(from);
   const item = await started;
   return { name: item.suggestedFilename(), data: await readFile(await item.path()) };
 }
@@ -217,7 +219,7 @@ test('works with only the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await expect(row(page, items.profile)).toBeVisible();
   for (const name of Object.values(items)) {
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(row(page, name)).toBeFocused();
   }
   await page.keyboard.press('Escape');
@@ -227,14 +229,14 @@ test('works with only the keyboard', async ({ page }) => {
   // An open menu must not cover the next element that gets focus.
   await page.keyboard.press('Space');
   await expect(row(page, items.svg)).toBeVisible();
-  for (let step = 0; step < 5; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 5; step += 1) await pressTab(page);
   await expect(row(page, items.svg)).toBeHidden();
   await expect(exportButton(page)).not.toBeFocused();
 
   await exportButton(page).focus();
   await page.keyboard.press('Enter');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
+  await pressTab(page);
   await page.keyboard.press('Enter');
   await expect(row(page, items.gaps)).toBeHidden();
   await expect(exportButton(page)).toBeFocused();
@@ -243,7 +245,7 @@ test('works with only the keyboard', async ({ page }) => {
   ]);
 
   await page.keyboard.press('Enter');
-  for (let step = 0; step < 3; step += 1) await page.keyboard.press('Tab');
+  for (let step = 0; step < 3; step += 1) await pressTab(page);
   await expect(row(page, items.png)).toBeFocused();
   const started = page.waitForEvent('download');
   await page.keyboard.press('Space');
@@ -279,8 +281,8 @@ test('prints from another part, with the choices of the user', async ({ page }) 
     `${items.gaps} From: Planner, current. To: Supervisor, desired.`,
   );
   await row(page, items.profile).click();
-  await exportButton(page).click();
-  await row(page, items.gaps).click();
+  await clickWithFocus(exportButton(page));
+  await clickWithFocus(row(page, items.gaps));
   const calls = await readPrintCalls(page);
   expect(calls.map((call) => call?.title)).toEqual([
     'Skills profile – Workshop',
@@ -316,7 +318,7 @@ test('gives the same images as the buttons of the chart', async ({ page }) => {
       [items.png, png],
       [items.svg, svg],
     ] as const) {
-      await exportButton(page).click();
+      await clickWithFocus(exportButton(page));
       const image = await download(page, row(page, item));
       expect(image.name).toBe(original.name);
       expect(image.data.equals(original.data)).toBe(true);
@@ -333,8 +335,8 @@ test('explains everywhere that an image did not work', async ({ page }) => {
   await page.evaluate(() => {
     HTMLCanvasElement.prototype.toBlob = (callback) => callback(null);
   });
-  await exportButton(page).click();
-  await row(page, items.png).click();
+  await clickWithFocus(exportButton(page));
+  await clickWithFocus(row(page, items.png));
   const message = page.getByRole('dialog', { name: 'The image was not downloaded' });
   await expect(message).toContainText(
     'The image could not be made. Nothing was downloaded. Try again.',

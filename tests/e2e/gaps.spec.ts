@@ -10,6 +10,7 @@ import {
   expectSameContent,
   measureOverflow,
   openFile,
+  pressTab,
   readAutosave,
   saveFile,
   startMapping,
@@ -588,7 +589,7 @@ test('works with only the keyboard', async ({ page }) => {
     order(page, 'Largest gap first'),
     button(page, 'Handling complaints'),
   ]) {
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(field).toBeFocused();
   }
   await tabTo(page, choice(page, 'To', 'Role'), 'Shift+Tab');
@@ -599,8 +600,8 @@ test('works with only the keyboard', async ({ page }) => {
   await tabTo(page, order(page, 'Largest gap first'));
   await page.keyboard.press('Space');
   await expect(order(page, 'Largest gap first')).toBeFocused();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
+  await pressTab(page);
   await expect(button(page, 'Managing stock')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(panel(page)).toHaveAccessibleName('Managing stock');
@@ -609,7 +610,7 @@ test('works with only the keyboard', async ({ page }) => {
   ).toBeEditable();
   await page.keyboard.press('Escape');
   await expect(button(page, 'Managing stock')).toBeFocused();
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(button(page, 'Planning')).toBeFocused();
 });
 

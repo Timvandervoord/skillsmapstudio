@@ -46,7 +46,8 @@ Node.js 24, Svelte 5, Vite 8, TypeScript **6.0**, Zod 4, idb 8, Vitest 5, Playwr
 
 ## Commando's
 
-Na `npm ci` eenmalig `npx playwright install chromium`, anders faalt `test:e2e`.
+Na `npm ci` eenmalig `npx playwright install chromium firefox webkit`, anders faalt `test:e2e`. Delen van de e2e-tests draaien
+tegelijk met `--project` en per proces een eigen `E2E_PORT`, minstens 2 uit elkaar.
 
 ```bash
 npm run dev         # lokaal ontwikkelen
@@ -57,7 +58,7 @@ npm run lint        # ESLint, ook voor .svelte
 npm run format      # Prettier
 npm run format:check # alleen controleren
 npm run test:unit   # Vitest
-npm run test:e2e    # Playwright tegen de build
+npm run test:e2e    # Playwright tegen de build, in Chromium, Firefox en WebKit
 npm run check:public # geen vertrouwelijke bestanden of adressen in git
 npm run verify      # check:public, formaatcontrole, typecheck, lint, unit, build, e2e
 ```
@@ -72,6 +73,7 @@ src/ui/         Svelte-componenten
 src/i18n/       nl.ts, en.ts
 src/examples/   voorbeeldmapping in nl en en, alleen gebruikt door ui; de enige plek met LLO-termen
 tests/e2e/      Playwright; unittests staan naast de code als *.test.ts
+manual.*.html   gebruikershandleiding in nl en en, gewone pagina's in de build
 docs/           ontwerp, bouwplan, handleidingen
 context/        voorbeeldmateriaal, komt nooit in git
 ```

@@ -5,13 +5,16 @@ import { limits } from '../../src/core/limits';
 import { serialiseSkillsMap } from '../../src/core/skills-map-file';
 import { createLargeMap } from '../../src/state/fixtures/large-map';
 import {
+  clickWithFocus,
   downloadRoute,
   expectAccessible,
   fileRoutes,
+  getBrowserName,
   pickerRoute,
   readAutosave,
   replaceAutosave,
   startMapping,
+  tabTo,
 } from './helpers';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -350,7 +353,7 @@ test('sends the user to an earlier version of a damaged file', async ({ page }) 
   await downloadRoute.prepare(page);
   await page.goto('./');
   await downloadRoute.open(page, withFields({ skills: null }), () =>
-    button(page, 'Open a file').click(),
+    clickWithFocus(button(page, 'Open a file')),
   );
   const message = dialog(page, 'The file was not opened');
   await expect(message).toContainText(earlier.en);
@@ -492,6 +495,10 @@ test.describe('when the browser kept something unreadable', () => {
     await expectAccessible(page);
     expect(await readAutosave(page)).toEqual({ text: broken, status: 'unsaved' });
 
+    // The window gives its first button the focus. In Safari, the second click takes that away.
+    const first = question(page).getByRole('button').first();
+    if (getBrowserName(page) !== 'webkit') await expect(first).toBeFocused();
+    await tabTo(page, first);
     await page.keyboard.press('Enter');
     await expect(question(page)).toBeHidden();
     await button(page, 'New mapping').click();
@@ -562,7 +569,8 @@ test('explains that a copy would be too large', async ({ page }) => {
   const largest = serialiseSkillsMap(createLargeMap(limits.fileBytes));
   await downloadRoute.open(page, largest, () => button(page, 'Open a file').click());
   await expect(title(page)).toHaveValue('Bakery');
-  await chooseInMenu(page, 'Make a copy');
+  await clickWithFocus(button(page, 'Menu'));
+  await clickWithFocus(button(page, 'Make a copy'));
   await expect(dialog(page, 'The copy was not made')).toBeVisible();
   await expectAccessible(page);
   await page.keyboard.press('Escape');

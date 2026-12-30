@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test as base } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { downloadRoute } from './helpers';
+import { downloadRoute, expectFocusOfClick, pressTab } from './helpers';
 
 /** Every test here also fails on an error that only shows in the console. */
 const test = base.extend<{ pageErrors: string[] }>({
@@ -83,7 +83,7 @@ for (const width of [1440, 390]) {
     await press(page, dockLink(page, 'Skills profile'));
     await expect(page.getByRole('heading', { level: 2, name: 'Skills profile' })).toBeVisible();
     await expectLongPageAtTop(page);
-    await expect(dockLink(page, 'Skills profile')).toBeFocused();
+    await expectFocusOfClick(dockLink(page, 'Skills profile'));
   });
 }
 
@@ -91,7 +91,7 @@ test('starts another section at the top after Enter', async ({ page }) => {
   await openExample(page, '#gaps');
   await scrollDown(page);
   await press(page, dockLink(page, 'Gap analysis'));
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(dockLink(page, 'Levels')).toBeFocused();
   // The browser itself scrolls a little when Tab gives the dock the focus.
   expect(await readPosition(page)).toBeGreaterThan(0);

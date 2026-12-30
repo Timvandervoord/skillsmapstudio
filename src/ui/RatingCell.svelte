@@ -48,27 +48,22 @@
 
 <style>
   select {
+    /* Smaller than elsewhere, because the dash needs to fit too */
     --arrow-size: 0.625rem;
+    --arrow-margin: var(--space-1);
 
-    /* Browsers differ in the room that they keep for their own arrow, and the dash needs to fit */
-    appearance: none;
     display: block;
     width: 100%;
     height: var(--control-size);
-    padding: 0 calc(var(--arrow-size) + 1.5 * var(--space-1)) 0 var(--space-2);
+    padding: 0 calc(var(--arrow-size) + 1.5 * var(--arrow-margin)) 0 var(--space-2);
     color: var(--color-text);
     font: inherit;
     font-size: var(--font-size-small);
-    text-overflow: ellipsis;
     background-color: color-mix(
       in srgb,
       var(--color-rank-highest) var(--rank-share),
       var(--color-rank-lowest)
     );
-    background-image: url('./styles/chevron-down.svg');
-    background-repeat: no-repeat;
-    background-position: right var(--space-1) center;
-    background-size: var(--arrow-size);
     border: 1px solid var(--color-field-border);
     border-radius: var(--radius-button);
     /* Keeps what gets the focus clear of the headers that stay in place */
@@ -82,6 +77,14 @@
     text-overflow: clip;
     background-color: var(--color-surface);
     border-style: dotted;
+  }
+
+  /* The browser's own arrow keeps its room here, which would leave none for the dash */
+  @media (forced-colors: active) {
+    .unrated {
+      padding-inline-end: 0;
+      text-overflow: ellipsis;
+    }
   }
 
   /* Above the explanation, which covers the last rows */

@@ -1,13 +1,15 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { limits } from '../../src/core/limits';
 import {
   downloadRoute,
   expectAccessible,
+  isChromium,
   pickerRoute,
   replaceAutosave,
   startMapping,
 } from './helpers';
+import { test } from './text-size';
 
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -19,6 +21,9 @@ const title = (page: Page) => page.getByRole('textbox', { name: 'Title of the ma
 const description = (page: Page) =>
   page.getByRole('textbox', { name: 'Description of the mapping' });
 const status = (page: Page) => page.getByRole('group', { name: 'Actions' }).getByRole('status');
+
+/** Files go here in the way that this browser has. */
+const routeOf = (page: Page) => (isChromium(page) ? pickerRoute : downloadRoute);
 
 async function setPickers(page: Page, behaviour: Partial<Window['fakePickers']>): Promise<void> {
   await page.evaluate((values) => Object.assign(window.fakePickers, values), behaviour);
@@ -54,6 +59,8 @@ async function repairFields(page: Page): Promise<void> {
 /** How to get each question, what the first answer does, and where the focus returns. */
 const questions: {
   heading: string;
+  /** This question only comes in browsers that can write to a file again. */
+  onlyPicker?: boolean;
   ask: (page: Page) => Promise<void>;
   opener: string;
   /** The titles after cancelling and after the first answer. */
@@ -70,9 +77,9 @@ const questions: {
   {
     heading: 'Open this file?',
     ask: async (page) => {
-      await pickerRoute.save(page, () => page.keyboard.press('ControlOrMeta+s'));
+      await routeOf(page).save(page, () => page.keyboard.press('ControlOrMeta+s'));
       await expect(status(page)).toHaveText('Saved in a file');
-      await pickerRoute.open(page, newerExample, () => chooseInMenuWithKeyboard(page, 'Open'));
+      await routeOf(page).open(page, newerExample, () => chooseInMenuWithKeyboard(page, 'Open'));
     },
     opener: 'Menu',
     cancelled: 'Bakery',
@@ -80,6 +87,7 @@ const questions: {
   },
   {
     heading: 'Choose a file',
+    onlyPicker: true,
     ask: async (page) => {
       await pickerRoute.save(page, () => page.keyboard.press('ControlOrMeta+s'));
       await expect(status(page)).toHaveText('Saved in a file');
@@ -94,6 +102,7 @@ const questions: {
   },
   {
     heading: 'Your mapping was not saved',
+    onlyPicker: true,
     ask: async (page) => {
       await setPickers(page, { write: 'break' });
       await button(page, 'Save').focus();
@@ -107,9 +116,9 @@ const questions: {
   },
 ];
 
-for (const { heading, ask, opener, cancelled, answered } of questions) {
+for (const { heading, onlyPicker, ask, opener, cancelled, answered } of questions) {
   test(`asks "${heading}" with only the keyboard`, async ({ page }) => {
-    await pickerRoute.prepare(page);
+    await (onlyPicker ? pickerRoute : routeOf(page)).prepare(page);
     await startMapping(page);
     await title(page).fill('Bakery');
     const question = page.getByRole('dialog', { name: heading });
@@ -260,10 +269,11 @@ test('undoes and redoes with buttons and keys, one field at a time', async ({ pa
 });
 
 test('saves with the keyboard from a text field, but not behind a question', async ({ page }) => {
-  await pickerRoute.prepare(page);
+  const route = routeOf(page);
+  await route.prepare(page);
   await startMapping(page);
   await title(page).fill('Bakery');
-  await pickerRoute.save(page, () => title(page).press('ControlOrMeta+s'));
+  await route.save(page, () => title(page).press('ControlOrMeta+s'));
   await expect(status(page)).toHaveText('Saved in a file');
 
   await title(page).fill('Bakery 2');
@@ -277,11 +287,16 @@ test('saves with the keyboard from a text field, but not behind a question', asy
 });
 
 test('does nothing with the shortcuts behind a message', async ({ page }) => {
-  await pickerRoute.prepare(page);
+  const route = routeOf(page);
+  await route.prepare(page);
+  let downloads = 0;
+  page.on('download', () => (downloads += 1));
   await startMapping(page);
   await title(page).fill('Bakery');
-  await pickerRoute.open(page, '{', () => chooseInMenuWithKeyboard(page, 'Open'));
-  await button(page, 'Do not save').click();
+  await route.open(page, '{', async () => {
+    await chooseInMenuWithKeyboard(page, 'Open');
+    await button(page, 'Do not save').click();
+  });
   const message = page.getByRole('dialog', { name: 'The file was not opened' });
   await expect(message).toBeVisible();
   await page.keyboard.press('ControlOrMeta+z');
@@ -289,7 +304,13 @@ test('does nothing with the shortcuts behind a message', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(message).toBeHidden();
   await expect(title(page)).toHaveValue('Bakery');
-  expect(await page.evaluate(() => window.fakePickers.saveCount)).toBe(0);
+  if (isChromium(page)) {
+    expect(await page.evaluate(() => window.fakePickers.saveCount)).toBe(0);
+    return;
+  }
+  // A late download would come before this one.
+  await route.save(page, () => page.keyboard.press('ControlOrMeta+s'));
+  expect(downloads).toBe(1);
 });
 
 test('does not answer the next question while the user holds Enter', async ({ page }) => {
@@ -509,11 +530,9 @@ test('explains what a part needs first, and then shows it', async ({ page }) => 
 });
 
 test.describe('on a small screen with large text', () => {
-  test.use({ viewport: { width: 320, height: 568 } });
+  test.use({ viewport: { width: 320, height: 568 }, textSize: 32 });
 
   test('opens a long message at its heading', async ({ page }) => {
-    const browser = await page.context().newCDPSession(page);
-    await browser.send('Page.setFontSizes', { fontSizes: { standard: 32 } });
     await downloadRoute.prepare(page);
     await startMapping(page);
     await downloadRoute.open(page, '{', () => chooseInMenuWithKeyboard(page, 'Open'));

@@ -73,8 +73,4 @@
     font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
   }
-
-  select {
-    text-overflow: ellipsis;
-  }
 </style>

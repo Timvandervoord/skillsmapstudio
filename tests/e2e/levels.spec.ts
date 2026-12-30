@@ -11,6 +11,7 @@ import {
   measureOverflow,
   openFile,
   pickerRoute,
+  pressTab,
   saveFile,
   startMapping,
   tabTo,
@@ -138,7 +139,7 @@ test('explains an empty or too long text, and brings back the last valid one', a
     await expect(field(page, 1, name)).toHaveAttribute('aria-invalid', 'true');
     await expect(field(page, 1, name)).toHaveValue(text);
     expectSameContent(await saveFile(page), bakery);
-    await page.keyboard.press('Tab');
+    await pressTab(page);
     await expect(field(page, 1, name)).toHaveValue(old);
     await expect(field(page, 1, name)).toHaveAccessibleDescription('');
   }
@@ -463,14 +464,14 @@ test('works with only the keyboard', async ({ page }) => {
   await page.keyboard.press('Enter');
   await tabTo(page, newLevel(page));
   await page.keyboard.type('Legend');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(place(page)).toBeFocused();
   // The list to choose from jumps to what someone types.
   await page.keyboard.type('Between 5');
   await expect(place(page).getByRole('option', { selected: true })).toHaveText(
     'Between 5 Expert and 4 Experienced',
   );
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(button(page, 'Add')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(field(page, 5, 'Name')).toHaveValue('Legend');
@@ -504,7 +505,7 @@ test('replaces a level in use on a scale of 11 with only the keyboard', async ({
   // The number of the level is enough, also when it has two digits.
   await page.keyboard.type('10');
   await expect(replacement(page).getByRole('option', { selected: true })).toHaveText('10 Level 10');
-  await page.keyboard.press('Tab');
+  await pressTab(page);
   await expect(answer(page, 'Remove')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(main(page).getByRole('listitem')).toHaveCount(limits.levels - 1);

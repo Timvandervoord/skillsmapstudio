@@ -203,6 +203,24 @@ ul {
   border-color: var(--color-error);
 }
 
+/* With its own arrow, because Safari ignores the height of a list that looks like the browser's */
+select {
+  --arrow-size: 0.75rem;
+  --arrow-margin: var(--space-3);
+
+  appearance: none;
+  text-overflow: ellipsis;
+  background-image: url('./chevron-down.svg');
+  background-repeat: no-repeat;
+  background-position: right var(--arrow-margin) center;
+  background-size: var(--arrow-size);
+}
+
+/* A long text stops before the arrow */
+select.text-field {
+  padding-inline-end: calc(var(--arrow-size) + 2 * var(--arrow-margin));
+}
+
 @page {
   margin: 15mm;
 }
@@ -241,6 +259,12 @@ ul {
   .control[aria-pressed='true'] > svg,
   .control[aria-current] > svg {
     color: inherit;
+  }
+
+  /* The browser's own arrow, because the colour of an image does not change along */
+  select {
+    appearance: auto;
+    background-image: none;
   }
 }
 
