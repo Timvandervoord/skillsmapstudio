@@ -39,12 +39,18 @@ describe.each(counts)('with %i levels', (count) => {
     expect(new Set(tints).size).toBe(count);
   });
 
-  it('keeps both lines and all text readable on every tint', () => {
+  it('keeps both lines, the edge and all text readable on every tint', () => {
     for (const surface of [chartColors.background, ...tints]) {
       expect(measureContrast(chartColors.from, surface)).toBeGreaterThanOrEqual(3);
-      expect(measureContrast(chartColors.to, surface)).toBeGreaterThanOrEqual(3);
+      // Around the orange line, which is too light by itself
+      expect(measureContrast(chartColors.toEdge, surface)).toBeGreaterThanOrEqual(3);
       expect(measureContrast(chartColors.text, surface)).toBeGreaterThanOrEqual(4.5);
       expect(measureContrast(chartColors.secondaryText, surface)).toBeGreaterThanOrEqual(4.5);
     }
   });
+});
+
+it('keeps the other line and the edge readable on the orange line', () => {
+  expect(measureContrast(chartColors.from, chartColors.to)).toBeGreaterThanOrEqual(3);
+  expect(measureContrast(chartColors.toEdge, chartColors.to)).toBeGreaterThanOrEqual(3);
 });

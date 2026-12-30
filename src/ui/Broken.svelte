@@ -17,7 +17,7 @@
 
   h1 {
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
   }
 

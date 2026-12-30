@@ -91,8 +91,6 @@
   .control {
     align-items: flex-start;
     padding-block: var(--space-2);
-    text-align: start;
-    white-space: normal;
   }
 
   .text,
@@ -104,7 +102,7 @@
   }
 
   .details {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     font-weight: var(--font-weight-normal);
   }
 
@@ -119,6 +117,6 @@
   }
 
   .obstacle {
-    color: var(--color-text);
+    color: var(--color-ink);
   }
 </style>

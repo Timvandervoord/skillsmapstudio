@@ -15,13 +15,13 @@
 <style>
   section {
     padding-block: var(--space-3);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   h4 {
     margin: 0;
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   p {

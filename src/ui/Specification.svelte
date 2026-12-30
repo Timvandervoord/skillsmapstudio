@@ -143,18 +143,20 @@
     z-index: 0;
     align-self: start;
     width: var(--panel-width);
-    height: var(--panel-height);
+    /* The islands stand lower as long as the brand bar is in view. In a short page the panel leaves that
+       room free, so that opening it does not make the page scroll. In a long one it uses all room. */
+    height: calc(var(--panel-height) - var(--brand-bar-room));
+    min-height: min(100%, var(--panel-height));
     margin-inline-end: var(--page-margin-inline);
     padding: 0 var(--space-6) var(--space-6);
+    /* At the top of the page it can continue behind the dock, so at its end the page scrolls along. */
     overflow-y: auto;
-    overscroll-behavior: contain;
     /* Keeps what gets the focus clear of the bar */
     scroll-padding-block: calc(var(--control-size) + 2 * var(--space-3) + var(--space-8))
       var(--space-6);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-panel);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-track);
+    border-radius: var(--radius-area);
   }
 
   .bar {
@@ -167,15 +169,13 @@
     align-items: center;
     margin-inline: calc(-1 * var(--space-6));
     padding: var(--space-3) var(--space-6);
-    background-color: var(--color-surface);
-    border-bottom: 1px solid var(--color-divider);
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-track);
   }
 
   .bar > p {
     flex: 1;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-muted);
   }
 
   .content {
@@ -188,7 +188,7 @@
 
   h2 {
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
@@ -196,14 +196,12 @@
   .content :global(h3) {
     margin: var(--space-3) 0 0;
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   .content :global(label) {
     display: block;
     margin-bottom: var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
   }
 
   .content :global(.button) {
@@ -215,6 +213,7 @@
     section {
       position: fixed;
       right: var(--page-margin-inline);
+      border: var(--border-on-top);
       max-width: calc(100% - 2 * var(--page-margin-inline));
       margin: 0;
     }
@@ -227,7 +226,10 @@
       bottom: calc(var(--dock-height) + 2 * var(--page-margin-block));
       width: 100%;
       height: auto;
-      max-height: var(--panel-height);
+      min-height: 0;
+      /* Also below the islands when the brand bar is in view */
+      max-height: calc(var(--panel-height) - var(--brand-bar-room));
+      overscroll-behavior: contain;
       padding-inline: var(--space-4);
     }
 
@@ -237,9 +239,8 @@
     }
   }
 
-  /* Stays in the row of the sheet, so that it never covers the notices above that. At the top of the
-     page it can then continue behind the dock, so at its end the page has to scroll along. In px,
-     because with enlarged text this is also for a window that counts as a small screen. */
+  /* Stays in the row of the sheet, so that it never covers the notices above that. In px, because with
+     enlarged text this is also for a window that counts as a small screen. */
   @media (width >= 640px) and (width < 80rem) {
     section {
       position: sticky;
@@ -257,6 +258,7 @@
     section {
       position: static;
       height: auto;
+      min-height: 0;
       max-height: none;
       overflow: visible;
     }

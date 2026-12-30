@@ -39,6 +39,6 @@
   }
 
   a {
-    color: var(--color-accent-hover);
+    color: var(--color-ink);
   }
 </style>

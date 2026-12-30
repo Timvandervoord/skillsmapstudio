@@ -12,6 +12,7 @@
   import { findSection } from '../state/section';
   import { Session } from '../state/session.svelte';
   import Actions from './Actions.svelte';
+  import BrandBar from './BrandBar.svelte';
   import Broken from './Broken.svelte';
   import Dialog from './Dialog.svelte';
   import Dock from './Dock.svelte';
@@ -25,7 +26,6 @@
     focusFirst,
   } from './focus';
   import GapReport from './GapReport.svelte';
-  import Logo from './Logo.svelte';
   import Menu from './Menu.svelte';
   import Notices from './Notices.svelte';
   import ProfileReport from './ProfileReport.svelte';
@@ -140,12 +140,14 @@
 
 <div bind:this={app} class={['app', { 'has-panel': panel.skill, 'has-report': printing.report }]}>
   <header>
-    <div class="brand island">
-      <Menu {session} />
-      <Logo />
-      <span class="name visually-hidden-when-narrow">SkillsMapStudio</span>
+    <div class="bar"><BrandBar /></div>
+    <div class="islands">
+      <div class="app-name island">
+        <Menu {session} />
+        <span class="name visually-hidden-when-narrow">SkillsMapStudio</span>
+      </div>
+      <Actions {session} {section} />
     </div>
-    <Actions {session} {section} />
   </header>
   <Notices {session} />
   {#if map}
@@ -197,7 +199,8 @@
 <style>
   .app {
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    /* The brand bar, the islands, the notices, the sheet and the dock */
+    grid-template-rows: auto auto auto 1fr auto;
     grid-template-columns: minmax(0, 1fr);
     min-height: 100dvh;
   }
@@ -219,19 +222,20 @@
       grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .has-panel > header,
+    .bar,
+    .islands,
     .has-panel > :global(nav) {
       grid-column: 1 / -1;
     }
 
     /* Next to the notices too, so that these do not push it behind the dock */
     .has-panel > :global(section) {
-      grid-row: 2 / span 2;
+      grid-row: 3 / span 2;
       grid-column: 2;
     }
 
     .has-panel > :global(nav) {
-      grid-row: 4;
+      grid-row: 5;
     }
   }
 
@@ -239,11 +243,20 @@
   @media (width >= 640px) and (width < 80rem) {
     .has-panel > :global(section),
     .has-panel > .part > :global(main) {
-      grid-area: 3 / 1;
+      grid-area: 4 / 1;
     }
   }
 
+  /* Without a box, so that the brand bar scrolls away and the islands stay */
   header {
+    display: contents;
+  }
+
+  .bar {
+    margin: var(--brand-bar-margin) var(--page-margin-inline);
+  }
+
+  .islands {
     position: sticky;
     top: 0;
     z-index: 1;
@@ -251,33 +264,36 @@
     flex-wrap: wrap;
     gap: var(--space-2);
     justify-content: space-between;
+    /* The margin above belongs to the islands only when they stay behind alone */
+    margin-top: calc(-1 * var(--page-margin-block));
     padding: var(--page-margin-block) var(--page-margin-inline);
     /* The page between the islands stays usable */
     pointer-events: none;
   }
 
-  header > :global(*) {
+  .islands > :global(*) {
     pointer-events: auto;
   }
 
-  .brand {
+  .app-name {
     display: flex;
     gap: var(--space-2);
     align-items: center;
     padding: calc(var(--island-padding) - 1px);
-    padding-inline-end: var(--space-4);
+    padding-inline-end: var(--space-5);
   }
 
   .name {
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     /* So that large text does not make the island higher than its buttons */
     line-height: 1;
+    letter-spacing: var(--letter-spacing-title);
   }
 
   @media (width < 48rem) {
-    .brand {
-      padding-inline-end: var(--space-2);
+    .app-name {
+      padding-inline-end: calc(var(--island-padding) - 1px);
     }
   }
 
@@ -294,13 +310,20 @@
     }
   }
 
-  /* On a low screen, or strongly zoomed in, fixed bars would leave no room for the page. The same
-     goes when the islands do not fit next to each other. That takes 6 buttons, the logo and the
-     space around them: the first width is for buttons of 44px, the second for buttons that are
-     wider because their icon grew along with the text. */
+  /* On a low or very narrow screen, or strongly zoomed in, fixed bars would leave no room for the
+     page. From these widths on, the islands also fit next to each other. That takes 6 buttons and the
+     space around them: the first width is for buttons of 44px, the second for buttons that are wider
+     because their icon grew along with the text. */
   @media (height < 25rem), (width < calc(1.5rem + 320px)), (width < calc(9rem + 152px)) {
-    header {
+    .islands {
       position: static;
+    }
+  }
+
+  /* Icons that grew along with the text are large enough without room beside them */
+  @media (width < calc(9rem + 152px)) {
+    .islands {
+      --control-padding: 2px;
     }
   }
 

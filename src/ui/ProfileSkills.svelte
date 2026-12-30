@@ -53,12 +53,12 @@
 
 <style>
   .hint {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 
   button {
     padding-block: calc((var(--control-size) - 1lh) / 2);
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 </style>

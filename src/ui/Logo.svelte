@@ -1,26 +1,38 @@
-<!-- A small radar chart, without spokes because these would blur at this size -->
-<svg viewBox="0 0 32 32" aria-hidden="true">
-  <path class="edge" d="M16 2.5 29.3 12.2 24.2 27.8H7.8L2.7 12.2Z" />
-  <path class="area" d="M16 8 21.2 14.8 21.6 24 13 20.6 8.6 14.1Z" />
+<!--
+  The brand mark of Mind the Skills Gap, which is not under the license of the app. The last line has
+  the colour of the text around it: ink on a light surface and white on ink. Not smaller than 24 px,
+  because the stations would blur. The icon in the tab has none.
+-->
+<svg viewBox="0 0 136 80" aria-hidden="true">
+  <path
+    class="work"
+    fill-rule="evenodd"
+    d="M14 0H92L84.02 4.62L58.76 28H14A14 14 0 0 1 14 0ZM7.5 14a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z"
+  />
+  <path
+    class="learning"
+    fill-rule="evenodd"
+    d="M49.9 75.9A14 14 0 0 1 40 80H14A14 14 0 0 1 14 52H34.2L58.76 27.44H98.36ZM7.5 66a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z"
+  />
+  <path
+    fill="currentcolor"
+    fill-rule="evenodd"
+    d="M58.2 28L82.1 4.1A14 14 0 0 1 92 0H122A14 14 0 0 1 122 28ZM115.5 14a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0Z"
+  />
 </svg>
 
 <style>
   svg {
     flex: none;
-    width: var(--logo-size);
-    height: var(--logo-size);
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-linejoin: round;
-    stroke-linecap: round;
+    height: var(--logo-height);
+    aspect-ratio: 136 / 80;
   }
 
-  .edge {
-    stroke-width: 2.75;
+  .work {
+    fill: var(--color-work);
   }
 
-  .area {
-    fill: var(--color-accent);
-    stroke-width: 1.5;
+  .learning {
+    fill: var(--color-chosen);
   }
 </style>

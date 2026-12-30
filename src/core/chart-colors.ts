@@ -1,18 +1,20 @@
 /** The colours of the radar chart. Not in the style sheet, because an image has to have them too. */
 export const chartColors = {
   background: '#ffffff',
-  text: '#212529',
-  secondaryText: '#495057',
+  text: '#102a4f',
+  secondaryText: '#4f627d',
   /** The outlines of the levels, and the axes. */
-  outline: '#adb5bd',
-  from: '#6f42c1',
-  to: '#0d6efd',
+  outline: '#93aac2',
+  from: '#102a4f',
+  to: '#ff6a13',
+  /** Around everything in the colour of `to`, which is too light to stand out by itself. */
+  toEdge: '#102a4f',
 } as const;
 
-const lowestTint = [242, 247, 255] as const;
-const highestTint = [224, 210, 247] as const;
+const lowestTint = [246, 250, 253] as const;
+const highestTint = [203, 229, 246] as const;
 
-/** Gives a very light tint for every level, from blue for the lowest to purple for the highest. */
+/** Gives a very light tint for every level, from almost white for the lowest to light blue for the highest. */
 export function listLevelTints(levelCount: number): string[] {
   return Array.from({ length: levelCount }, (_, rank) => {
     const share = rank / (levelCount - 1);

@@ -213,6 +213,10 @@ describe('the numbers of the levels', () => {
     return layOut(createContent(3, { levels: map.levels, skills: analysed.analysis.skills }));
   }
 
+  // Half the width of what is drawn, with the edge
+  const lineReach = 5 / 2 + 1;
+  const markerReach = 8 + 3 / 2 + 1;
+
   /** Whether some place on the lines or in the markers is within the letters. */
   function coversRating({ chart, centre, markerScale }: ChartLayout, number: ChartText): boolean {
     const { corners } = getBox(number);
@@ -225,7 +229,7 @@ describe('the numbers of the levels', () => {
       y < Math.max(...ys) + distance;
     return [chart.from, chart.to].some(
       ({ points, lines }) =>
-        points.some((point) => isNear(point, 9 * markerScale)) ||
+        points.some((point) => isNear(point, markerReach * markerScale)) ||
         lines.some(({ points: [...corners], isClosed }) =>
           corners.some((start, index) => {
             const end = corners[index + 1] ?? (isClosed ? corners[0] : undefined);
@@ -233,7 +237,7 @@ describe('the numbers of the levels', () => {
             return Array.from({ length: 201 }, (_, step) => step / 200).some((share) =>
               isNear(
                 { x: start.x + (end.x - start.x) * share, y: start.y + (end.y - start.y) * share },
-                2,
+                lineReach,
               ),
             );
           }),

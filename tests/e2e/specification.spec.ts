@@ -710,23 +710,25 @@ for (const { width, height, fontSize } of [
         index === 0 ? { ...skill, description: '', outcomes: [] } : skill,
       );
       await openFile(page, { ...large, skills });
+      await button(page, 'Skill 0').scrollIntoViewIfNeeded();
+      const position = await page.evaluate(() => scrollY);
       await button(page, 'Skill 0').click();
       const panel = specification(page, 'Skill 0');
       await expect(panel).toBeVisible();
       const notices = page.getByRole('status', { name: 'Notices' }).getByRole('paragraph');
       await expect(notices).toHaveCount(2);
 
-      // Opening the panel does not move the page, so the first notice is still there to read. In a low
+      // Opening the panel does not move the page, so what was in view of the notices is still there to read. In a low
       // window the panel follows the notices, and there the page goes to the panel.
-      if (height >= 25 * fontSize) expect(await page.evaluate(() => scrollY)).toBe(0);
+      if (height >= 25 * fontSize) expect(await page.evaluate(() => scrollY)).toBe(position);
       for (const notice of await notices.all()) {
         const covers = await notice.evaluate((element) => {
           scrollTo(0, 0);
           const box = element.getBoundingClientRect();
           const found = new Set<string>();
           // Not in the rounded corners
-          for (let x = box.left + 8; x < box.right - 4; x += 24) {
-            for (let y = box.top + 8; y < box.bottom - 4; y += 8) {
+          for (let x = box.left + 9; x < box.right - 9; x += 24) {
+            for (let y = box.top + 9; y < box.bottom - 9; y += 8) {
               // From the top of the page, and only further when the notice is longer than the window
               const dock = document.querySelector('nav')?.getBoundingClientRect().top ?? 0;
               scrollTo(0, y < Math.min(dock, innerHeight) ? 0 : y - innerHeight / 2);

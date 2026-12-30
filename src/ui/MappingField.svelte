@@ -117,14 +117,15 @@
 
   .title {
     font-size: var(--font-size-title);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1.2;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: var(--letter-spacing-title);
   }
 
   .description {
     max-width: var(--text-width);
-    margin-top: var(--space-1);
-    color: var(--color-text-secondary);
+    margin-top: var(--space-2);
+    color: var(--color-ink-muted);
   }
 
   .size,
@@ -132,6 +133,7 @@
     grid-area: 1 / 1;
     min-width: 0;
     font: inherit;
+    letter-spacing: inherit;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -153,16 +155,16 @@
 
   textarea {
     display: block;
-    width: calc(100% + 2 * var(--space-2));
+    width: calc(100% + 2 * var(--space-3));
     height: calc(100% + var(--padding-top) + var(--padding-bottom));
     /* Outside the layout, so that the text stands where it would stand without a field */
-    margin: calc(-1 * var(--padding-top)) calc(-1 * var(--space-2)) calc(-1 * var(--padding-bottom));
-    padding: var(--padding-top) var(--space-2) var(--padding-bottom);
+    margin: calc(-1 * var(--padding-top)) calc(-1 * var(--space-3)) calc(-1 * var(--padding-bottom));
+    padding: var(--padding-top) var(--space-3) var(--padding-bottom);
     overflow: hidden;
     color: inherit;
     background-color: transparent;
     border: 0;
-    border-radius: var(--radius-button);
+    border-radius: var(--radius-block);
     outline-offset: 0;
     resize: none;
   }
@@ -197,15 +199,13 @@
     margin-top: var(--space-2);
     /* Keeps the line with the cursor in view too */
     scroll-margin-top: calc(1.5 * var(--font-size-title));
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-4);
     color: var(--color-error);
-    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
     line-height: 1.5;
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
     border: 1px solid var(--color-error);
-    border-radius: var(--radius-button);
-    box-shadow: var(--shadow-panel);
+    border-radius: var(--radius-block);
   }
 
   /* The placeholder only invites to write something. An empty title keeps its replacement. */
@@ -218,7 +218,7 @@
   /* Large enough for a finger, without covering the other field */
   @media (width < 48rem), (pointer: coarse) {
     .title {
-      --padding-top: 9px;
+      --padding-top: 12px;
     }
 
     .description {

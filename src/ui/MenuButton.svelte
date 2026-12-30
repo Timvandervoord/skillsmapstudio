@@ -18,6 +18,12 @@
   let button: HTMLButtonElement;
   let menu: HTMLElement;
   let isOpen = $state(false);
+  /** Not always the same, because the islands start below the brand bar. */
+  let buttonBottom = $state(0);
+
+  function followButton(): void {
+    if (isOpen) buttonBottom = button.getBoundingClientRect().bottom;
+  }
 
   // The browser itself handles Escape and a click outside. Leaving with the Tab key has to be
   // added, because an open menu would cover what has focus.
@@ -39,6 +45,8 @@
   }
 </script>
 
+<svelte:window onscroll={followButton} onresize={followButton} />
+
 <button
   {...attributes}
   bind:this={button}
@@ -56,10 +64,13 @@
   {id}
   class={side}
   popover="auto"
+  style:--button-bottom="{buttonBottom}px"
   onfocusin={showWholeItem}
   onfocusout={closeWhenFocusLeaves}
   onbeforetoggle={({ newState }) => {
-    if (newState === 'open') isOpen = true;
+    if (newState !== 'open') return;
+    isOpen = true;
+    followButton();
   }}
   ontoggle={({ newState }) => (isOpen = newState === 'open')}
 >
@@ -70,7 +81,9 @@
 
 <style>
   [popover] {
-    --menu-top: calc(var(--page-margin-block) + var(--island-height) + var(--space-2));
+    --control-padding: var(--space-3);
+    /* Always below the island. On top of its own button, a second click would choose an item. */
+    --menu-top: calc(var(--button-bottom) + var(--island-padding) + var(--space-2));
     top: var(--menu-top);
     bottom: auto;
     width: var(--menu-width);
@@ -78,11 +91,10 @@
     max-height: calc(100dvh - var(--menu-top) - var(--page-margin-block));
     margin: 0;
     padding: 0;
-    color: var(--color-text);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-island);
-    box-shadow: var(--shadow-panel);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    border: var(--border-on-top);
+    border-radius: var(--radius-block);
   }
 
   .start {
@@ -93,10 +105,9 @@
     inset-inline: auto var(--page-margin-inline);
   }
 
-  /* There the islands stand below each other, see App.svelte */
+  /* There the islands can stand below each other, see App.svelte */
   @media (width < calc(1.5rem + 320px)), (width < calc(9rem + 152px)) {
     .end {
-      --menu-top: calc(var(--page-margin-block) + 2 * (var(--island-height) + var(--space-2)));
       inset-inline: var(--page-margin-inline) auto;
     }
   }
@@ -106,11 +117,35 @@
     flex-direction: column;
   }
 
-  /* Only the list scrolls, so that what stands below it stays in view in a low window */
+  /* Only the list scrolls, so that what stands below it stays in view */
   [popover] > :global(ul) {
     min-height: 0;
     padding: var(--space-2);
     overflow-y: auto;
+    /* Room for the ring around an item */
+    scroll-padding-block: var(--space-2);
+  }
+
+  /* In a low window the whole menu scrolls, because what stands below the list would leave too little
+     room for its items */
+  @media (height < 25rem) {
+    [popover] {
+      overflow-y: auto;
+      scroll-padding-block: var(--space-2);
+    }
+
+    [popover] > :global(*) {
+      flex: none;
+    }
+
+    [popover] > :global(ul) {
+      overflow-y: visible;
+    }
+
+    /* So that an item of two lines still fits with large text */
+    [popover] :global(li .control) {
+      line-height: 1.2;
+    }
   }
 
   [popover] :global(li .control) {

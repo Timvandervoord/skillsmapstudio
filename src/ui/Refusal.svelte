@@ -25,13 +25,12 @@
     width: fit-content;
     max-width: min(100%, var(--text-width));
     margin-top: var(--space-2);
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-2) var(--space-4);
     color: var(--color-error);
-    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
     border: 1px solid var(--color-error);
-    border-radius: var(--radius-button);
+    border-radius: var(--radius-block);
   }
 
   .floating {
@@ -39,8 +38,8 @@
     top: 100%;
     z-index: 1;
     width: max-content;
-    margin-top: 0;
-    box-shadow: var(--shadow-panel);
+    /* Clear of the ring around the field */
+    margin-top: var(--space-2);
   }
 
   .start {

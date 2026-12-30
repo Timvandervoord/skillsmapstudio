@@ -96,13 +96,13 @@
     gap: var(--space-1) var(--space-3);
     align-items: center;
     padding-block: var(--space-3);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   .number {
     min-width: var(--space-6);
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   .fields {

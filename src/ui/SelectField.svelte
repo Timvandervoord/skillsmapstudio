@@ -67,7 +67,7 @@
     gap: var(--space-2);
     margin-top: var(--space-1);
     color: var(--color-error);
-    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
   }
 
   .warning:empty {

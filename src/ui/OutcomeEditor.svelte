@@ -159,6 +159,8 @@
     align-items: center;
     min-height: var(--control-size);
     margin: 0;
+    /* A choice, not the name of a field */
+    font-weight: var(--font-weight-normal);
   }
 
   .extra > input {
@@ -166,6 +168,6 @@
     width: var(--icon-size);
     height: var(--icon-size);
     margin: 0;
-    accent-color: var(--color-accent);
+    accent-color: var(--color-ink);
   }
 </style>

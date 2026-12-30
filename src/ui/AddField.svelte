@@ -79,8 +79,6 @@
   label {
     display: block;
     margin-bottom: var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
   }
 
   .entry {

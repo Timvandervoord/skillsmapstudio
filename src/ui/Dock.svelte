@@ -41,10 +41,9 @@
     bottom: var(--page-margin-block);
     width: fit-content;
     margin: var(--page-margin-block) auto;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-divider);
+    background-color: var(--color-paper);
+    border: var(--border-on-top);
     border-radius: var(--radius-round);
-    box-shadow: var(--shadow-dock);
   }
 
   ul {
@@ -59,15 +58,20 @@
   }
 
   .control {
-    min-width: var(--dock-control-size);
-    min-height: var(--dock-control-size);
     padding-inline: var(--space-4);
-    border-radius: var(--radius-round);
+    white-space: nowrap;
   }
 
   @media (width < 48rem) {
     .control {
-      padding-inline: var(--space-3);
+      padding-inline: var(--control-padding);
+    }
+  }
+
+  /* Icons that grew along with the text are large enough without room beside them */
+  @media (width < calc(9rem + 152px)) {
+    nav {
+      --control-padding: 2px;
     }
   }
 

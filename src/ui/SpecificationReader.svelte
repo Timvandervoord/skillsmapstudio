@@ -48,12 +48,11 @@
   .level {
     min-width: 0;
     padding-block: var(--space-1);
-    font-size: var(--font-size-small);
     line-height: 1.75;
     overflow-wrap: anywhere;
   }
 
   .secondary {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 </style>

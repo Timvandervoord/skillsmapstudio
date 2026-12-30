@@ -263,9 +263,10 @@ test('draws one line, with only that line in the legend', async ({ page }) => {
   await expect(inChart(page, 'not rated yet')).toHaveCount(0);
   await expect(chart(page)).toHaveAccessibleName(/Workshop.*Desired: Planner/);
   // Nothing in the whole image has the look of the other line, so neither does the legend.
-  const { from, to } = { from: '#6f42c1', to: '#0d6efd' };
-  const having = (color: string) =>
-    chart(page).locator(`[stroke="${color}"], [fill="${color}"]`).count();
+  // The texts and the edge of the orange line have the same dark blue as the dashed line.
+  const from = '[stroke="#102a4f"][stroke-dasharray], polygon[fill="#102a4f"]';
+  const to = '[stroke="#ff6a13"], [fill="#ff6a13"]';
+  const having = (look: string) => chart(page).locator(look).count();
   expect(await having(from)).toBe(0);
   expect(await having(to)).toBeGreaterThan(0);
 

@@ -128,13 +128,13 @@
   .divided {
     margin-top: var(--space-2);
     padding-top: var(--space-2);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   .external {
     display: flex;
     margin-inline-start: auto;
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     --icon-size: var(--icon-size-small);
   }
 
@@ -144,7 +144,7 @@
     justify-content: space-between;
     margin-inline: var(--space-2);
     padding: var(--space-2) var(--space-2) var(--space-2) 0;
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   .languages {
@@ -153,7 +153,6 @@
   }
 
   p {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
   }
 </style>

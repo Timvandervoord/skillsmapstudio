@@ -50,32 +50,40 @@
   select {
     /* Smaller than elsewhere, because the dash needs to fit too */
     --arrow-size: 0.625rem;
-    --arrow-margin: var(--space-1);
+    --arrow-margin: var(--space-3);
+    --border-width: 1px;
 
     display: block;
     width: 100%;
-    height: var(--control-size);
-    padding: 0 calc(var(--arrow-size) + 1.5 * var(--arrow-margin)) 0 var(--space-2);
-    color: var(--color-text);
+    height: var(--row-size);
+    padding: 0 calc(var(--arrow-size) + var(--arrow-margin) + var(--space-1)) 0
+      calc(var(--space-3) + 1px - var(--border-width));
+    color: var(--color-ink);
     font: inherit;
-    font-size: var(--font-size-small);
     background-color: color-mix(
       in srgb,
-      var(--color-rank-highest) var(--rank-share),
-      var(--color-rank-lowest)
+      var(--color-chosen) var(--rank-share),
+      var(--color-platform)
     );
-    border: 1px solid var(--color-field-border);
-    border-radius: var(--radius-button);
+    border: var(--border-width) solid var(--color-field-border);
+    border-radius: var(--radius-round);
+    outline-offset: var(--focus-offset-inside);
     /* Keeps what gets the focus clear of the headers that stay in place */
     scroll-margin: var(--matrix-header-height) var(--space-1) var(--space-1)
       var(--matrix-skill-width);
   }
 
+  @media (width < 48rem) {
+    select {
+      --arrow-margin: var(--space-2);
+    }
+  }
+
   /* Only room for the dash. The words after it are for the open list and for screen readers. */
   .unrated {
-    padding-inline-end: calc(100% - var(--space-2) - 0.75em);
+    padding-inline-end: calc(100% - var(--space-3) - 0.75em);
     text-overflow: clip;
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
     border-style: dotted;
   }
 
@@ -90,10 +98,11 @@
   /* Above the explanation, which covers the last rows */
   select[aria-invalid='true'] {
     scroll-margin-block-end: var(--matrix-refusal-height);
+    --border-width: var(--error-border-width);
     border-color: var(--color-error);
   }
 
   option {
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
   }
 </style>

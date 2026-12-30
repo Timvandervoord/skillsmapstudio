@@ -42,12 +42,12 @@
     flex-direction: column;
     margin-top: var(--space-6);
     padding-top: var(--space-6);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   h2 {
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
   }
 </style>

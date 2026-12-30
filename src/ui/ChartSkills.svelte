@@ -69,8 +69,7 @@
   }
 
   p {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
   }
 
   .all {
@@ -87,13 +86,15 @@
     gap: 0 var(--space-4);
   }
 
+  /* A choice, not the name of a field */
   label {
+    font-weight: var(--font-weight-normal);
     display: flex;
     gap: var(--space-2);
     align-items: start;
     min-width: 0;
     padding-block: calc((var(--control-size) - 1lh) / 2);
-    font-size: var(--font-size-small);
+    hyphens: auto;
     overflow-wrap: anywhere;
   }
 
@@ -106,6 +107,6 @@
     width: var(--icon-size);
     height: var(--icon-size);
     margin: 0;
-    accent-color: var(--color-accent);
+    accent-color: var(--color-ink);
   }
 </style>

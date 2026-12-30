@@ -23,7 +23,7 @@
     "verify": "npm run check && npm run test:e2e"
   },
   "dependencies": {
-    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/familjen-grotesk": "^6.0.1",
     "idb": "^8.0.4",
     "svelte": "^5.63.0",
     "zod": "^4.6.7"

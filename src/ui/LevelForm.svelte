@@ -128,8 +128,7 @@
 
   p {
     max-width: var(--text-width);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
   }
 
   /* Takes no room, but not `display: none`: screen readers would not announce what comes in it */

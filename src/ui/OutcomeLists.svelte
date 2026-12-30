@@ -59,13 +59,13 @@
   h5 {
     margin: var(--space-4) 0 0;
     font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   li {
     margin-top: var(--space-3);
     padding-inline-start: var(--space-3);
-    border-inline-start: 2px solid var(--color-divider);
+    border-inline-start: 2px solid var(--color-track);
   }
 
   .title {
@@ -77,7 +77,7 @@
   }
 
   .secondary {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     font-size: var(--font-size-small);
   }
 

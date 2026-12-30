@@ -75,7 +75,7 @@
   /* Its width decides how the fields stand, because the panel can take a part of the window */
   .levels {
     /* Where a field starts below its label */
-    --field-top: calc(1.5 * var(--font-size-small) + var(--space-1));
+    --field-top: calc(1.5 * var(--font-size-normal) + var(--space-1));
     margin-top: var(--space-4);
     container-type: inline-size;
   }
@@ -83,14 +83,12 @@
   .levels :global(label) {
     display: block;
     margin-bottom: var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
   }
 
   .intro {
     max-width: var(--text-width);
     margin-top: var(--space-1);
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 
   ol {

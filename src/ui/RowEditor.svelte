@@ -84,9 +84,9 @@
 
 <style>
   .row {
-    padding: var(--space-1) var(--space-3) var(--space-3);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-button);
+    padding: var(--space-2) var(--space-4) var(--space-4);
+    border: 1px solid var(--color-track);
+    border-radius: var(--radius-block);
   }
 
   .header {
@@ -94,9 +94,8 @@
     align-items: center;
     justify-content: space-between;
     margin-inline-end: calc(-1 * var(--space-2));
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
+    color: var(--color-ink-muted);
+    font-weight: var(--font-weight-bold);
   }
 
   .fields {
@@ -114,8 +113,7 @@
 
   p {
     margin-top: var(--space-2);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
     font-style: italic;
     overflow-wrap: anywhere;
   }

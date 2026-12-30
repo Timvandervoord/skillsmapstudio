@@ -37,6 +37,8 @@ const standardLevels: LevelTexts[] = [
 ];
 
 export const en = {
+  /** Stands before the name of the brand. */
+  madeBy: 'by',
   menu: {
     label: 'Menu',
     newMapping: 'New',

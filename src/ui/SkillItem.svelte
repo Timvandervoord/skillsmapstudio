@@ -131,7 +131,7 @@
     align-items: start;
     justify-content: end;
     padding-block: var(--space-1);
-    border-bottom: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-track);
   }
 
   /* Next to the buttons on a phone, and above them when the text is enlarged */
@@ -139,6 +139,8 @@
     display: grid;
     flex: 1 1 7rem;
     min-width: 0;
+    /* The name itself stands below the heading, and the room around it beside that */
+    margin-inline-start: calc(-1 * var(--item-name-padding));
   }
 
   .name > * {

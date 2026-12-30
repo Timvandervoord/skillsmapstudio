@@ -64,13 +64,10 @@
 
   legend {
     padding: 0;
-    font-weight: var(--font-weight-semibold);
   }
 
   label {
     display: block;
     margin-block: var(--space-2) var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
   }
 </style>

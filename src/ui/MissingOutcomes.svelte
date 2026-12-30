@@ -50,11 +50,11 @@
 <style>
   .name {
     display: block;
-    padding: calc((var(--control-size) - 1lh) / 2) var(--space-2);
+    hyphens: auto;
+    padding: calc((var(--control-size) - 1lh) / 2) var(--space-3);
   }
 
   p {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
   }
 </style>

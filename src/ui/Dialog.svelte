@@ -110,11 +110,10 @@
     max-width: none;
     max-height: calc(100dvh - 2 * var(--page-margin-block));
     padding: var(--space-6);
-    color: var(--color-text);
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-panel);
-    box-shadow: var(--shadow-panel);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    border: var(--border-on-top);
+    border-radius: var(--radius-area);
   }
 
   dialog::backdrop {
@@ -123,7 +122,7 @@
 
   h2 {
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }

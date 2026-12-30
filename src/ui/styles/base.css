@@ -1,8 +1,7 @@
 /* All subsets. The browser only loads the ones that the text on the page needs. */
-@import '@fontsource/barlow/400.css';
-@import '@fontsource/barlow/500.css';
-@import '@fontsource/barlow/600.css';
-@import '@fontsource/barlow/700.css';
+@import '@fontsource/familjen-grotesk/400.css';
+@import '@fontsource/familjen-grotesk/500.css';
+@import '@fontsource/familjen-grotesk/700.css';
 @import './variables.css';
 
 *,
@@ -20,11 +19,11 @@ html {
 
 body {
   margin: 0;
-  color: var(--color-text);
+  color: var(--color-ink);
   font-family: var(--font-family);
   font-size: var(--font-size-normal);
   line-height: 1.5;
-  background-color: var(--color-page);
+  background-color: var(--color-platform);
 }
 
 h1,
@@ -39,17 +38,36 @@ ul {
   list-style: none;
 }
 
+label,
+legend {
+  font-weight: var(--font-weight-bold);
+}
+
+h1 {
+  letter-spacing: var(--letter-spacing-title);
+}
+
+h2,
+h3,
+h4,
+h5 {
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+/* The browser resets this for a button, also in a heading */
+button {
+  letter-spacing: inherit;
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
 
 .island {
-  background-color: var(--color-island);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-island);
-  box-shadow: var(--shadow-island);
-  backdrop-filter: blur(var(--island-blur));
+  background-color: var(--color-paper);
+  border: var(--border-on-top);
+  border-radius: var(--radius-round);
 }
 
 /* A button, or a link that looks like one */
@@ -61,27 +79,28 @@ ul {
   justify-content: center;
   min-width: var(--control-size);
   min-height: var(--control-size);
-  padding: 0 var(--space-2);
-  color: var(--color-text);
+  padding: 0 var(--control-padding);
+  color: var(--color-ink);
   font: inherit;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
+  text-align: start;
   text-decoration: none;
-  white-space: nowrap;
   background-color: transparent;
   border: 0;
-  border-radius: var(--radius-button);
+  /* Round with one line */
+  border-radius: var(--radius-block);
   cursor: pointer;
   transition: background-color var(--transition);
 }
 
-.control > svg {
-  color: var(--color-text-secondary);
+/* Its ring stays on top of what stands next to it */
+.control:focus-visible {
+  z-index: 1;
 }
 
 .control:hover:enabled:not([aria-disabled='true']),
 .control:any-link:hover {
-  background-color: var(--color-hover);
+  background-color: var(--color-platform);
 }
 
 .control:disabled,
@@ -94,12 +113,7 @@ ul {
 .control[aria-current] {
   &,
   &:hover {
-    background-color: var(--color-accent-tint);
-  }
-
-  &,
-  & > svg {
-    color: var(--color-on-accent-tint);
+    background-color: var(--color-chosen);
   }
 }
 
@@ -107,8 +121,9 @@ ul {
 .control.item-name {
   justify-content: start;
   width: 100%;
-  text-align: start;
-  white-space: normal;
+  padding-inline: var(--item-name-padding);
+  /* Between syllables, where the browser knows the language */
+  hyphens: auto;
   overflow-wrap: anywhere;
 }
 
@@ -119,20 +134,19 @@ ul {
   align-items: center;
   justify-content: center;
   min-height: var(--control-size);
-  padding: var(--space-1) var(--space-4);
-  color: var(--color-text);
+  padding: var(--space-1) var(--button-padding);
+  color: var(--color-ink);
   font: inherit;
-  font-size: var(--font-size-small);
-  font-weight: var(--font-weight-medium);
-  background-color: var(--color-surface);
+  font-weight: var(--font-weight-bold);
+  background-color: var(--color-paper);
   border: 1px solid var(--color-field-border);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-round);
   cursor: pointer;
   transition: background-color var(--transition);
 }
 
 .button:hover:enabled {
-  background-color: var(--color-hover);
+  background-color: var(--color-platform);
 }
 
 .button:disabled {
@@ -141,16 +155,14 @@ ul {
 }
 
 .button.primary {
-  color: var(--color-surface);
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: var(--color-paper);
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
 
   &:hover:enabled {
-    background-color: var(--color-accent-hover);
-  }
-
-  &:active:enabled {
-    background-color: var(--color-accent-pressed);
+    color: var(--color-ink);
+    background-color: var(--color-work);
+    border-color: var(--color-work);
   }
 }
 
@@ -163,10 +175,9 @@ ul {
   width: calc(100% - 2 * var(--page-margin-inline));
   margin-inline: auto;
   padding: var(--sheet-padding);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-divider);
-  border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-panel);
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-track);
+  border-radius: var(--radius-area);
 }
 
 /* What a part shows as long as it has no content */
@@ -178,7 +189,7 @@ ul {
   align-items: center;
   justify-content: center;
   padding-block: var(--space-8);
-  color: var(--color-text-secondary);
+  color: var(--color-ink-muted);
   text-align: center;
 }
 
@@ -191,28 +202,34 @@ ul {
   width: 100%;
   min-width: 0;
   min-height: var(--control-size);
-  padding: var(--space-1) var(--space-3);
-  color: var(--color-text);
+  /* Less with a thicker border, so that neither the text nor the height changes */
+  padding: calc(var(--space-1) + 1px - var(--border-width))
+    calc(var(--space-4) + 1px - var(--border-width));
+  color: var(--color-ink);
   font: inherit;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-field-border);
-  border-radius: var(--radius-button);
+  background-color: var(--color-paper);
+  border: var(--border-width) solid var(--color-field-border);
+  /* Round with one line */
+  border-radius: var(--radius-block);
+  --border-width: 1px;
 }
 
 .text-field[aria-invalid='true'] {
+  --border-width: var(--error-border-width);
   border-color: var(--color-error);
 }
 
 /* With its own arrow, because Safari ignores the height of a list that looks like the browser's */
 select {
   --arrow-size: 0.75rem;
-  --arrow-margin: var(--space-3);
+  --arrow-margin: var(--space-4);
 
   appearance: none;
   text-overflow: ellipsis;
   background-image: url('./chevron-down.svg');
   background-repeat: no-repeat;
   background-position: right var(--arrow-margin) center;
+  background-origin: border-box;
   background-size: var(--arrow-size);
 }
 
@@ -236,7 +253,6 @@ select.text-field {
     padding: 0;
     border: 0;
     border-radius: 0;
-    box-shadow: none;
   }
 
   .sheet li {
@@ -249,16 +265,9 @@ select.text-field {
   }
 }
 
-/* The browser replaces the colour of text here, but not a colour that is set on an icon */
 @media (forced-colors: active) {
   .control[aria-disabled='true'] {
     color: GrayText;
-  }
-
-  .control > svg,
-  .control[aria-pressed='true'] > svg,
-  .control[aria-current] > svg {
-    color: inherit;
   }
 
   /* The browser's own arrow, because the colour of an image does not change along */
@@ -284,7 +293,7 @@ select.text-field {
 /* Below the start of the name, because the button is much wider */
 .control.item-name::after {
   left: auto;
-  inset-inline-start: var(--space-2);
+  inset-inline-start: var(--item-name-padding);
   transform: none;
 }
 

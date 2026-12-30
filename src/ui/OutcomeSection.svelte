@@ -53,7 +53,7 @@
 <style>
   li {
     padding-block: var(--space-2);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   .header {
@@ -77,9 +77,7 @@
     width: 100%;
     padding-block: calc((var(--control-size) - 1lh) / 2);
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
-    text-align: start;
-    white-space: normal;
+    font-weight: var(--font-weight-bold);
     --icon-size: var(--icon-size-small);
   }
 
@@ -94,6 +92,6 @@
   }
 
   .content {
-    padding-inline-start: var(--space-2);
+    padding-inline-start: var(--space-3);
   }
 </style>

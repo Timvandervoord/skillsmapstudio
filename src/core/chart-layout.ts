@@ -80,12 +80,15 @@ export type ChartLayoutResult =
 export const exampleWidth = 48;
 export const swatchSize: Readonly<{ width: number; height: number }> = { width: 22, height: 14 };
 
-/** Of the open circle, with its line. The line of the other side is on top of the widest one. */
+/** Of the line below the one of the other side, with a dark edge along it and around its markers. */
+export const toLineWidth = 5;
+export const edgeWidth = 1;
+
+/** Of the open circle, with its line but without the edge. */
 export const markerSize: Readonly<{ radius: number; lineWidth: number }> = {
   radius: 8,
   lineWidth: 3,
 };
-export const widestLine = 5;
 
 const radius = 300;
 const margin = 24;
@@ -95,7 +98,7 @@ const levelColumns = 3;
 /** Between a name and the line that leads to it. */
 const connectorGap = 4;
 /** Between a number of a level and a rating. */
-const numberGap = 1;
+const numberGap = 0.5;
 /** From the baseline, relative to the font size: the letters go this far up and down. */
 const ascent = 0.8;
 const descent = 0.2;
@@ -134,7 +137,8 @@ export function layOutChart(content: ChartContent, measure: MeasureText): ChartL
 
   addLine(content.title, titleFont);
   top += gap;
-  const sideStart = margin + exampleWidth + gap;
+  // The round end of the line goes a bit further than the example.
+  const sideStart = margin + exampleWidth + toLineWidth / 2 + edgeWidth + gap;
   const addSide = (text: string | undefined): Position | undefined =>
     text === undefined ? undefined : { x: margin, y: addLine(text, sideFont, sideStart) };
   const examples = { from: addSide(content.from), to: addSide(content.to) };
@@ -171,8 +175,8 @@ export function layOutChart(content: ChartContent, measure: MeasureText): ChartL
       height: (ascent + descent) * rankFont.size,
     })),
     {
-      marker: (markerSize.radius + markerSize.lineWidth / 2) * markerScale + numberGap,
-      line: widestLine / 2 + numberGap,
+      marker: (markerSize.radius + markerSize.lineWidth / 2 + edgeWidth) * markerScale + numberGap,
+      line: toLineWidth / 2 + edgeWidth + numberGap,
     },
   );
 

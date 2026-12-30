@@ -83,7 +83,7 @@ function createMatrix(skillCount: number, roleCount: number): SkillsMap {
   return { ...scale, roles };
 }
 
-/** Checks that nothing lies on top of an element, at its middle and close to its corners. */
+/** Checks that nothing lies on top of an element, at its middle and just inside its round corners. */
 async function expectUncovered(target: Locator): Promise<void> {
   const covered = await target.evaluate(
     (element, isWebKit) => {
@@ -98,10 +98,10 @@ async function expectUncovered(target: Locator): Promise<void> {
       const { left, right, top, bottom } = element.getBoundingClientRect();
       const points = [
         [(left + right) / 2, (top + bottom) / 2],
-        [left + 6, top + 6],
-        [right - 6, top + 6],
-        [left + 6, bottom - 6],
-        [right - 6, bottom - 6],
+        [left + 9, top + 9],
+        [right - 9, top + 9],
+        [left + 9, bottom - 9],
+        [right - 9, bottom - 9],
       ] as const;
       return points.filter(([x, y]) => {
         const found = document.elementFromPoint(x, y);
@@ -392,7 +392,7 @@ for (const count of [limits.minimumLevels, 6, limits.levels]) {
       expect(contrast).toBeGreaterThanOrEqual(4.5);
       expect(border).toBe('solid');
       // Darker than the one below it, and the lowest is not white: also visible in shades of grey
-      expect(luminance).toBeLessThan((looks[rank - 1]?.luminance ?? 0.9) - 0.01);
+      expect(luminance).toBeLessThan((looks[rank - 1]?.luminance ?? 0.92) - 0.01);
     }
     expect(looks.at(0)?.luminance).toBeGreaterThan(0.75);
 

@@ -90,22 +90,20 @@
   .control {
     padding-inline-start: 0;
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     --icon-size: var(--icon-size-small);
   }
 
   /* Its width decides how the fields stand, because the panel can take a part of the window */
   .content {
     /* Where a field starts below its label */
-    --field-top: calc(1.5 * var(--font-size-small) + var(--space-1));
+    --field-top: calc(1.5 * var(--font-size-normal) + var(--space-1));
     container-type: inline-size;
   }
 
   .content :global(label) {
     display: block;
     margin-bottom: var(--space-1);
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-medium);
   }
 
   .new {

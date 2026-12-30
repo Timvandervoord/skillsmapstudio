@@ -92,23 +92,23 @@
   .content :global(h3) {
     margin: var(--space-4) 0 0;
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   .intro,
   .summary {
     max-width: var(--text-width);
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     overflow-wrap: anywhere;
   }
 
   .summary :global(.main-result) {
-    color: var(--color-text);
+    color: var(--color-ink);
     font-size: var(--font-size-section);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   .content :global(a) {
-    color: var(--color-accent-hover);
+    color: var(--color-ink);
   }
 </style>

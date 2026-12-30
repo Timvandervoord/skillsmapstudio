@@ -16,7 +16,7 @@ import {
   saveFile,
   tabTo,
 } from './helpers';
-import { expectSide, readChart } from './read-chart';
+import { expectEdges, expectSide, readChart } from './read-chart';
 
 /** Every test here also fails on an error, or on something that the security policy stops. */
 const test = base.extend<{ problems: string[] }>({
@@ -97,6 +97,15 @@ test('draws the role now and later, as in the worked example', async ({ page }) 
     'Handling complaints',
     'Purchasing',
   ]);
+});
+
+test('draws a dark edge around the orange line and its markers', async ({ page }) => {
+  // With a closed line, and with a line that stops at a skill without a rating
+  await openGaps(page, workshop);
+  await expectEdges(page);
+  await role(page, 'To').selectOption({ label: 'Supervisor' });
+  await expect(inChart(page, 'To, desired: Supervisor')).toHaveCount(1);
+  await expectEdges(page);
 });
 
 test('draws a current role and a new role, as in the worked example', async ({ page }) => {

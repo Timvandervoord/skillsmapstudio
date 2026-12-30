@@ -4,6 +4,7 @@ import type { Texts } from './en';
 const maximumSize = `${limits.fileBytes / 1024 / 1024} MB`;
 
 export const nl: Texts = {
+  madeBy: 'van',
   menu: {
     label: 'Menu',
     newMapping: 'Nieuw',

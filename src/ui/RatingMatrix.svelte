@@ -172,7 +172,7 @@
   .intro {
     max-width: var(--text-width);
     margin-top: var(--space-4);
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 
   .views {
@@ -207,7 +207,7 @@
      are then higher than their variables say, or scroll along. */
   .matrix {
     /* Three lines for the name of a role, and one for current or desired */
-    --matrix-header-height: calc(4 * 1.3 * var(--font-size-small) + 5 * var(--space-2));
+    --matrix-header-height: calc(4 * 1.3 * var(--font-size-normal) + 4 * var(--space-2));
     --matrix-refusal-height: 10rem;
 
     /* What sticks here stays below the explanations of the roles. */
@@ -216,8 +216,8 @@
     max-width: 100%;
     max-height: calc(var(--panel-height) - var(--sheet-padding));
     overflow: auto;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-island);
+    border: 1px solid var(--color-track);
+    border-radius: var(--radius-block);
   }
 
   /* The islands scroll along with the page here, so there is more room above the matrix. */
@@ -251,17 +251,22 @@
   }
 
   th {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-medium);
     line-height: 1.3;
+    letter-spacing: var(--letter-spacing-heading);
     text-align: start;
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
   }
 
   .corner,
   .role,
   .side {
-    padding: var(--space-2);
+    /* In line with the text in the cells, which have room around them */
+    padding: var(--space-2) calc(var(--space-3) + 3px);
+  }
+
+  .corner {
+    padding-inline-start: calc(var(--item-name-padding) + 3px);
   }
 
   .corner,
@@ -282,35 +287,32 @@
   }
 
   .role {
+    font-weight: var(--font-weight-bold);
     vertical-align: bottom;
   }
 
   .side {
     padding-top: 0;
-    color: var(--color-text-secondary);
-    font-weight: var(--font-weight-medium);
+    color: var(--color-ink-muted);
   }
 
   .role + .role,
   .first:not(:nth-child(2)) {
-    border-inline-start: 1px solid var(--color-divider);
+    border-inline-start: 1px solid var(--color-track);
   }
 
   td,
   tbody th {
-    border-bottom: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-track);
   }
 
   tbody tr:last-child > * {
     border-bottom: 0;
   }
 
-  td {
-    padding: var(--space-1);
-  }
-
+  td,
   tbody th {
-    padding: 0;
+    padding: 3px;
   }
 
   .name {
@@ -325,14 +327,14 @@
   /* Stays next to the skills as long as a part of its columns is in view */
   .role > .name {
     position: sticky;
-    inset-inline-start: calc(var(--matrix-skill-width) + var(--space-2));
+    inset-inline-start: calc(var(--matrix-skill-width) + var(--space-3) + 3px);
     width: fit-content;
   }
 
   tbody .control {
-    padding-block: var(--space-2);
-    border-radius: 0;
-    outline-offset: calc(-1 * var(--focus-offset));
+    min-height: var(--row-size);
+    line-height: 1.2;
+    outline-offset: var(--focus-offset-inside);
     scroll-margin-block-start: var(--matrix-header-height);
   }
 

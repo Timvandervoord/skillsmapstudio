@@ -1,53 +1,49 @@
 /* Every colour, size and shape of the app. Components use these names, never their own values.
    Breakpoints are the exception, because a media query cannot read a variable: narrow is below 48rem. */
 :root {
-  --font-family: 'Barlow', system-ui, sans-serif;
-  --font-size-small: 0.875rem;
+  --font-family: 'Familjen Grotesk', system-ui, sans-serif;
   --font-size-normal: 1rem;
+  /* For details that are smaller on paper. On a screen, no text is smaller than normal. */
+  --font-size-small: var(--font-size-normal);
   --font-size-section: 1.25rem;
-  --font-size-start: 1.75rem;
+  --font-size-start: 2rem;
   --font-size-title: 2.5rem;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --letter-spacing-title: -0.03em;
+  --letter-spacing-heading: -0.02em;
 
-  --color-accent: #0d6efd;
-  --color-accent-hover: #0a58ca;
-  --color-accent-pressed: #084298;
-  --color-accent-tint: #e7f1ff;
-  --color-on-accent-tint: #0a58ca;
-  --color-text: #212529;
-  --color-text-secondary: #495057;
-  --color-page: #efefef;
-  --color-surface: #fff;
-  --color-island: rgb(255 255 255 / 90%);
-  --color-divider: #e5e7eb;
-  --color-field-border: #868e96;
-  --color-hover: #f1f3f5;
-  --color-error: #b42318;
-  --color-backdrop: rgb(33 37 41 / 45%);
+  --color-paper: #fff;
+  --color-platform: #f1f5f9;
+  /* All text, and what is there already */
+  --color-ink: #102a4f;
+  --color-ink-muted: #4f627d;
+  /* What the work asks for, so what is still to learn. Without text it needs an edge of ink. */
+  --color-work: #ff6a13;
+  /* Chosen, reached or more than needed */
+  --color-chosen: #a8d5f2;
+  --color-track: #dbe4ed;
+  --color-field-border: #66798f;
+  --color-error: #b3261e;
+  --color-focus: #1c68cf;
+  --color-backdrop: rgb(16 42 79 / 45%);
   --opacity-disabled: 0.5;
-  /* The levels in between get a mix of these two */
-  --color-rank-lowest: #e3eaf3;
-  --color-rank-highest: #9cc3fb;
 
-  --island-blur: 10px;
-
-  --radius-button: 8px;
-  --radius-island: 12px;
-  --radius-panel: 16px;
-  --radius-start: 20px;
+  /* What takes one line is round, and what takes more has the radius of a block */
   --radius-round: 999px;
+  --radius-block: 28px;
+  --radius-area: 40px;
 
-  --shadow-island: 0 2px 10px rgb(0 0 0 / 5%);
-  --shadow-panel: 0 4px 20px rgb(0 0 0 / 8%);
-  --shadow-dock: 0 8px 24px rgb(0 0 0 / 12%);
+  /* For what lies on top of something else, because nothing has a shadow */
+  --border-on-top: 1px solid var(--color-ink);
+  --error-border-width: 3px;
 
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
 
@@ -55,9 +51,9 @@
   --page-margin-block: var(--space-4);
   --page-margin-inline: var(--space-6);
   --sheet-padding: var(--space-8);
-  --menu-width: 264px;
-  --start-width: 30rem;
-  --dialog-width: 32rem;
+  --menu-width: 300px;
+  --start-width: 32rem;
+  --dialog-width: 34rem;
   --panel-width: 40rem;
   --text-width: 40rem;
   --text-width-short: 26rem;
@@ -69,46 +65,65 @@
   --icon-size-badge: 0.75rem;
   --badge-offset: -0.375rem;
   --icon-size-large: 2rem;
-  --logo-size: 1.375rem;
+  --logo-height: 1.5rem;
+  --logo-height-large: 5rem;
   --marker-width: 1rem;
 
-  --control-size: 2.25rem;
-  --dock-control-size: 2.5rem;
+  --control-size: 2.75rem;
+  /* A row of the matrix, which has to show many skills */
+  --row-size: 2.25rem;
   /* Including the border */
   --island-padding: 5px;
   --dock-padding: 6px;
   --island-height: calc(var(--control-size) + 2 * var(--island-padding));
-  --dock-height: calc(var(--dock-control-size) + 2 * var(--dock-padding));
+  --dock-height: calc(var(--control-size) + 2 * var(--dock-padding));
   /* What remains between the islands and the dock */
   --panel-height: calc(
     100dvh - var(--island-height) - var(--dock-height) - 4 * var(--page-margin-block)
   );
 
+  /* Beside the text, where a small screen has less room */
+  --button-padding: var(--space-5);
+  --control-padding: var(--space-3);
+  --item-name-padding: var(--space-3);
+
+  /* The brand bar takes its height and the space around it, instead of the margin above the islands */
+  --brand-bar-height: 2.25rem;
+  --brand-bar-margin: var(--space-2);
+  --brand-bar-room: calc(
+    var(--brand-bar-height) + 2 * var(--brand-bar-margin) - var(--page-margin-block)
+  );
+
   /* Never so wide that there is no room for a cell next to the skills */
-  --matrix-skill-width: min(16rem, 38vw);
-  --matrix-cell-width: min(8rem, 30vw);
+  --matrix-skill-width: min(18rem, 38vw);
+  --matrix-cell-width: min(9.5rem, 30vw);
 
   /* The columns of the table with gaps, which is at least this wide in all */
-  --gap-skill-width: 7.5rem;
-  --gap-gap-width: 3.5rem;
-  --gap-level-width: 6.25rem;
-  --gap-status-width: 7.5rem;
+  --gap-skill-width: 9.25rem;
+  --gap-gap-width: 3rem;
+  --gap-level-width: 6.75rem;
+  --gap-status-width: 11rem;
   --gap-choice-width: 16rem;
   --outcome-list-width: 60rem;
 
-  --focus-ring: 2px solid var(--color-accent);
-  --focus-offset: 2px;
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 3px;
+  /* Where the edge of a box would cut off a ring around something: then it stands just inside */
+  --focus-offset-inside: -3px;
   --transition: 120ms ease-out;
 }
 
 @media (width < 48rem) {
   :root {
     --font-size-title: 1.75rem;
+    --radius-area: 28px;
     --page-margin-block: var(--space-2);
     --page-margin-inline: var(--space-2);
     --sheet-padding: var(--space-4);
-    --matrix-skill-width: min(9rem, 38vw);
-    --matrix-cell-width: min(6.5rem, 30vw);
+    --button-padding: var(--space-4);
+    --item-name-padding: var(--space-2);
+    --matrix-skill-width: min(10rem, 42vw);
+    --matrix-cell-width: min(7.5rem, 30vw);
   }
 }
 
@@ -117,7 +132,7 @@
 @media (width < 48rem), (pointer: coarse) {
   :root {
     --control-size: 44px;
-    --dock-control-size: 44px;
+    --row-size: 44px;
   }
 }
 

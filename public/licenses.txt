@@ -1,3 +1,6 @@
+SkillsMapStudio is available under the MIT License. The name and the logo of Mind the Skills Gap are
+not covered by that license.
+
 The built app contains the software and fonts below, each under its own license.
 
 
@@ -85,11 +88,11 @@ THE SOFTWARE.
 
 
 ================================================================================
-Barlow
-https://github.com/jpt/barlow
+Familjen Grotesk
+https://github.com/Familjen-Sthlm/Familjen-Grotesk
 ================================================================================
 
-Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Copyright 2021 The Familjen Grotesk Project Authors (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -97,9 +97,8 @@
     display: flex;
     gap: var(--space-1);
     align-items: center;
-    padding-inline: var(--space-2) var(--space-3);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    padding-inline: var(--space-4) var(--space-2);
+    color: var(--color-ink-muted);
     white-space: nowrap;
     --icon-size: var(--icon-size-small);
   }
@@ -107,7 +106,6 @@
   .save-icon {
     position: relative;
     display: flex;
-    color: var(--color-text-secondary);
   }
 
   .badge {
@@ -117,7 +115,7 @@
   .divider {
     align-self: stretch;
     margin: var(--space-2) var(--space-1);
-    border-inline-start: 1px solid var(--color-divider);
+    border-inline-start: 1px solid var(--color-track);
   }
 
   /* No room for the text, so a mark on the button takes its place */
@@ -137,8 +135,7 @@
       right: var(--badge-offset);
       display: flex;
       padding: 1px;
-      color: var(--color-on-accent-tint);
-      background-color: var(--color-surface);
+      background-color: var(--color-paper);
       border-radius: var(--radius-round);
       --icon-size: var(--icon-size-badge);
     }

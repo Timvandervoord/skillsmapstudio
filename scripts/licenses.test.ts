@@ -5,7 +5,7 @@ import packageJson from '../package.json' with { type: 'json' };
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 const licenseFiles: Record<keyof typeof packageJson.dependencies, string> = {
-  '@fontsource/barlow': 'LICENSE',
+  '@fontsource/familjen-grotesk': 'LICENSE',
   idb: 'LICENSE',
   svelte: 'LICENSE.md',
   zod: 'LICENSE',

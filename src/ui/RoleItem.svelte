@@ -68,7 +68,7 @@
     gap: var(--space-2);
     align-items: start;
     padding-block: var(--space-3);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   .fields {

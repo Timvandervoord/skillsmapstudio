@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-const colors = { from: '#6f42c1', to: '#0d6efd' };
+const colors = { from: '#102a4f', to: '#ff6a13' };
 
 interface Point {
   x: number;
@@ -70,7 +70,13 @@ export async function readChart(page: Page, area: Locator = page.getByRole('main
     .filter(({ points }) => isInside(points));
   const readSide = (color: string): DrawnSide => ({
     lines: drawn
-      .filter(({ fill, stroke }) => fill === 'none' && stroke === color)
+      .filter(
+        ({ fill, stroke, dashes }) =>
+          fill === 'none' &&
+          stroke === color &&
+          // The edge of the other line has the same colour, but only the line itself has dashes.
+          (color !== colors.from || dashes !== null),
+      )
       .map(({ name, points }) => ({ points, isClosed: name === 'polygon' })),
     markers: drawn
       .filter(
@@ -85,6 +91,40 @@ export async function readChart(page: Page, area: Locator = page.getByRole('main
     from: readSide(colors.from),
     to: readSide(colors.to),
   };
+}
+
+/**
+ * Checks that everything orange has the same shape in dark blue right below it, a bit wider on both
+ * sides: orange alone is too light to see on white. Also in the legend.
+ */
+export async function expectEdges(page: Page): Promise<void> {
+  const shapes = await page
+    .getByRole('main')
+    .getByRole('img')
+    .evaluate((svg) =>
+      [...svg.querySelectorAll('polygon, polyline, circle')].map((element) => ({
+        shape: [
+          element.tagName,
+          ...['points', 'cx', 'cy', 'r'].map((name) => element.getAttribute(name)),
+        ].join(' '),
+        stroke: element.getAttribute('stroke'),
+        width: Number(element.getAttribute('stroke-width')),
+        dashes: element.getAttribute('stroke-dasharray'),
+      })),
+    );
+  const orange = [...shapes.entries()].filter(([, { stroke }]) => stroke === colors.to);
+  for (const name of ['circle', 'poly']) {
+    expect(
+      orange.some(([, { shape }]) => shape.startsWith(name)),
+      name,
+    ).toBe(true);
+  }
+  for (const [index, { shape, width }] of orange) {
+    const below = shapes[index - 1];
+    expect(below).toMatchObject({ shape, stroke: colors.from, dashes: null });
+    // With many skills the markers are smaller, and so is their edge.
+    expect(below?.width).toBeGreaterThanOrEqual(width * 1.3);
+  }
 }
 
 /** The formula of docs/ontwerp.md, written out here again on purpose. */

@@ -85,7 +85,7 @@
           </td>
           {@render level(from)}
           {@render level(to)}
-          <td class={{ unrated: status === 'unrated' }}>{texts.statuses[status]}</td>
+          <td><span class={['label', status]}>{texts.statuses[status]}</span></td>
         </tr>
       {/each}
     </tbody>
@@ -106,7 +106,7 @@
 
 <style>
   .hint {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 
   .orders {
@@ -118,7 +118,6 @@
 
   .orders > span {
     margin-inline-end: var(--space-1);
-    font-size: var(--font-size-small);
     font-weight: var(--font-weight-medium);
   }
 
@@ -128,8 +127,6 @@
     /* Keeps what is only for screen readers inside the box */
     position: relative;
     overflow-x: auto;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-island);
     container-type: inline-size;
   }
 
@@ -139,8 +136,8 @@
     );
     table-layout: fixed;
     width: 100%;
-    border-spacing: 0;
-    font-size: var(--font-size-small);
+    hyphens: auto;
+    border-spacing: 0 var(--space-1);
   }
 
   /* The skills get the room that is there. The levels share what remains after that. */
@@ -148,30 +145,27 @@
     width: clamp(var(--gap-skill-width), 100cqi - var(--other-widths), var(--matrix-skill-width));
   }
 
-  .gap {
+  col.gap {
     width: var(--gap-gap-width);
   }
 
-  .status {
+  col.status {
     width: var(--gap-status-width);
   }
 
   /* Narrower than all columns together. The table then scrolls past the skills, and the edge runs
      through the second level, so that it is clear that there is more. */
-  @container (width < 31rem) {
+  @container (width < 36.75rem) {
     table {
       width: 0;
     }
 
     .skill {
-      width: var(--gap-skill-width);
+      width: max(var(--gap-skill-width), 32cqi);
     }
 
     .level {
-      width: max(
-        var(--gap-level-width) * 0.9,
-        (100cqi - var(--gap-skill-width) - var(--gap-gap-width)) / 1.4
-      );
+      width: max(var(--gap-level-width), (68cqi - var(--gap-gap-width)) / 1.4);
     }
   }
 
@@ -185,55 +179,103 @@
   }
 
   th {
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-medium);
   }
 
   thead th {
-    border-bottom: 1px solid var(--color-field-border);
+    vertical-align: bottom;
   }
 
+  thead th:first-child {
+    padding-inline-start: var(--space-3);
+  }
+
+  /* White, so that nothing shows in its round corners when the rest goes below it */
   th:first-child {
     position: sticky;
     inset-inline-start: 0;
     z-index: 1;
-    background-color: var(--color-surface);
-    border-inline-end: 1px solid var(--color-divider);
-  }
-
-  tbody tr:not(:last-child) > * {
-    border-bottom: 1px solid var(--color-divider);
+    background-color: var(--color-paper);
   }
 
   tbody th {
+    height: var(--control-size);
     padding: 0;
+  }
+
+  tbody th::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-platform);
+    border-start-start-radius: var(--radius-block);
+    border-end-start-radius: var(--radius-block);
+    content: '';
   }
 
   td {
     padding-block: calc((var(--control-size) - 1lh) / 2);
+    background-color: var(--color-platform);
+  }
+
+  td:last-child {
+    padding-block: calc((var(--control-size) - 1lh) / 2 - var(--space-1));
+    border-start-end-radius: var(--radius-block);
+    border-end-end-radius: var(--radius-block);
+  }
+
+  .label {
+    display: inline-block;
+    padding: calc(var(--space-1) - 1px) var(--space-3);
+    border: 1px solid transparent;
+    border-radius: var(--radius-block);
+  }
+
+  .label.gap {
+    background-color: var(--color-work);
+  }
+
+  .label.met {
+    color: var(--color-paper);
+    background-color: var(--color-ink);
+  }
+
+  .label.surplus {
+    background-color: var(--color-chosen);
+  }
+
+  .label.unrated {
+    border: 1px dotted var(--color-field-border);
   }
 
   .large {
     font-weight: var(--font-weight-bold);
   }
 
-  .unrated {
-    color: var(--color-text-secondary);
+  td.unrated {
+    color: var(--color-ink-muted);
     font-style: italic;
   }
 
   .name {
     display: -webkit-box;
     overflow: hidden;
-    font-weight: var(--font-weight-medium);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     line-clamp: 3;
   }
 
   tbody .control {
+    padding-inline: var(--space-3) var(--space-2);
+    align-items: start;
+    height: 100%;
     padding-block: calc((var(--control-size) - 1lh) / 2);
     line-height: 1.3;
-    border-radius: 0;
-    outline-offset: calc(-1 * var(--focus-offset));
+    outline-offset: var(--focus-offset-inside);
+  }
+
+  /* The row itself already has the colour of a hover */
+  tbody .control:hover:not([aria-current]) {
+    background-color: var(--color-paper);
   }
 </style>

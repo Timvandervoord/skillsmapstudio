@@ -7,10 +7,11 @@
   import {
     type ChartLayout,
     type ChartText,
+    edgeWidth,
     exampleWidth,
     markerSize,
     swatchSize,
-    widestLine,
+    toLineWidth,
   } from '../core/chart-layout';
   import type { Position, RadarLine } from '../core/radar-chart';
   import { chartFontFamily, getFontWeight } from './chart-font';
@@ -144,8 +145,18 @@
   {/if}
 {/snippet}
 
+<!-- The dark edge makes the orange stand out, also in grey -->
 {#snippet toLine(line: { points: readonly Position[]; isClosed: boolean })}
-  {@render path(line, { stroke: chartColors.to, 'stroke-width': widestLine })}
+  {@render path(line, {
+    stroke: chartColors.toEdge,
+    'stroke-width': toLineWidth + 2 * edgeWidth,
+    'stroke-linecap': 'round',
+  })}
+  {@render path(line, {
+    stroke: chartColors.to,
+    'stroke-width': toLineWidth,
+    'stroke-linecap': 'round',
+  })}
 {/snippet}
 
 <!--
@@ -158,6 +169,14 @@
 {/snippet}
 
 {#snippet toMarker({ x, y }: Position, scale: number)}
+  <circle
+    cx={round(x)}
+    cy={round(y)}
+    r={round(markerSize.radius * scale)}
+    fill="none"
+    stroke={chartColors.toEdge}
+    stroke-width={round((markerSize.lineWidth + 2 * edgeWidth) * scale)}
+  />
   <circle
     cx={round(x)}
     cy={round(y)}

@@ -33,10 +33,9 @@
     display: flex;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
-    font-size: var(--font-size-small);
-    background-color: var(--color-surface);
+    background-color: var(--color-paper);
     border: 1px solid var(--color-error);
-    border-radius: var(--radius-island);
+    border-radius: var(--radius-block);
   }
 
   p > :global(svg) {

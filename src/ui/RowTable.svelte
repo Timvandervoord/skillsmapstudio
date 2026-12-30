@@ -74,14 +74,14 @@
   }
 
   th {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     font-weight: var(--font-weight-medium);
     /* A long word in a header may not take the room of the texts */
     overflow-wrap: break-word;
   }
 
   tbody {
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
   }
 
   /* Room for whole words. Only a word that is too long for an equal share of the width can break, so
@@ -95,11 +95,11 @@
   }
 
   .type {
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   .sentence {
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
     font-style: italic;
   }
 
@@ -158,7 +158,7 @@
 
     .label {
       display: block;
-      color: var(--color-text-secondary);
+      color: var(--color-ink-muted);
       font-weight: var(--font-weight-medium);
     }
   }

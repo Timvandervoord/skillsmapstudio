@@ -144,6 +144,7 @@
   table {
     table-layout: fixed;
     width: 100%;
+    hyphens: auto;
     border-collapse: collapse;
     font-size: var(--font-size-small);
   }
@@ -163,11 +164,11 @@
     line-height: 1.3;
     text-align: start;
     vertical-align: top;
-    border-bottom: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-track);
   }
 
   th {
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   thead th {

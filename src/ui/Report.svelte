@@ -58,14 +58,14 @@
 
   h1 {
     font-size: 20pt;
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.2;
   }
 
   h2 {
     margin-bottom: var(--space-3);
     font-size: 14pt;
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   article :global(:is(h1, h2, h3, h4)) {
@@ -76,6 +76,6 @@
   article :global(h3) {
     margin: var(--space-6) 0 var(--space-2);
     font-size: 13pt;
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 </style>

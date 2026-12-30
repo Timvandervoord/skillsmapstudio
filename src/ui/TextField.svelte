@@ -91,7 +91,9 @@
     /* Grows along with the text, in browsers that can do that */
     field-sizing: content;
     /* One line stands in the middle, also where a finger needs a higher field */
-    padding-block: max(var(--space-1), (var(--control-size) - 1lh) / 2 - 1px);
+    padding-block: calc(
+      max(var(--space-1) + 1px, (var(--control-size) - 1lh) / 2) - var(--border-width)
+    );
     resize: none;
   }
 

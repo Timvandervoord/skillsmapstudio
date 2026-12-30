@@ -68,7 +68,7 @@
 <style>
   .secondary {
     max-width: var(--text-width);
-    color: var(--color-text-secondary);
+    color: var(--color-ink-muted);
   }
 
   /* The edge shows that the chart goes on, when it does not fit */
@@ -76,8 +76,8 @@
     box-sizing: content-box;
     max-width: min(var(--chart-width), 100% - 2px);
     overflow-x: auto;
-    border: 1px solid var(--color-divider);
-    border-radius: var(--radius-island);
+    border: 1px solid var(--color-track);
+    border-radius: var(--radius-block);
   }
 
   /* Smaller than this, the names would be hard to read */

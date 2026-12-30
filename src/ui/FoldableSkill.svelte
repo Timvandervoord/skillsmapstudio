@@ -57,7 +57,7 @@
     grid-template-columns: var(--control-size) minmax(0, 1fr);
     max-width: var(--outcome-list-width);
     padding-block: var(--space-3);
-    border-top: 1px solid var(--color-divider);
+    border-top: 1px solid var(--color-track);
     overflow-wrap: anywhere;
   }
 
@@ -74,7 +74,7 @@
   /* In line with the name, which has room around it because it can be a button */
   .header > p,
   .content {
-    padding-inline-start: var(--space-2);
+    padding-inline-start: var(--space-3);
   }
 
   @media (width < 48rem) {
@@ -88,11 +88,10 @@
   h4 {
     margin: 0;
     font-size: var(--font-size-normal);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-bold);
   }
 
   p {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-small);
+    color: var(--color-ink-muted);
   }
 </style>

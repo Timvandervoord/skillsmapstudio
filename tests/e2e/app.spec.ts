@@ -201,6 +201,125 @@ test('closes the menu with a click elsewhere or on its own button', async ({ pag
   await expect(group).toBeHidden();
 });
 
+for (const { locale, brand } of [
+  { locale: 'nl-NL', brand: 'van Mind the Skills Gap' },
+  { locale: 'en-GB', brand: 'by Mind the Skills Gap' },
+]) {
+  test.describe(`the brand bar in ${locale}`, () => {
+    test.use({ locale });
+
+    test('is above the islands, without making a short page scroll', async ({ page }) => {
+      const measureRoom = () =>
+        page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+      await page.goto('./');
+      const bar = page.getByRole('banner').getByText(brand);
+      await expect(bar).toBeInViewport({ ratio: 1 });
+      await expect(bar.getByRole('link')).toHaveCount(0);
+      expect(await measureRoom()).toBe(0);
+
+      await page.getByRole('main').getByRole('button').first().click();
+      await expect(dock(page)).toBeVisible();
+      await expect(bar).toBeInViewport({ ratio: 1 });
+      expect(await measureRoom()).toBe(0);
+
+      const field = page.getByRole('main').getByRole('textbox').last();
+      await field.fill('Test');
+      await field.press('Enter');
+      await page.getByRole('button', { name: 'Test', exact: true }).click();
+      await expect(page.getByRole('complementary', { name: 'Test' })).toBeVisible();
+      expect(await measureRoom()).toBe(0);
+    });
+  });
+}
+
+test('gives a refused field a thicker border, without moving anything', async ({ page }) => {
+  await startMapping(page, '#levels');
+  const field = page.getByRole('textbox', { name: 'Name' }).first();
+  const measure = () =>
+    field.evaluate((element) => {
+      const { paddingLeft, borderLeftWidth } = getComputedStyle(element);
+      return {
+        height: Math.round(element.getBoundingClientRect().height * 100) / 100,
+        textStart: parseFloat(paddingLeft) + parseFloat(borderLeftWidth),
+      };
+    });
+  const before = await measure();
+  await field.fill('');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveCSS('border-left-width', '3px');
+  expect(await measure()).toEqual(before);
+});
+
+test('opens a menu right below its button, also when the brand bar is out of view', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await startMapping(page, '#levels');
+  const bar = page.getByRole('banner').getByText('Mind the Skills Gap');
+  const measureGap = async () => {
+    const button = await menuButton(page).boundingBox();
+    const menu = await page
+      .getByRole('list')
+      .filter({ has: page.getByText('Example') })
+      .boundingBox();
+    return (menu?.y ?? 0) - (button?.y ?? 0) - (button?.height ?? 0);
+  };
+  await menuButton(page).click();
+  const gap = await measureGap();
+  expect(gap).toBeGreaterThan(0);
+  expect(gap).toBeLessThan(20);
+
+  await page.evaluate(() => scrollTo(0, 300));
+  await expect(bar).not.toBeInViewport();
+  await expect(menuButton(page)).toBeInViewport({ ratio: 1 });
+  await expect.poll(measureGap).toBeCloseTo(gap);
+});
+
+for (const viewport of [
+  { width: 844, height: 330 },
+  { width: 320, height: 256 },
+]) {
+  test.describe(`in a low window of ${viewport.width} by ${viewport.height}`, () => {
+    test.use({ viewport });
+
+    for (const name of ['Menu', 'Export']) {
+      test(`closes ${name} with a second click on the same spot`, async ({ page }) => {
+        const results: string[] = [];
+        page.on('download', () => results.push('download'));
+        page.on('filechooser', () => results.push('file chooser'));
+        page.on('console', (message) => results.push(message.text()));
+        await page.addInitScript(() => {
+          window.print = () => console.log('print');
+          // Chromium opens files with this, which Playwright does not report.
+          if (!('showOpenFilePicker' in window)) return;
+          Reflect.set(window, 'showOpenFilePicker', () => {
+            console.log('file picker');
+            return Promise.reject(new DOMException('', 'AbortError'));
+          });
+        });
+        await page.goto('./');
+        await page.getByRole('button', { name: 'View the example' }).click();
+        const title = page.getByRole('heading', { level: 1 });
+        await expect(title).toHaveText(/^Example/);
+
+        const button = page.getByRole('banner').getByRole('button', { name, exact: true });
+        const box = await button.boundingBox();
+        const x = (box?.x ?? 0) + (box?.width ?? 0) / 2;
+        const y = (box?.y ?? 0) + (box?.height ?? 0) / 2;
+        const item = page.getByRole('button', {
+          name: name === 'Menu' ? 'New' : /^Print skills profile/,
+        });
+        await page.mouse.click(x, y);
+        await expect(item.last()).toBeVisible();
+        await page.mouse.click(x, y);
+        await expect(item).toHaveCount(0);
+        await expect(title).toHaveText(/^Example/);
+        expect(results).toEqual([]);
+      });
+    }
+  });
+}
+
 test('opens the licenses of what the build contains', async ({ page }) => {
   await page.goto('./');
   await menuButton(page).click();
@@ -210,7 +329,7 @@ test('opens the licenses of what the build contains', async ({ page }) => {
   for (const name of [
     'Svelte Contributors',
     'The Bootstrap Authors',
-    'The Barlow Project Authors',
+    'The Familjen Grotesk Project Authors',
   ]) {
     await expect(licenses.getByText(name).first()).toBeVisible();
   }
@@ -219,7 +338,7 @@ test('opens the licenses of what the build contains', async ({ page }) => {
 test('loads other parts of the font only for text that needs them', async ({ page }) => {
   const fonts = new Set<string>();
   page.on('request', (request) => {
-    const subset = /barlow-(.+)-\d+-normal/.exec(request.url())?.[1];
+    const subset = /familjen-grotesk-(.+)-\d+-normal/.exec(request.url())?.[1];
     if (subset) fonts.add(subset);
   });
   await startMapping(page);
@@ -335,7 +454,7 @@ for (const { width, height, fontSize, sticks } of [
             const box = (element: Element | null) => element?.getBoundingClientRect();
             const focused = box(document.activeElement);
             // The islands are in the order of the page, so the last one is the lowest.
-            const island = box(document.querySelector('header > :last-child'));
+            const island = box(document.querySelector('header [role="group"]'));
             const dock = box(document.querySelector('nav'));
             if (!focused || !island || !dock) return true;
             return focused.top < island.bottom || focused.bottom > dock.top;
@@ -401,10 +520,12 @@ for (const { locale, language, sections } of languages) {
           expect(overflow).toBe(0);
         }
 
+        // Firefox gives 43.99997 for 44 px, because it calculates with less precise numbers.
+        const round = (length = 0) => Math.round(length * 1000) / 1000;
         for (const field of await page.getByRole('textbox').all()) {
           const height = (await field.boundingBox())?.height;
           // The text itself is lower than 36 px; with a mouse that is enough.
-          expect(height).toBeGreaterThanOrEqual(smallest === 44 ? 44 : 24);
+          expect(round(height)).toBeGreaterThanOrEqual(smallest === 44 ? 44 : 24);
         }
 
         await menuButton(page).click();
@@ -418,8 +539,6 @@ for (const { locale, language, sections } of languages) {
         }
         for (const target of targets) {
           const box = await target.boundingBox();
-          // Firefox gives 43.99997 for 44 px, because it calculates with less precise numbers.
-          const round = (length = 0) => Math.round(length * 1000) / 1000;
           const label = await target.innerText();
           expect(round(box?.width), `width of ${label}`).toBeGreaterThanOrEqual(smallest);
           expect(round(box?.height), `height of ${label}`).toBeGreaterThanOrEqual(smallest);

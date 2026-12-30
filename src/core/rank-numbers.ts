@@ -13,7 +13,7 @@ export interface RatingReach {
 
 const centre: Position = { x: 0, y: 0 };
 /** Between a number and the axis that it stands at, so that a marker fits there. */
-const axisGap = 11;
+const axisGap = 12;
 
 /** Gives the places for one number, best first. */
 type Column = (rank: number, size: Size) => Position[];
