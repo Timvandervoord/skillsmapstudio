@@ -7,6 +7,7 @@ database, geen server-programma van de app, geen account en niets om te bewaren 
 |---|---|
 | Op je eigen computer proberen of eraan ontwikkelen | [Lokaal draaien](#lokaal-draaien) |
 | Op een server met Docker | [Docker](#docker) |
+| Op TrueNAS, met een testversie naast de publieke | [TrueNAS](#truenas-met-een-testversie) |
 | Op een webserver die je al hebt | [Eigen webserver](#eigen-webserver) |
 
 **HTTPS is verplicht** zodra anderen de app via een netwerk openen. De app gebruikt functies die een browser alleen geeft
@@ -73,6 +74,75 @@ repository. Het start een eigen tijdelijke container en ruimt die weer op.
 ```bash
 scripts/check-image.sh skillsmapstudio
 ```
+
+## TrueNAS met een testversie
+
+Met [`scripts/deploy.sh`](../scripts/deploy.sh) bouw je de nieuwste versie van GitHub eerst als testversie. Is die goed, dan
+maak je precies dat image publiek, zonder opnieuw te bouwen. Nodig: TrueNAS met Docker-apps, en een shell met `sudo`.
+
+| | Image | App en container | Poort in het voorbeeld |
+|---|---|---|---|
+| Test | `skillsmapstudio:test` | `skillsmap-studio-test` | 8081 |
+| Publiek | `skillsmapstudio:latest` | `skillsmap-studio` | 8080 |
+
+**Eerste keer**
+
+1. Haal de code op en bouw de testversie. Zet de map op een plek waar alleen beheerders mogen schrijven, en deel hem niet via
+   het netwerk: het script draait met `sudo`. Het meldt dat de app nog niet bestaat; dat klopt.
+
+   ```bash
+   sudo git clone https://github.com/Timvandervoord/skillsmapstudio.git
+   cd skillsmapstudio
+   sudo scripts/deploy.sh test
+   ```
+
+2. Maak in TrueNAS onder **Apps > Discover Apps > Custom App** via YAML de app `skillsmap-studio-test`. De `container_name` moet
+   gelijk zijn aan de naam van de app, want daaraan herkent het script de container.
+
+   ```yaml
+   services:
+     skillsmapstudio:
+       image: skillsmapstudio:test
+       container_name: skillsmap-studio-test
+       restart: unless-stopped
+       ports:
+         - '8081:8080'
+       read_only: true
+       cap_drop: [ALL]
+       security_opt:
+         - no-new-privileges:true
+   ```
+
+3. Draait de testapp, maak dan het publieke image:
+
+   ```bash
+   sudo scripts/deploy.sh public
+   ```
+
+4. Maak op dezelfde manier de app `skillsmap-studio`, met `image: skillsmapstudio:latest`, `container_name: skillsmap-studio`
+   en poort `'8080:8080'`.
+5. Geef elk een eigen adres met HTTPS, zie [Achter een reverse proxy](#achter-een-reverse-proxy). Scherm de poorten af, zodat
+   alleen de proxy erbij kan.
+
+**Bijwerken**
+
+```bash
+sudo scripts/deploy.sh test      # nieuwste main van GitHub, alleen naar de testversie
+sudo scripts/deploy.sh public    # de geteste versie publiek maken
+```
+
+Met `sudo scripts/deploy.sh test <branch>` test je een andere branch. `public` maakt publiek wat op dat moment de testversie
+is, dus ook zo'n branch, en weigert als de testapp niet gezond draait.
+
+**Bekijken en teruggaan**
+
+```bash
+sudo scripts/deploy.sh status            # welke commit draait waar
+sudo scripts/deploy.sh rollback public   # terug naar het vorige image
+```
+
+Van test en publiek blijft elk één vorig image bewaard: het laatste dat goed draaide. Het script gooit niets weg wat alleen in de
+map op de server staat; zit dat in de weg, dan stopt het.
 
 ## Eigen webserver
 

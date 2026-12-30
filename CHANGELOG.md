@@ -18,3 +18,4 @@ The first release.
 - The interface and the manual in Dutch and English.
 - The brand style of Mind the Skills Gap.
 - A Docker image with Caddy and strict security headers.
+- A script that deploys a test version and a public version on TrueNAS.
