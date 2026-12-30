@@ -404,13 +404,11 @@ De LLO-mapping gaat mee als voorbeeld [T]: de 13 thema's, de 7 rollen en hun gew
   derden) [O]. Koppel op themanummer: thema 7 heet daar "Digitaal certificeren en badges" en in de mapping "Digitaal
   erkennen". De naam uit de mapping geldt.
 - De bron geeft leeruitkomsten geen niveau. Verdeel per thema de meeste over passende niveaus en laat er enkele zonder,
-  zodat beide gevallen te zien zijn. Leg de verdeling aan Tim voor en vermeld in de omschrijving dat het een voorbeeld is.
+  zodat beide gevallen te zien zijn. Tim heeft de verdeling goedgekeurd op 2026-12-30. Vermeld in de omschrijving dat het een voorbeeld is.
 - Het voorbeeld is een gewoon bestand dat door `parseSkillsMap` gaat, in het Nederlands en in Engelse vertaling.
 - LLO-termen staan alleen in dit bestand, nergens anders in de app.
 
 ## 11. Nog open, blokkeert de bouw niet
 
-| Vraag | Nodig bij |
-|---|---|
-| Akkoord op de niveaus die de bouwer aan de voorbeeld-leeruitkomsten geeft | Mijlpaal 7 |
-| Vrije poort op de server | Mijlpaal 7 |
+Niets. De niveaus van de voorbeeld-leeruitkomsten [T] staan in
+[plannen/mijlpaal-7.md](plannen/mijlpaal-7.md). De poort op de server is gekozen en staat alleen in `CLAUDE.local.md`.
