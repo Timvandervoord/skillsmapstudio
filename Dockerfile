@@ -10,6 +10,8 @@ RUN npm run build
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 # Port 8080 needs no privileges, so the server does not get the one for ports below 1024.
 RUN setcap -r /usr/bin/caddy
+# COPY would give a new folder the same mode as the file, and then nobody but root can open it.
+RUN mkdir -p /usr/share/licenses/skillsmapstudio
 COPY --chmod=644 Caddyfile /etc/caddy/Caddyfile
 COPY --chmod=644 LICENSE /usr/share/licenses/skillsmapstudio/LICENSE
 COPY --from=build /app/dist /srv

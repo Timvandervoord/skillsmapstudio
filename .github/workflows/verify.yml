@@ -4,12 +4,37 @@ on:
   push:
     branches: [main]
   pull_request:
+  # By release.yml
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run check
+      - run: npm audit --omit=dev
+
+  # One job for each project in playwright.config.ts, because all of them in one job take too long.
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: root, browser: chromium }
+          - { project: subdirectory, browser: chromium }
+          - { project: firefox, browser: firefox }
+          - { project: webkit, browser: webkit }
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -20,9 +45,9 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run verify
-      - run: npm audit --omit=dev
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm run test:e2e -- --project ${{ matrix.project }}
 
   image:
     runs-on: ubuntu-24.04

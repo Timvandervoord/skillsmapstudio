@@ -23,6 +23,8 @@ until [ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" = h
 done
 
 [ "$(docker exec "$container" id -u)" = 10001 ] || fail 'the server has another user than 10001'
+docker exec "$container" cat /usr/share/licenses/skillsmapstudio/LICENSE | grep -q '^MIT License' ||
+  fail 'the server cannot read the license'
 if docker exec "$container" touch /tmp/file 2>/dev/null; then fail 'the file system is writable'; fi
 
 # check <path> <status> <Cache-Control>

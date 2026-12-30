@@ -60,7 +60,8 @@ npm run format:check # alleen controleren
 npm run test:unit   # Vitest
 npm run test:e2e    # Playwright tegen de build, in Chromium, Firefox en WebKit
 npm run check:public # geen vertrouwelijke bestanden of adressen in git
-npm run verify      # check:public, formaatcontrole, typecheck, lint, unit, build, e2e
+npm run check       # check:public, formaatcontrole, typecheck, lint, unit, build
+npm run verify      # check en e2e; op GitHub draait e2e per Playwright-project in een eigen job
 ```
 
 ## Indeling

@@ -8,9 +8,12 @@ permissions:
   contents: read
 
 jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,9 +31,7 @@ jobs:
             exit 1
           fi
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run verify
-      - run: npm audit --omit=dev
+      - run: npm run build
       - name: Pack the build
         env:
           TAG: ${{ github.ref_name }}
@@ -48,7 +49,7 @@ jobs:
 
   # Apart from the build, so that no code of the project or its packages runs with permission to write.
   publish:
-    needs: build
+    needs: [verify, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
