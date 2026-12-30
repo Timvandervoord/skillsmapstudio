@@ -160,6 +160,6 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
 - E2e slaagt in Chromium, Firefox en WebKit.
 - axe meldt geen fouten op elk onderdeel, in beide talen.
 - Tijdens een volledige e2e-reis gaan er geen verzoeken naar andere adressen dan de app zelf.
-- Op `https://mapping.skillfort.eu` komen de CSP en andere headers precies één keer en ongewijzigd aan.
+- Op het echte webadres komen de CSP en andere headers precies één keer en ongewijzigd aan.
 - Iemand zonder voorkennis kan met alleen de README lokaal starten en uitrollen.
 - Publiceren, pushen en uitrollen gebeurt pas na akkoord van Tim.

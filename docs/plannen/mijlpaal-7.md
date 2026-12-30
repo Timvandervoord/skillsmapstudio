@@ -124,7 +124,7 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 | E2e in Chromium, Firefox en WebKit | Geslaagd op macOS en in een Linux-container. macOS: 514 + 514, 486 (28 overgeslagen) en 479 (35 overgeslagen) |
 | axe zonder fouten, elk onderdeel, nl en en | Geslaagd, onderdeel van de e2e-tests, ook voor de handleiding |
 | Geen verzoeken naar andere adressen | Geslaagd, e2e-test "full tour" |
-| Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef; **op `mapping.skillfort.eu` pas na de uitrol te controleren** |
+| Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef; **op het echte webadres pas na de uitrol te controleren** |
 | Starten en uitrollen met alleen de README | Stappen uitgevoerd, behalve `git clone` van GitHub; niet door een buitenstaander geprobeerd |
 | Publiceren na akkoord van Tim | Wacht op Tim |
 
@@ -132,6 +132,9 @@ Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, 
 100 ms geldt niet in WebKit op Linux, dat ook zonder app zo lang nodig heeft om te tekenen.
 
 ### Nog te doen, in deze volgorde
+
+Stand op 2026-12-30: stap 0 en 3 zijn gedaan, stap 4 volgt direct. Tim vroeg om publicatie vóór stap 1; stap 1 en 2 staan
+nog open. Het webadres voor stap 5 is nog niet gekozen; het eerder genoemde adres vervalt.
 
 0. De huisstijl is op 2026-12-30 overgezet, zie [huisstijl.md](huisstijl.md). Voeg `feat/brand-style` samen met `main` als Tim akkoord is.
 1. Tim: de controles met de hand uit `docs/bouwplan.md`, met VoiceOver, echte Safari en Firefox, en een iPad of iPhone. Neem ook mee:

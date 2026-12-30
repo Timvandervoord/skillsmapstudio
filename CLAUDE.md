@@ -1,11 +1,11 @@
 # SkillsMap Studio
 
 Publieke open source webtool om voor elk vakgebied skillsmappings te maken en skillsgaps te tonen in een
-spinnenweb. Draait volledig in de browser: geen server, geen accounts. Komt op <https://mapping.skillfort.eu> en
+spinnenweb. Draait volledig in de browser: geen server, geen accounts. Het webadres is nog niet gekozen. De tool
 is, net als MetroMap Studio, een tool van Mind the Skills Gap.
 
-**Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 zijn deel A, B en C en de automatische eindcontrole klaar. Open:
-controles met de hand, publiceren en uitrol, zie "Nog te doen" in `docs/plannen/mijlpaal-7.md`.**
+**Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 zijn deel A, B en C en de automatische eindcontrole klaar. De repository is publiek. Open:
+controles met de hand, webadres en uitrol, zie "Nog te doen" in `docs/plannen/mijlpaal-7.md`.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`

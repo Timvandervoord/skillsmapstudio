@@ -19,7 +19,7 @@ The app is in Dutch and English.
 
 ## Using it
 
-The app is meant to run at <https://mapping.skillfort.eu>. The manual is part of the app: choose **Manual** in the menu, or **Help** at the top. It is also at <https://mapping.skillfort.eu/manual.en.html> and, in Dutch, at <https://mapping.skillfort.eu/manual.nl.html>.
+There is no public address for the app yet. Until then, run it [locally](#run-it-locally) or [host it yourself](#host-it-yourself). The manual is part of the app: choose **Manual** in the menu, or **Help** at the top.
 
 **The file on your computer is the copy to rely on.** The app also keeps the open mapping in your browser, but the browser can delete that by itself. Choose **Save** to make a `.skillsmap.json` file. The format is described in [`docs/bestandsformaat.md`](docs/bestandsformaat.md) (in Dutch).
 

@@ -22,7 +22,7 @@ draaien. De regels staan in CLAUDE.md en in `docs/ontwerp.md`, hoofdstuk 8 en 10
 **Openbaarheid**
 - Controleer alle bestanden die git volgt en alle commits die nog niet gepusht zijn, ook berichten en auteursadressen.
 - Zoek naar inhoud uit `context/` of `CLAUDE.local.md` (behalve wat CLAUDE.md vrijgeeft), namen van echte personen of bedrijven, e-mailadressen, interne paden, hostnamen,
-  sleutels en wachtwoorden, ook in afbeeldingen en metadata. Tims naam en `mapping.skillfort.eu` mogen openbaar zijn.
+  sleutels en wachtwoorden, ook in afbeeldingen en metadata. Tims naam mag openbaar zijn.
 - Herhaal een gevonden geheim nooit in je verslag; noem alleen de plek.
 
 Meld per bevinding: ernst (blokkerend, belangrijk, klein), plek, hoe het misbruikt kan worden, en een voorstel. Verzin

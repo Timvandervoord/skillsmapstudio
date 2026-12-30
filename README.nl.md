@@ -19,7 +19,7 @@ De app is in het Nederlands en het Engels.
 
 ## Gebruiken
 
-De app is bedoeld voor <https://mapping.skillfort.eu>. De handleiding hoort bij de app: kies **Handleiding** in het menu, of **Hulp** bovenaan. Zij staat ook op <https://mapping.skillfort.eu/manual.nl.html> en in het Engels op <https://mapping.skillfort.eu/manual.en.html>.
+De app heeft nog geen openbaar webadres. Tot die tijd draai je hem [lokaal](#lokaal-draaien) of [host je hem zelf](#zelf-hosten). De handleiding hoort bij de app: kies **Handleiding** in het menu, of **Hulp** bovenaan.
 
 **Het bestand op je computer is het echte bewaarexemplaar.** De app bewaart de geopende mapping ook in de browser, maar de browser kan dat zelf wissen. Kies **Opslaan** om een `.skillsmap.json`-bestand te maken. Het formaat staat in [`docs/bestandsformaat.md`](docs/bestandsformaat.md).
 

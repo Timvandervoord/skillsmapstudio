@@ -1,6 +1,6 @@
 # Ontwerp SkillsMap Studio
 
-Datum: 2026-12-28. Naam: SkillsMap Studio [T]. Adres: <https://mapping.skillfort.eu> [T].
+Datum: 2026-12-28. Naam: SkillsMap Studio [T]. Adres: nog niet gekozen [T, 2026-12-30].
 Uiterlijk: [vormgeving.md](vormgeving.md), in de huisstijl van Mind the Skills Gap [T].
 
 Herkomst van keuzes: **[T]** = door Tim gekozen of gevraagd, **[V]** = voorstel dat aan Tim is
@@ -383,7 +383,7 @@ Met 50 skills en 30 rollen reageert een wijziging in de mapping binnen 100 ms op
 
 ### Uitrol
 
-De tool komt op `https://mapping.skillfort.eu` [T], in de root van dat adres. Het hoofddomein valt buiten dit project.
+Het webadres is nog niet gekozen [T]. De tool komt in de root van dat adres. Het hoofddomein valt buiten dit project.
 Het resultaat is een map met statische bestanden, geleverd als Docker-image met Caddy en de headers hierboven [O].
 De container draait op Tims eigen server achter een reverse proxy, net als MetroMap Studio [T]. De proxy regelt HTTPS
 en HSTS en geeft de andere headers ongewijzigd door. De container bewaart niets en heeft geen volume of geheimen nodig.
