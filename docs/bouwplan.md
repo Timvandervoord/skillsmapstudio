@@ -163,3 +163,81 @@ Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
 - Op het echte webadres komen de CSP en andere headers precies één keer en ongewijzigd aan.
 - Iemand zonder voorkennis kan met alleen de README lokaal starten en uitrollen.
 - Publiceren, pushen en uitrollen gebeurt pas na akkoord van Tim.
+
+## Na release 1.0.0
+
+Gevraagd door Tim en besproken op 2026-12-31. **[T]** = door Tim gekozen, **[V]** = voorstel, nog te bevestigen bij de start van de
+mijlpaal. Begin hier pas aan als 1.0.0 uit is [T]. Bouw ze één voor één, in deze volgorde [V]: Excel gebruikt de kleuren uit mijlpaal 9.
+Werk bij elke mijlpaal eerst het ontwerp bij. Daar en in de vastgestelde keuzes van CLAUDE.md staan Excel-export en een afbeelding in
+het spinnenweb nog als "niet in versie 1".
+
+## [ ] Mijlpaal 8: niveaus standaard alleen lezen
+
+Doel: mappings blijven beter uitwisselbaar als de schaal niet ongemerkt verandert.
+
+- Het onderdeel Niveaus opent alleen-lezen. Onderaan staat een knop Bewerken voor wie de schaal echt wil aanpassen [T].
+- Het is een drempel, geen beveiliging: er komen geen accounts, beheerder of wachtwoord [T].
+- Bij de knop staat kort waarom aanpassen het vergelijken met andere mappings lastiger maakt. Klaar sluit de bewerkstand [V].
+- De bewerkstand wordt niet bewaard: na een ander onderdeel, een andere mapping of verversen is het weer alleen-lezen [V].
+- Het bestandsformaat verandert niet.
+
+**Klaar als:**
+- E2e: zonder Bewerken is er geen veld of knop om een niveau te wijzigen; na Bewerken werkt alles uit mijlpaal 4.
+- De knop en de terugkeer van de focus na Klaar werken met alleen het toetsenbord.
+- De handleiding beschrijft de nieuwe stap, in nl en en.
+
+## [ ] Mijlpaal 9: kleur per niveau
+
+- Elk niveau heeft een kleur, zichtbaar in de ringen en legenda van het spinnenweb, de cellen van de mapping, en het skillsprofiel en
+  gaprapport, ook in de afdruk [T]. De Excel-export volgt in mijlpaal 10.
+- Begin met een voorlopig eigen palet. Het definitieve palet volgt in de loop van 2027 en vervangt het dan [T].
+- De gebruiker kan de kleur per niveau wijzigen in de bewerkstand van mijlpaal 8 [T], en terugzetten naar de standaardkleur [V].
+- Alleen een afwijkende kleur komt in het bestand. Zo krijgen bestaande mappings het definitieve palet vanzelf [V].
+- Het palet staat op één plek in de code en werkt voor 2 tot en met 11 niveaus, met berekende tussenkleuren [V].
+- Nieuwe minor van het bestandsformaat, met migratie, testbestand en `docs/bestandsformaat.md`.
+- Nummer en naam van het niveau blijven altijd staan; kleur is nooit de enige drager van betekenis.
+
+**Klaar als:**
+- Tekst heeft minimaal 4,5:1 contrast op elke kleur die een gebruiker kan kiezen, en de lijnen en markeringen van huidig en gewenst minimaal 3:1.
+- In zwart-wit zijn beide lijnen nog te onderscheiden.
+- Een ongeldige kleur in een bestand wordt geweigerd met uitleg.
+- Een bestand uit 1.0 opent zonder verlies en krijgt de standaardkleuren.
+- Tim geeft akkoord op het voorlopige palet.
+
+## [ ] Mijlpaal 10: export naar Excel
+
+- Exporteren krijgt de keuze Excel, een `.xlsx` met twee bladen [T]:
+  - **Matrix:** nummer en skill als rijen, rollen als kolommen, met per rol huidig en gewenst als niveaunummer.
+  - **Niveaus:** nummer, naam, kenmerken van de taak en typering van de persoon.
+- De cellen in de matrix krijgen de kleur van het niveau [T].
+- Niet ingeschat is een lege cel, nooit 0. Kolomkoppen volgen de taal van de interface, en de volgorde per rol is die van de matrix in de app [V].
+- Alleen export, geen import. Leeruitkomsten en gaps gaan niet mee [V].
+- Te beslissen met Tim bij de start: zelf een kleine xlsx-schrijver maken, of een bibliotheek toevoegen. Voorstel is zelf maken, omdat
+  het bestand eenvoudig is en er dan geen runtime-afhankelijkheid bijkomt.
+
+**Klaar als:**
+- Het bestand opent zonder herstelmelding in Excel, LibreOffice en Numbers. Wat niet te controleren is, wordt gemeld.
+- Tekst die met `=`, `+`, `-` of `@` begint, staat er letterlijk en wordt geen formule.
+- Een schaal met 2 en een met 11 niveaus, en een mapping van 200 skills en 100 rollen, komen volledig in het bestand.
+- Er staat geen xlsx-bestand in git; tests maken het zelf.
+
+## [ ] Mijlpaal 11: afbeelding van de rol in het spinnenweb
+
+- De gebruiker kiest per rol een eigen afbeelding, bijvoorbeeld van de beroepsbeoefenaar, en kan die vervangen of verwijderen [T].
+- De afbeelding staat rond uitgesneden in het midden, binnen de ring van niveau 0. Die ring wordt daarvoor groter [T].
+  Zonder afbeelding blijft het spinnenweb zoals het is [V].
+- Skillsprofiel toont de afbeelding van de gekozen rol. Bij twee rollen toont Gapanalyse die van de rol waar je naartoe gaat;
+  heeft die er geen, dan blijft het midden leeg [T].
+- De afbeelding gaat mee in de afdruk en in PNG en SVG [V].
+- PNG, JPEG en WebP zijn toegestaan, SVG niet. De app verkleint de afbeelding en codeert haar opnieuw, zodat verborgen gegevens zoals een
+  locatie verdwijnen [V].
+- De afbeelding staat in het mappingbestand. Kies de maximale grootte zo dat ook 100 rollen met afbeelding binnen de 5 MB passen [V].
+- Bij het kiezen staat het advies om een illustratie te gebruiken en geen foto van een herkenbaar persoon zonder toestemming [V].
+- Nieuwe minor van het bestandsformaat, met migratie, testbestand en `docs/bestandsformaat.md`. Laat `security-reviewer` meekijken.
+
+**Klaar als:**
+- E2e: afbeelding kiezen, opslaan, heropenen, en zij staat in beide spinnenwebben. Ongedaan maken werkt ook hier.
+- Een kapot, te groot of niet toegestaan bestand geeft een begrijpelijke melding en laat het werk heel.
+- Een mappingbestand met een ongeldige afbeelding of een verwijzing naar een extern adres wordt geweigerd; er gaat geen netwerkverzoek uit.
+- Lijnen en markeringen op niveau 0 blijven leesbaar naast de afbeelding, met 2 en met 11 niveaus.
+- PNG en SVG tonen de afbeelding ook los van de app. Bekijk ze zelf.
