@@ -126,7 +126,7 @@ projectleider heeft twee keer een overschot, bij 9 en 12.
 | Geen verzoeken naar andere adressen | Geslaagd, e2e-test "full tour" |
 | Headers precies één keer | Geslaagd op de container en achter Nginx en Apache als proef, en op 2026-12-30 op het echte webadres |
 | Starten en uitrollen met alleen de README | Stappen uitgevoerd, behalve `git clone` van GitHub; niet door een buitenstaander geprobeerd |
-| Publiceren na akkoord van Tim | Wacht op Tim |
+| Publiceren na akkoord van Tim | Gedaan op 2026-12-31 |
 
 Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, PDF-pagina's en de tekstgrootte van WebKit. De grens van
 100 ms geldt niet in WebKit op Linux, dat ook zonder app zo lang nodig heeft om te tekenen.
@@ -137,7 +137,8 @@ Stand op 2026-12-30: stap 0 en 5 zijn gedaan. Stap 3 ook, behalve de controle va
 Tim vroeg om publicatie vóór stap 1. Maak de tag pas als Verify groen is.
 
 Stand op 2026-12-31: Tim heeft de controles met de hand van stap 1 gedaan en besloten dat de scan van stap 2 niet nodig is.
-Open zijn nog: Verify groen op GitHub (stap 3) en de release (stap 4).
+Verify is groen en release `v1.0.0` staat op GitHub, met een zip die gelijk is aan de versie op het webadres. Alle stappen zijn gedaan.
+Open is alleen het criterium dat iemand zonder voorkennis met de README kan starten en uitrollen: dat heeft nog geen buitenstaander geprobeerd.
 
 Uitgerold met `scripts/deploy.sh`, zie [installatie.md](../installatie.md#truenas-met-een-testversie). Op het echte adres kloppen het
 certificaat, het doorsturen naar HTTPS en de headers, en werken het voorbeeld, de gapanalyse en het spinnenweb. Lokaal slaagden op

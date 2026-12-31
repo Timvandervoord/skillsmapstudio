@@ -4,8 +4,8 @@ Publieke open source webtool om voor elk vakgebied skillsmappings te maken en sk
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. De app staat op
 `skillsmap.mindtheskillsgap.eu`. De tool is, net als MetroMap Studio, een tool van Mind the Skills Gap.
 
-**Status: mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 zijn deel A, B en C en de automatische eindcontrole klaar. De repository is publiek. De app staat sinds 2026-12-30 online. Open:
-groene tests op GitHub en release 1.0.0, zie "Nog te doen" in `docs/plannen/mijlpaal-7.md`.**
+**Status: versie 1.0.0 is uitgebracht op 2026-12-31 en staat online. Mijlpaal 0 tot en met 6 zijn klaar. Van mijlpaal 7 is één criterium open:
+een buitenstaander die de README probeert, zie `docs/plannen/mijlpaal-7.md`. Daarna volgt mijlpaal 8.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`
