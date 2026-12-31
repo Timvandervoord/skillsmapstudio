@@ -132,7 +132,7 @@ Ontwerp: 5 (Skillsprofiel), 6 (Skillsprofiel), 9.
 - Playwright maakt PDF's in Chromium van een kleine en een grote mapping. Bekijk elke pagina: niets afgekapt, tabelkoppen herhalen.
 - Leeruitkomsten zonder niveau en niet-ingeschatte skills zijn zichtbaar en niet stil weggelaten.
 
-## [ ] Mijlpaal 7: klaar voor publiek
+## [x] Mijlpaal 7: klaar voor publiek
 
 Ontwerp: 10 en 11. Leg eerst de open vragen uit hoofdstuk 11 aan Tim voor.
 

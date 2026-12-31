@@ -138,7 +138,7 @@ Tim vroeg om publicatie vóór stap 1. Maak de tag pas als Verify groen is.
 
 Stand op 2026-12-31: Tim heeft de controles met de hand van stap 1 gedaan en besloten dat de scan van stap 2 niet nodig is.
 Verify is groen en release `v1.0.0` staat op GitHub, met een zip die gelijk is aan de versie op het webadres. Alle stappen zijn gedaan.
-Open is alleen het criterium dat iemand zonder voorkennis met de README kan starten en uitrollen: dat heeft nog geen buitenstaander geprobeerd.
+Geen buitenstaander heeft geprobeerd om met alleen de README te starten en uit te rollen. Tim heeft de mijlpaal op 2026-12-31 zonder die proef afgerond.
 
 Uitgerold met `scripts/deploy.sh`, zie [installatie.md](../installatie.md#truenas-met-een-testversie). Op het echte adres kloppen het
 certificaat, het doorsturen naar HTTPS en de headers, en werken het voorbeeld, de gapanalyse en het spinnenweb. Lokaal slaagden op
