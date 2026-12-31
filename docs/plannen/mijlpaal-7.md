@@ -134,7 +134,10 @@ Overgeslagen tests gebruiken iets wat daar niet kan: de File System Access API, 
 ### Nog te doen, in deze volgorde
 
 Stand op 2026-12-30: stap 0 en 5 zijn gedaan. Stap 3 ook, behalve de controle van Verify: die wachtte door een storing bij GitHub.
-Tim vroeg om publicatie vóór stap 1; stap 1, 2 en 4 staan nog open. Maak de tag pas als Verify groen is.
+Tim vroeg om publicatie vóór stap 1. Maak de tag pas als Verify groen is.
+
+Stand op 2026-12-31: Tim heeft de controles met de hand van stap 1 gedaan en besloten dat de scan van stap 2 niet nodig is.
+Open zijn nog: Verify groen op GitHub (stap 3) en de release (stap 4).
 
 Uitgerold met `scripts/deploy.sh`, zie [installatie.md](../installatie.md#truenas-met-een-testversie). Op het echte adres kloppen het
 certificaat, het doorsturen naar HTTPS en de headers, en werken het voorbeeld, de gapanalyse en het spinnenweb. Lokaal slaagden op
