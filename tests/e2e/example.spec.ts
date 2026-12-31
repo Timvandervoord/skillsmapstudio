@@ -4,6 +4,7 @@ import {
   expectAccessible,
   measureOverflow,
   readAutosave,
+  reloadPage,
   saveFile,
   skillNames,
   startMapping,
@@ -196,7 +197,7 @@ for (const texts of variants) {
     test('has nothing to lose after another visit, until there is a change', async ({ page }) => {
       await openFromStart(page, texts);
       await expectKept(page, 'new', texts.title);
-      await page.reload();
+      await reloadPage(page);
       await expect(titleField(page, texts)).toHaveValue(texts.title);
       await expect(status(page, texts.actions)).toHaveText(texts.statuses.new);
       await chooseInMenu(page, texts.newMapping);
@@ -206,7 +207,7 @@ for (const texts of variants) {
       await chooseInMenu(page, texts.menu);
       await titleField(page, texts).fill('Workshop');
       await expectKept(page, 'unsaved', 'Workshop');
-      await page.reload();
+      await reloadPage(page);
       await expect(titleField(page, texts)).toHaveValue('Workshop');
       await expect(status(page, texts.actions)).toHaveText(texts.statuses.unsaved);
       await chooseInMenu(page, texts.newMapping);

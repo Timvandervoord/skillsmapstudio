@@ -12,6 +12,7 @@ import {
   openFile,
   pressTab,
   readAutosave,
+  reloadPage,
   saveFile,
   startMapping,
   tabTo,
@@ -217,7 +218,7 @@ test('starts with the standard choices again after a refresh, with the same work
   await expect.poll(async () => JSON.stringify(await readAutosave(page))).toContain('Workshop');
   await choice(page, 'Role').selectOption({ label: 'Supervisor' });
   await fold(page, 'Planning').click();
-  await page.reload();
+  await reloadPage(page);
   await expectChoice(page, 'Planner', 'Desired');
   await expect(fold(page, 'Planning')).toHaveAttribute('aria-expanded', 'false');
   await expectProfile(page, plannerDesired);

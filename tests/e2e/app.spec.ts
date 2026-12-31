@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
-import { expectAccessible, pressTab, startMapping, tabTo } from './helpers';
+import { expectAccessible, pressTab, reloadPage, startMapping, tabTo } from './helpers';
 import { test } from './text-size';
 
 const languages = [
@@ -64,7 +64,7 @@ test('makes no errors and no requests to other addresses on a full tour', async 
       await expectSection(page, name);
     }
   }
-  await page.reload();
+  await reloadPage(page);
   await expectSection(page, 'Levels');
 
   expect(problems).toEqual([]);

@@ -255,6 +255,8 @@ function listFiles(page: Page): Promise<StoredFile[] | undefined> {
     const files = [];
     for await (const handle of folder.values()) {
       if (!(handle instanceof FileSystemFileHandle)) continue;
+      // Chromium first writes to a file with this ending, which then replaces the real one.
+      if (handle.name.endsWith('.crswap')) return undefined;
       try {
         const file = await handle.getFile();
         files.push({ name: file.name, text: await file.text(), time: file.lastModified });
@@ -269,6 +271,14 @@ function listFiles(page: Page): Promise<StoredFile[] | undefined> {
     }
     return files;
   });
+}
+
+/** Refreshes the page. Firefox reports an error for a font that is still loading at that moment. */
+export async function reloadPage(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
+  await page.reload();
 }
 
 /** Puts something in the place where the browser keeps the mapping. */
