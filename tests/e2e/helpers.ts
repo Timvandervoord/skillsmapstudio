@@ -24,6 +24,10 @@ export const isWebKitOnLinux = (page: Page): boolean =>
 /** Goes to the next element that can have the focus, or the previous one, as in this browser. */
 export async function pressTab(page: Page, key: 'Tab' | 'Shift+Tab' = 'Tab'): Promise<void> {
   await page.keyboard.press(isSafariOnMac(page) ? `Alt+${key}` : key);
+  // WebKit moves the focus at once, but scrolls to it in a separate task. On a busy computer that comes
+  // later. A new task goes behind it in the queue, so this does not hide a wrong place.
+  if (getBrowserName(page) === 'webkit')
+    await page.evaluate(() => new Promise<void>((resolve) => setTimeout(resolve)));
   if (getBrowserName(page) !== 'firefox') return;
   // Without a window, Firefox comes back from its toolbar in the middle of the page, on every site. A
   // user comes back at the start, or at the end with Shift. The selection is where Firefox goes on.
@@ -269,6 +273,10 @@ function listFiles(page: Page): Promise<StoredFile[] | undefined> {
 
 /** Puts something in the place where the browser keeps the mapping. */
 export async function replaceAutosave(page: Page, value: unknown): Promise<void> {
+  // Opening the database before the app does would make an empty one, which the app cannot use.
+  await expect
+    .poll(() => page.evaluate(async () => (await indexedDB.databases()).map(({ name }) => name)))
+    .toContain('skillsmapstudio');
   await page.evaluate(
     (document) =>
       new Promise<void>((resolve, reject) => {
