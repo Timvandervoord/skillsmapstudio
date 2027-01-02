@@ -4,7 +4,7 @@ Publieke open source webtool om voor elk vakgebied skillsmappings te maken en sk
 spinnenweb. Draait volledig in de browser: geen server, geen accounts. De app staat op
 `skillsmap.mindtheskillsgap.eu`. De tool is, net als MetroMap Studio, een tool van Mind the Skills Gap.
 
-**Status: versie 1.0.0 is uitgebracht op 2026-12-31 en staat online. Mijlpaal 0 tot en met 7 zijn klaar. Volgende: mijlpaal 8 in `docs/bouwplan.md`.**
+**Status: versie 1.0.0 is uitgebracht op 2026-12-31 en staat online. Mijlpaal 0 tot en met 8 zijn klaar; 8 is nog niet uitgebracht. Volgende: mijlpaal 9 in `docs/bouwplan.md`.**
 
 - Wat en waarom, met alle regels: `docs/ontwerp.md`
 - Uiterlijk: `docs/vormgeving.md`
@@ -13,8 +13,8 @@ spinnenweb. Draait volledig in de browser: geen server, geen accounts. De app st
 
 ## Beginnen
 
-1. Lees `docs/ontwerp.md` helemaal. Daar staan ook de rekenregels en het gegevensmodel.
-2. Pak in `docs/bouwplan.md` de eerste mijlpaal die niet is afgevinkt en volg de werkwijze bovenaan.
+1. Pak in `docs/bouwplan.md` de eerste mijlpaal die niet is afgevinkt en volg de werkwijze bovenaan.
+2. Lees de hoofdstukken van `docs/ontwerp.md` die je taak raakt. De rekenregels en het gegevensmodel staan er ook in.
 3. Jij bent de coördinator. Bouw met de agents uit `.claude/agents/`, zoals beschreven in `docs/werkwijze-agents.md`.
    Daar staat ook welke skills je wanneer gebruikt. Tim heeft hier uitdrukkelijk om gevraagd. Ben je zelf zo'n agent, volg dan alleen je opdracht.
 4. Spreken documenten elkaar tegen of ontbreekt er iets dat de uitkomst verandert: vraag het Tim. Kleine keuzes
@@ -137,7 +137,8 @@ Alleen `ui` gebruikt `i18n`.
 
 ## Klaar betekent
 
-- `npm run verify` slaagt.
+- Per taak: `npm run check` slaagt, en ook de e2e-tests die de wijziging raakt.
+- Per mijlpaal en vóór een push: `npm run verify` slaagt.
 - nl en en zijn compleet, het werkt met alleen het toetsenbord en axe meldt geen fouten.
 - Documentatie en dit bestand kloppen met de code.
 - Pushen, publiceren, uitrollen of een repository aanmaken doe je alleen als Tim daarom vraagt.

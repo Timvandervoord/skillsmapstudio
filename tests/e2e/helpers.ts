@@ -64,6 +64,11 @@ export async function startMapping(page: Page, hash = ''): Promise<void> {
   await page.getByRole('button', { name: /^(Nieuwe|New) mapping$/ }).click();
 }
 
+/** Makes the levels editable, in the part of the app that shows them. */
+export async function editLevels(page: Page): Promise<void> {
+  await page.getByRole('button', { name: /^(Bewerken: Niveaus|Edit: Levels)$/ }).click();
+}
+
 /**
  * Waits until the browser has drawn the page. Only then does it tell the app about a new size, such as
  * that of a chart next to a panel that just opened, which can now scroll.

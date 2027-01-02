@@ -7,6 +7,7 @@ import { measureSkillsMap, parseSkillsMap } from '../../src/core/skills-map-file
 import { createLargeMap } from '../../src/state/fixtures/large-map';
 import {
   expectAccessible,
+  editLevels,
   expectSameContent,
   getBrowserName,
   isChromium,
@@ -411,8 +412,10 @@ test('follows every change of the levels in the matrix and in the file', async (
     { current: 2, desired: 1 },
     { current: 3, desired: 2 },
   ]);
-  const goToLevels = () =>
-    page.getByRole('navigation').getByRole('link', { name: 'Levels' }).click();
+  const goToLevels = async () => {
+    await page.getByRole('navigation').getByRole('link', { name: 'Levels' }).click();
+    await editLevels(page);
+  };
   /** Checks the cells of role A, first the current ones, and that a higher number is darker. */
   const expectCells = async (...expected: string[]) => {
     await goToMapping(page);

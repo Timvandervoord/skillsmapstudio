@@ -17,7 +17,7 @@ export default defineConfig({
   outputDir: `test-results/${firstPort}`,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  reporter: 'list',
+  reporter: process.env.CI ? 'list' : 'dot',
   // Every test runs on both sites in Chromium, and on the first site in the other browsers.
   // Open pages with a relative address, such as page.goto('./').
   projects: [

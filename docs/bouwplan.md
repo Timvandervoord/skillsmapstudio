@@ -171,14 +171,14 @@ mijlpaal. Begin hier pas aan als 1.0.0 uit is [T]. Bouw ze één voor één, in 
 Werk bij elke mijlpaal eerst het ontwerp bij. Daar en in de vastgestelde keuzes van CLAUDE.md staan Excel-export en een afbeelding in
 het spinnenweb nog als "niet in versie 1".
 
-## [ ] Mijlpaal 8: niveaus standaard alleen lezen
+## [x] Mijlpaal 8: niveaus standaard alleen lezen
 
 Doel: mappings blijven beter uitwisselbaar als de schaal niet ongemerkt verandert.
 
 - Het onderdeel Niveaus opent alleen-lezen. Onderaan staat een knop Bewerken voor wie de schaal echt wil aanpassen [T].
 - Het is een drempel, geen beveiliging: er komen geen accounts, beheerder of wachtwoord [T].
-- Bij de knop staat kort waarom aanpassen het vergelijken met andere mappings lastiger maakt. Klaar sluit de bewerkstand [V].
-- De bewerkstand wordt niet bewaard: na een ander onderdeel, een andere mapping of verversen is het weer alleen-lezen [V].
+- Klaar sluit de bewerkstand. Bij de knop staat geen uitleg waarom er een extra stap is [T, 2027-01-02].
+- De bewerkstand wordt niet bewaard: na een ander onderdeel, een andere mapping of verversen is het weer alleen-lezen [T].
 - Het bestandsformaat verandert niet.
 
 **Klaar als:**

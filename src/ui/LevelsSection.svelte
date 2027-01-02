@@ -8,8 +8,11 @@
   import { describeLevelChange, type LevelChange } from './describe-level-change';
   import { Feedback } from './feedback.svelte';
   import { focusAfterLevel } from './focus';
+  import Icon from './Icon.svelte';
   import LevelForm from './LevelForm.svelte';
   import LevelItem from './LevelItem.svelte';
+  import LevelReader from './LevelReader.svelte';
+  import { ignoreHeldEnter, onFirstClick } from './single-press';
   import { getTexts } from './texts';
 
   let { session }: { session: Session } = $props();
@@ -17,7 +20,27 @@
   const levels = $derived(session.document.map?.levels ?? []);
   const fromHigh = $derived(listFromHigh(levels));
 
+  /** Only here, so that the levels are only to read again after another part or another mapping. */
+  let isEditing = $state(false);
+  let part: HTMLElement;
+  let toggleButton: HTMLButtonElement;
+
   const feedback = untrack(() => new Feedback<LevelChange>(session));
+
+  async function toggleEditing(): Promise<void> {
+    feedback.clear();
+    isEditing = !isEditing;
+    await tick();
+    if (isEditing) {
+      // Editing starts at the top, far above the button. Not in a field, because on a phone that would
+      // open the keyboard.
+      part.focus({ preventScroll: true });
+      part.scrollIntoView({ block: 'start' });
+    } else {
+      toggleButton.focus({ preventScroll: true });
+      toggleButton.scrollIntoView({ block: 'nearest' });
+    }
+  }
 
   async function move({ level }: RankedLevel, rank: number, button: HTMLElement): Promise<void> {
     const { id, name } = level;
@@ -54,21 +77,46 @@
 
 <p class="intro">{getTexts().levelList.intro}</p>
 
-<div class="levels">
-  <!-- Before the list, because a level has many fields and a new one comes at the top by default -->
-  <LevelForm document={session.document} {levels} {feedback} />
-  <ol>
+<div
+  bind:this={part}
+  class="levels"
+  role="group"
+  tabindex="-1"
+  aria-label={getTexts().sections.levels.name}
+>
+  {#if isEditing}
+    <!-- Before the list, because a level has many fields and a new one comes at the top by default -->
+    <LevelForm document={session.document} {levels} {feedback} />
+  {/if}
+  <ol class={{ 'after-form': isEditing }}>
     {#each fromHigh as ranked, position (ranked.level.id)}
-      <LevelItem
-        document={session.document}
-        {ranked}
-        count={levels.length}
-        refusal={feedback.findRefusal(ranked.level.id)}
-        onmove={(rank, button) => void move(ranked, rank, button)}
-        onremove={() => void remove(ranked, position)}
-      />
+      {#if isEditing}
+        <LevelItem
+          document={session.document}
+          {ranked}
+          count={levels.length}
+          refusal={feedback.findRefusal(ranked.level.id)}
+          onmove={(rank, button) => void move(ranked, rank, button)}
+          onremove={() => void remove(ranked, position)}
+        />
+      {:else}
+        <LevelReader {ranked} />
+      {/if}
     {/each}
   </ol>
+  <!-- With a longer name for screen readers, because the panel can have a button with the same text. -->
+  <button
+    bind:this={toggleButton}
+    class="button"
+    type="button"
+    aria-label="{isEditing ? getTexts().levelList.done : getTexts().levelList.edit}: {getTexts()
+      .sections.levels.name}"
+    onkeydown={ignoreHeldEnter}
+    onclick={onFirstClick(() => void toggleEditing())}
+  >
+    <Icon name={isEditing ? 'check-lg' : 'pencil'} />
+    {isEditing ? getTexts().levelList.done : getTexts().levelList.edit}
+  </button>
 </div>
 
 <style>
@@ -91,8 +139,12 @@
   }
 
   ol {
-    margin: var(--space-6) 0 0;
+    margin: 0 0 var(--space-3);
     padding: 0;
     list-style: none;
+  }
+
+  .after-form {
+    margin-top: var(--space-6);
   }
 </style>

@@ -1,6 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
-import { expectAccessible, pressTab, reloadPage, startMapping, tabTo } from './helpers';
+import {
+  editLevels,
+  expectAccessible,
+  measureOverflow,
+  pressTab,
+  reloadPage,
+  startMapping,
+  tabTo,
+} from './helpers';
 import { test } from './text-size';
 
 const languages = [
@@ -234,6 +242,7 @@ for (const { locale, brand } of [
 
 test('gives a refused field a thicker border, without moving anything', async ({ page }) => {
   await startMapping(page, '#levels');
+  await editLevels(page);
   const field = page.getByRole('textbox', { name: 'Name' }).first();
   const measure = () =>
     field.evaluate((element) => {
@@ -504,6 +513,7 @@ for (const { locale, language, sections } of languages) {
 
       test('has lists to choose from that are large enough to tap', async ({ page }) => {
         await startMapping(page, '#levels');
+        await editLevels(page);
         const height = (await page.getByRole('combobox').boundingBox())?.height;
         expect(Math.round(height ?? 0)).toBeGreaterThanOrEqual(smallest);
       });
@@ -519,6 +529,8 @@ for (const { locale, language, sections } of languages) {
           );
           expect(overflow).toBe(0);
         }
+        await editLevels(page);
+        expect(await measureOverflow(page)).toBe(0);
 
         // Firefox gives 43.99997 for 44 px, because it calculates with less precise numbers.
         const round = (length = 0) => Math.round(length * 1000) / 1000;
@@ -532,8 +544,8 @@ for (const { locale, language, sections } of languages) {
         await expect(languageButton(page, 'EN')).toBeVisible();
         const targets = await page.getByRole('button').or(page.getByRole('link')).all();
         // The menu button, 5 actions, 5 sections, and 7 items and 2 languages in the menu. The last
-        // section has a button to add a level, and 3 buttons for each of the 6 standard levels.
-        expect(targets).toHaveLength(20 + 1 + 3 * 6);
+        // section has buttons to add a level and to stop editing, and 3 for each of the 6 standard levels.
+        expect(targets).toHaveLength(20 + 2 + 3 * 6);
         for (const link of await dock(page).getByRole('link').all()) {
           expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(Math.max(smallest, 40));
         }
