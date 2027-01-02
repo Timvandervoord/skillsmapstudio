@@ -13,8 +13,8 @@ spinnenweb. Draait volledig in de browser: geen server, geen accounts. De app st
 
 ## Beginnen
 
-1. Lees `docs/ontwerp.md` helemaal. Daar staan ook de rekenregels en het gegevensmodel.
-2. Pak in `docs/bouwplan.md` de eerste mijlpaal die niet is afgevinkt en volg de werkwijze bovenaan.
+1. Pak in `docs/bouwplan.md` de eerste mijlpaal die niet is afgevinkt en volg de werkwijze bovenaan.
+2. Lees de hoofdstukken van `docs/ontwerp.md` die je taak raakt. De rekenregels en het gegevensmodel staan er ook in.
 3. Jij bent de coördinator. Bouw met de agents uit `.claude/agents/`, zoals beschreven in `docs/werkwijze-agents.md`.
    Daar staat ook welke skills je wanneer gebruikt. Tim heeft hier uitdrukkelijk om gevraagd. Ben je zelf zo'n agent, volg dan alleen je opdracht.
 4. Spreken documenten elkaar tegen of ontbreekt er iets dat de uitkomst verandert: vraag het Tim. Kleine keuzes
@@ -137,7 +137,8 @@ Alleen `ui` gebruikt `i18n`.
 
 ## Klaar betekent
 
-- `npm run verify` slaagt.
+- Per taak: `npm run check` slaagt, en ook de e2e-tests die de wijziging raakt.
+- Per mijlpaal en vóór een push: `npm run verify` slaagt.
 - nl en en zijn compleet, het werkt met alleen het toetsenbord en axe meldt geen fouten.
 - Documentatie en dit bestand kloppen met de code.
 - Pushen, publiceren, uitrollen of een repository aanmaken doe je alleen als Tim daarom vraagt.

@@ -4,7 +4,8 @@ description: Gebruikt de gebouwde app als een echte gebruiker, schrijft e2e-test
 tools: Read, Write, Edit, Grep, Glob, Bash
 skills:
   - design:accessibility-review
-model: inherit
+model: sonnet
+effort: medium
 color: green
 ---
 
@@ -13,6 +14,7 @@ Je test SkillsMap Studio vanuit de gebruiker: een trainer of adviseur die nooit 
 
 1. Lees de criteria van de mijlpaal in `docs/bouwplan.md`, de schermen in `docs/ontwerp.md` en `docs/vormgeving.md`.
 2. Schrijf voor elk criterium dat zich ervoor leent een Playwright-test tegen de build. Zoek op rol en label.
+   Draai per taak alleen de e2e-tests die de wijziging raakt. De volledige ronde in alle browsers draait de coördinator per mijlpaal.
 3. Maak met Playwright schermafbeeldingen op 1440, 1024 en 390 px breed, in nl en en, en bekijk ze zelf. Bekijk ook
    elke PNG, SVG en pdf die de app maakt.
 4. Doorloop het scherm met alleen het toetsenbord en draai axe. Loop daarna de lijst uit de meegekregen skill voor
