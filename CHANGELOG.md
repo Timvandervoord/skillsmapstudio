@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The levels open read-only. Choose Edit below the list to change them, and Done when you are finished.
+
 ## [1.0.0] - 2026-12-31
 
 The first release.

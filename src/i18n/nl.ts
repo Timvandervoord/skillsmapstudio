@@ -235,6 +235,8 @@ export const nl: Texts = {
       'Er is geen spinnenweb, want er zijn minder dan 3 skills voor gekozen. Er zijn er minstens 3 nodig.',
   },
   levelList: {
+    edit: 'Bewerken',
+    done: 'Klaar',
     intro: 'Een niveau zegt hoe goed iemand een skill beheerst, van laag (0) naar hoog.',
     level: 'Niveau',
     name: 'Naam',

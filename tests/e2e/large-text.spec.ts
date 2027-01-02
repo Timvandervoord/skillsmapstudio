@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { measureOverflow, openFile, startMapping, tabTo, unfoldAll } from './helpers';
+import { editLevels, measureOverflow, openFile, startMapping, tabTo, unfoldAll } from './helpers';
 import { workshopWithRows } from './printing';
 import { test } from './text-size';
 
@@ -31,6 +31,10 @@ for (const { width, textSize } of [
           await page.getByRole('navigation').getByRole('link', { name, exact: true }).click();
           await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
           expect(await measureOverflow(page), name).toBe(0);
+          if (name === sections.at(-1)) {
+            await editLevels(page);
+            expect(await measureOverflow(page), `${name}, to edit`).toBe(0);
+          }
           const button = page.getByRole('button', { name: chooser });
           if ((await button.count()) === 0) continue;
           await button.click();
@@ -87,6 +91,8 @@ for (const { width, textSize } of [
 
     test('scrolls out of view as a whole, while the islands stay', async ({ page }) => {
       await startMapping(page, '#levels');
+      await editLevels(page);
+      await page.evaluate(() => scrollTo(0, 0));
       const bar = page.getByRole('banner').getByText('Mind the Skills Gap').locator('xpath=../..');
       await expect(bar).toBeInViewport({ ratio: 1 });
       await page.evaluate(() => scrollTo(0, 400));

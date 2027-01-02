@@ -120,6 +120,13 @@
     justify-content: end;
   }
 
+  /* Above instead of below, because below the last level is the button that stops the editing */
+  li:last-child :global(.floating) {
+    top: auto;
+    bottom: 100%;
+    margin-block: 0 var(--space-2);
+  }
+
   /* The name is short, and the two descriptions next to each other below it are not */
   @container (width >= 34rem) {
     .fields {

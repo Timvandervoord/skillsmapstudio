@@ -266,6 +266,8 @@ export const en = {
       'There is no radar chart, because fewer than 3 skills are chosen for it. It needs at least 3.',
   },
   levelList: {
+    edit: 'Edit',
+    done: 'Done',
     intro: 'A level tells how well someone masters a skill, from low (0) to high.',
     level: 'Level',
     name: 'Name',

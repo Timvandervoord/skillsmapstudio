@@ -271,7 +271,10 @@ PNG en SVG van het spinnenweb [T]. Het gebruikt de keuzes van de schermen Skills
 **Handleiding en Hulp:** de handleiding is een eigen pagina per taal die bij de app hoort en in een nieuw tabblad opent. Handleiding
 (menu) begint bovenaan, Hulp (eiland rechts) bij het hoofdstuk van het geopende onderdeel [O].
 
-**Niveaus:** lijst van hoog naar laag met naam, taak en persoon, en de acties uit hoofdstuk 4.
+**Niveaus:** lijst van hoog naar laag met naam, taak en persoon. Het onderdeel opent alleen-lezen, zodat de schaal niet ongemerkt
+verandert en mappings beter uitwisselbaar blijven. Onderaan staat Bewerken; dat maakt de velden invulbaar en toont de acties uit
+hoofdstuk 4. Klaar maakt het weer alleen-lezen. Het is een drempel, geen beveiliging, en de app legt hem niet uit [T]. De bewerkstand
+wordt niet bewaard: na een ander onderdeel, een andere mapping of verversen is het weer alleen-lezen [T].
 
 Verplaatsen gaat met knoppen, niet met slepen. Verwijderen vraagt alleen om bevestiging als er gegevens meegaan,
 er een vervangend niveau nodig is of er leeruitkomsten op het laagste niveau terechtkomen. Wanneer het verplaatsen van

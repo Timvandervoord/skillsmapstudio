@@ -6,12 +6,14 @@ import { limits } from '../../src/core/limits';
 import type { SkillsMap } from '../../src/core/schema';
 import { parseSkillsMap } from '../../src/core/skills-map-file';
 import {
+  editLevels,
   expectAccessible,
   expectSameContent,
   measureOverflow,
   openFile,
   pickerRoute,
   pressTab,
+  reloadPage,
   saveFile,
   startMapping,
   tabTo,
@@ -53,6 +55,20 @@ async function openLevels(page: Page, map: SkillsMap): Promise<void> {
   await expect(main(page).getByRole('listitem')).toHaveCount(map.levels.length);
 }
 
+async function openLevelsToEdit(page: Page, map: SkillsMap): Promise<void> {
+  await openLevels(page, map);
+  await editLevels(page);
+}
+
+/** Checks that there is nothing in the part to change a level with. */
+async function expectReadOnly(page: Page): Promise<void> {
+  const part = main(page).locator('section');
+  await expect(part.getByRole('button')).toHaveCount(1);
+  await expect(button(page, 'Edit: Levels')).toBeVisible();
+  await expect(part.getByRole('textbox')).toHaveCount(0);
+  await expect(part.getByRole('combobox')).toHaveCount(0);
+}
+
 /** Checks the names on the screen from high to low, together with the numbers. */
 async function expectLevels(page: Page, ...names: string[]): Promise<void> {
   const items = main(page).getByRole('listitem');
@@ -71,8 +87,95 @@ async function readFile(page: Page): Promise<SkillsMap> {
   return result.map;
 }
 
+test('shows the levels from high to low, only to read', async ({ page }) => {
+  const levels = bakery.levels.map((item) =>
+    item.id === ids.some ? { ...item, name: markup, taskDescription: 'One\nTwo' } : item,
+  );
+  await openLevels(page, { ...bakery, levels });
+  await expectReadOnly(page);
+  const items = main(page).getByRole('listitem');
+  await expect(items.getByRole('heading', { level: 3 })).toHaveText([
+    '2 All',
+    `1 ${markup}`,
+    '0 None',
+  ]);
+  await expect(items.nth(1)).toContainText('Characteristics of the task');
+  await expect(items.nth(1).getByText('One\nTwo')).toBeVisible();
+  // A text that is not there has no label either.
+  await expect(items.nth(2)).not.toContainText('Typical profile');
+  await expect(page.locator('img, [onerror]')).toHaveCount(0);
+  await expectAccessible(page);
+});
+
+test('opens and closes the editing of the levels with only the keyboard', async ({ page }) => {
+  await openLevels(page, bakery);
+  await tabTo(page, button(page, 'Edit: Levels'));
+  await page.keyboard.press('Enter');
+  await expectLevels(page, 'All', 'Some', 'None');
+  // Editing starts at the top, and the first field comes next.
+  await expect(main(page).getByRole('group', { name: 'Levels', exact: true })).toBeFocused();
+  await expect(newLevel(page)).toBeInViewport({ ratio: 1 });
+  await pressTab(page);
+  await expect(newLevel(page)).toBeFocused();
+
+  await field(page, 1, 'Name').fill('A bit');
+  await tabTo(page, button(page, 'Done: Levels'));
+  await page.keyboard.press('Space');
+  await expectReadOnly(page);
+  await expect(button(page, 'Edit: Levels')).toBeFocused();
+  await expect(button(page, 'Edit: Levels')).toBeInViewport({ ratio: 1 });
+  await expect(main(page).getByRole('heading', { name: '1 A bit' })).toBeVisible();
+
+  // Undo still works, and shows here too.
+  await page.keyboard.press('ControlOrMeta+z');
+  await expect(main(page).getByRole('heading', { name: '1 Some' })).toBeVisible();
+  await expect(button(page, 'Edit: Levels')).toBeFocused();
+});
+
+for (const { width, name, text } of [
+  { width: 1440, name: 'Name', text: '' },
+  { width: 390, name: 'Typical profile', text: 'x'.repeat(limits.textLength + 1) },
+]) {
+  test(`closes with one click next to a refused text, ${width} px wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openLevelsToEdit(page, bakery);
+    await field(page, 0, name).fill(text);
+    await expect(field(page, 0, name)).toHaveAttribute('aria-invalid', 'true');
+    const done = button(page, 'Done: Levels');
+    await done.scrollIntoViewIfNeeded();
+    const box = await done.boundingBox();
+    if (!box) throw new Error('The button is not there');
+    // Not `click()`, because that waits until nothing covers the button.
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expectReadOnly(page);
+  });
+}
+
+test('is only to read again after another part, another mapping and a refresh', async ({
+  page,
+}) => {
+  await openLevelsToEdit(page, bakery);
+  await page.getByRole('navigation').getByRole('link', { name: 'Skills', exact: true }).click();
+  await goToLevels(page);
+  await expectReadOnly(page);
+
+  await editLevels(page);
+  await expect(newLevel(page)).toBeVisible();
+  await button(page, 'Menu').click();
+  await button(page, 'New').click();
+  await expect(main(page).getByRole('listitem')).toHaveCount(6);
+  await expectReadOnly(page);
+
+  await editLevels(page);
+  await expect(newLevel(page)).toBeVisible();
+  await reloadPage(page);
+  await expect(main(page).getByRole('listitem')).toHaveCount(6);
+  await expectReadOnly(page);
+});
+
 test('shows the standard levels from high to low, ready to edit', async ({ page }) => {
   await startMapping(page, '#levels');
+  await editLevels(page);
   await expectLevels(
     page,
     'Expert',
@@ -90,7 +193,7 @@ test('shows the standard levels from high to low, ready to edit', async ({ page 
 });
 
 test('changes the texts of a level, and nothing else', async ({ page }) => {
-  await openLevels(page, bakery);
+  await openLevelsToEdit(page, bakery);
   await field(page, 1, 'Name').fill('A bit');
   await field(page, 1, 'Characteristics of the task').fill('Routine');
   await field(page, 1, 'Typical profile').fill('Assistant');
@@ -111,7 +214,7 @@ test('changes the texts of a level, and nothing else', async ({ page }) => {
 });
 
 test('explains an empty or too long text, and brings back the last valid one', async ({ page }) => {
-  await openLevels(page, bakery);
+  await openLevelsToEdit(page, bakery);
   const tooLong = 'This is too long. A name or title can have at most 200 characters.';
   for (const { name, text, reason, old } of [
     {
@@ -169,7 +272,7 @@ for (const { where, label, rank, names, explanation } of [
   },
 ]) {
   test(`adds a level ${where}`, async ({ page }) => {
-    await openLevels(page, bakery);
+    await openLevelsToEdit(page, bakery);
     await expect(place(page).getByRole('option')).toHaveText([
       'At the top, above 2 All',
       'Between 2 All and 1 Some',
@@ -210,7 +313,7 @@ for (const { where, label, rank, names, explanation } of [
 test('tells about gaps in the explanation of a place only when there are ratings', async ({
   page,
 }) => {
-  await openLevels(page, { ...bakery, roles: [] });
+  await openLevelsToEdit(page, { ...bakery, roles: [] });
   await place(page).selectOption({ label: 'At the bottom, below 0 None' });
   await expect(place(page)).toHaveAccessibleDescription(
     'The new level becomes the lowest. 3 levels get a higher number.',
@@ -223,7 +326,7 @@ test('keeps line ends in the descriptions of a level, and lets the user add them
   const levels = bakery.levels.map((item) =>
     item.id === ids.some ? { ...item, taskDescription: 'One\nTwo' } : item,
   );
-  await openLevels(page, { ...bakery, levels });
+  await openLevelsToEdit(page, { ...bakery, levels });
   const task = field(page, 1, 'Characteristics of the task');
   const profile = field(page, 1, 'Typical profile');
   // As high as the text, and no higher
@@ -251,7 +354,7 @@ test('keeps line ends in the descriptions of a level, and lets the user add them
 });
 
 test('goes back to the top when the level that marks the place disappears', async ({ page }) => {
-  await openLevels(page, createScale(3, []));
+  await openLevelsToEdit(page, createScale(3, []));
   await place(page).selectOption({ label: 'Between 1 Level 1 and 0 Level 0' });
   await button(page, 'Remove: Level 1').click();
   await expect(place(page).getByRole('option', { selected: true })).toHaveText(
@@ -261,7 +364,7 @@ test('goes back to the top when the level that marks the place disappears', asyn
 });
 
 test('explains why a new level needs a valid name', async ({ page }) => {
-  await openLevels(page, bakery);
+  await openLevelsToEdit(page, bakery);
   for (const [text, reason] of [
     ['\u200b', 'Enter a name. It is required.'],
     ['x'.repeat(201), 'This is too long. A name or title can have at most 200 characters.'],
@@ -278,7 +381,7 @@ test('explains why a new level needs a valid name', async ({ page }) => {
 });
 
 test('moves a level at once when nothing uses the levels', async ({ page }) => {
-  await openLevels(page, createScale(3, []));
+  await openLevelsToEdit(page, createScale(3, []));
   await button(page, 'Move up: Level 0').focus();
   for (const rank of [1, 2]) {
     await page.keyboard.press('Enter');
@@ -299,7 +402,7 @@ test('moves a level at once when nothing uses the levels', async ({ page }) => {
 });
 
 test('asks before moving a level that gives others another number', async ({ page }) => {
-  await openLevels(page, bakery);
+  await openLevelsToEdit(page, bakery);
   const move = button(page, 'Move down: Some');
   await move.focus();
   await page.keyboard.press('Enter');
@@ -331,7 +434,7 @@ test('asks before moving a level that gives others another number', async ({ pag
 });
 
 test('removes a level in use after choosing a replacement', async ({ page }) => {
-  await openLevels(page, bakery);
+  await openLevelsToEdit(page, bakery);
   await button(page, 'Remove: Some').click();
   await expect(dialog(page)).toContainText('“Some” is used by 3 ratings and 2 learning outcomes.');
   await expect(replacement(page).getByRole('option')).toHaveText([
@@ -379,7 +482,7 @@ test('tells that the level above becomes the lowest when replacing the lowest', 
   page,
 }) => {
   const scale = createScale(3, [{ current: 0, desired: null, outcomes: [['Bakes', 1]] }]);
-  await openLevels(page, scale);
+  await openLevelsToEdit(page, scale);
   await button(page, 'Remove: Level 0').click();
   await expect(dialog(page)).toContainText('“Level 0” is used by 1 rating.');
   await expect(dialog(page)).toContainText(
@@ -399,7 +502,7 @@ test('tells that the level above becomes the lowest when replacing the lowest', 
 
 test('asks before removing an unused lowest level below learning outcomes', async ({ page }) => {
   const map = { ...bakery, roles: [] };
-  await openLevels(page, map);
+  await openLevelsToEdit(page, map);
   await button(page, 'Remove: None').focus();
   await page.keyboard.press('Enter');
   await expect(dialog(page)).toContainText('“None” is not in use');
@@ -414,7 +517,7 @@ test('asks before removing an unused lowest level below learning outcomes', asyn
 });
 
 test('explains on a scale of 2 that no level can go', async ({ page }) => {
-  await openLevels(page, createScale(limits.minimumLevels, [{ current: 0, desired: 1 }]));
+  await openLevelsToEdit(page, createScale(limits.minimumLevels, [{ current: 0, desired: 1 }]));
   const reason = main(page).getByText('A mapping needs at least 2 levels.');
   for (const name of ['Level 1', 'Level 0']) {
     const remove = button(page, `Remove: ${name}`);
@@ -436,7 +539,7 @@ test('explains on a scale of 2 that no level can go', async ({ page }) => {
 });
 
 test('explains that a scale of 11 is full', async ({ page }) => {
-  await openLevels(page, createScale(limits.levels - 1, []));
+  await openLevelsToEdit(page, createScale(limits.levels - 1, []));
   await newLevel(page).fill('Level 10');
   await page.keyboard.press('Enter');
   const names = Array.from({ length: limits.levels }, (_, index) => `Level ${10 - index}`);
@@ -461,6 +564,8 @@ test('explains that a scale of 11 is full', async ({ page }) => {
 test('works with only the keyboard', async ({ page }) => {
   await page.goto('./#levels');
   await tabTo(page, button(page, 'New mapping'));
+  await page.keyboard.press('Enter');
+  await tabTo(page, button(page, 'Edit: Levels'));
   await page.keyboard.press('Enter');
   await tabTo(page, newLevel(page));
   await page.keyboard.type('Legend');
@@ -495,7 +600,7 @@ test('replaces a level in use on a scale of 11 with only the keyboard', async ({
     { current: 0, desired: 5, outcomes: [['Sells', 10]] },
     { current: 6, desired: null, outcomes: [['Cleans', null]] },
   ]);
-  await openLevels(page, scale);
+  await openLevelsToEdit(page, scale);
   await tabTo(page, button(page, 'Remove: Level 5'));
   await page.keyboard.press('Enter');
   await expect(dialog(page)).toContainText(
@@ -518,7 +623,7 @@ test('replaces a level in use on a scale of 11 with only the keyboard', async ({
 });
 
 test('keeps the focus in the list when undo and redo change it', async ({ page }) => {
-  await openLevels(page, createScale(3, []));
+  await openLevelsToEdit(page, createScale(3, []));
   const undo = () => page.keyboard.press('ControlOrMeta+z');
   const redo = () => page.keyboard.press('ControlOrMeta+Shift+z');
 
@@ -560,6 +665,7 @@ test('explains that moving and removing have to wait for another action', async 
   await pickerRoute.prepare(page);
   await page.goto('./#levels');
   await pickerRoute.open(page, JSON.stringify(bakery), () => button(page, 'Open a file').click());
+  await editLevels(page);
   await expectLevels(page, 'All', 'Some', 'None');
   // Saving waits for permission, until the user closes that question of the browser.
   await page.evaluate(() => {
@@ -596,7 +702,7 @@ test('shows HTML in the texts of a level as text everywhere', async ({ page }) =
       ? { ...item, name: markup, taskDescription: markup, personDescription: markup }
       : item,
   );
-  await openLevels(page, { ...bakery, levels });
+  await openLevelsToEdit(page, { ...bakery, levels });
   for (const name of ['Name', 'Characteristics of the task', 'Typical profile']) {
     await expect(field(page, 1, name)).toHaveValue(markup);
   }
@@ -653,6 +759,8 @@ for (const { locale, words } of [
           await expectAccessible(page);
           expect(await measureOverflow(page)).toBe(0);
         };
+        await expectGood();
+        await editLevels(page);
         await expectGood();
 
         // With the explanation of a place, and two refusals after each other

@@ -6,6 +6,7 @@ import { limits } from '../../src/core/limits';
 import type { Role, SkillsMap } from '../../src/core/schema';
 import {
   downloadRoute,
+  editLevels,
   expectAccessible,
   expectSameContent,
   measureOverflow,
@@ -378,6 +379,7 @@ test('follows a change of a learning outcome, a name and a level at once', async
     .getByRole('combobox', { name: 'Reporting, Planner, current', exact: true })
     .selectOption({ label: '0 Unfamiliar' });
   await goTo(page, 'Levels');
+  await editLevels(page);
   await page
     .getByRole('group', { name: 'Level 5', exact: true })
     .getByRole('textbox', { name: 'Name', exact: true })

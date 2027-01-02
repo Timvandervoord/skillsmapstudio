@@ -9,6 +9,7 @@ import {
   clickWithFocus,
   isChromium,
   downloadRoute,
+  editLevels,
   expectSameContent,
   openFile,
   saveFile,
@@ -624,6 +625,14 @@ test('leaves what only works on a screen off the paper of the other parts', asyn
   await expect(sheet.getByRole('combobox')).toHaveCount(0);
   const levels = sheet.getByRole('listitem');
   await expect(levels).toHaveCount(workshop.levels.length);
+  await expect(levels.first().getByRole('heading')).toHaveText('5 Expert');
+  await hidePaper(page);
+
+  await editLevels(page);
+  await showPaper(page);
+  await expect(buttons).toHaveCount(0);
+  await expect(sheet.getByRole('textbox', { name: 'New level' })).toBeHidden();
+  await expect(sheet.getByRole('combobox')).toHaveCount(0);
   await expect(levels.first().getByRole('textbox', { name: 'Name' })).toHaveValue('Expert');
   await hidePaper(page);
 
